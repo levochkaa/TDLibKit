@@ -1,7 +1,7 @@
 {
   "format_version": 2,
-  "tdlib_commit": "b29c8c09a51ca05c7e74b075be5a275c597a0e32",
-  "td_api_tl_sha256": "e39f13605b3d9c48f5641a8ae6015f145ba506fd5884dce4ee59ea1e21308bab",
+  "tdlib_commit": "d18edaa2992e9caf2968d44b5fb8bec52ebd1e66",
+  "td_api_tl_sha256": "8b85d802172c82bcfce5c15630de0cd757aacd03f1b1f2f7aaca28f79589b4bc",
   "counts": {
     "declarations": 3464,
     "objects": 2350,
@@ -9,7 +9,7 @@
     "unions": 229,
     "result_types": 819,
     "fields": 7624,
-    "optional_object_fields": 640,
+    "optional_object_fields": 643,
     "max_vector_depth": 2
   },
   "unions": [
@@ -13011,7 +13011,7 @@
             "kind": "object",
             "name": "photo"
           },
-          "is_optional": false
+          "is_optional": true
         },
         {
           "name": "invoice_link",
@@ -21320,7 +21320,7 @@
             "kind": "object",
             "name": "chatPhoto"
           },
-          "is_optional": false
+          "is_optional": true
         },
         {
           "name": "chats",
@@ -32625,7 +32625,7 @@
             "kind": "object",
             "name": "photo"
           },
-          "is_optional": false
+          "is_optional": true
         }
       ],
       "is_function": false,

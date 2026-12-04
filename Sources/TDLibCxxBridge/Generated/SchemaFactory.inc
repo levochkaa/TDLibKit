@@ -1,5 +1,5 @@
 // Generated from Vendor/td/td/generate/scheme/td_api.tl. Do not edit.
-// TDLib commit: b29c8c09a51ca05c7e74b075be5a275c597a0e32
+// TDLib commit: d18edaa2992e9caf2968d44b5fb8bec52ebd1e66
 
 api::object_ptr<api::Object> generated_clone_schema_object(
     const api::Object *object, bool &valid) noexcept {
@@ -18550,7 +18550,7 @@ api::object_ptr<api::Object> generated_make_schema_object(
     }
     case api::starSubscriptionTypeBot::ID: {
       if (arguments.values_.size() != 4) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 2, {api::photo::ID}, false)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 2, {api::photo::ID}, true)) return nullptr;
       bool valid = true;
       auto result = api::make_object<api::starSubscriptionTypeBot>();
       result->is_canceled_by_bot_ = NativeArgumentAccess::bool_at(arguments, 0);
@@ -21095,7 +21095,7 @@ api::object_ptr<api::Object> generated_make_schema_object(
     }
     case api::communityFullInfo::ID: {
       if (arguments.values_.size() != 6) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 0, {api::chatPhoto::ID}, false)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 0, {api::chatPhoto::ID}, true)) return nullptr;
       if (!NativeArgumentAccess::object_vector_matches(arguments, 1, {api::communityChat::ID})) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 5, {api::chatNotificationSettings::ID}, false)) return nullptr;
       bool valid = true;
@@ -24626,7 +24626,7 @@ api::object_ptr<api::Object> generated_make_schema_object(
     }
     case api::linkPreviewTypeApp::ID: {
       if (arguments.values_.size() != 1) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 0, {api::photo::ID}, false)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 0, {api::photo::ID}, true)) return nullptr;
       bool valid = true;
       auto result = api::make_object<api::linkPreviewTypeApp>();
       result->photo_ = NativeArgumentAccess::object_at<api::photo>(arguments, 0, valid);

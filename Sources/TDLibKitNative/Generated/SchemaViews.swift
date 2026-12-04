@@ -1,5 +1,5 @@
 // Generated from Vendor/td/td/generate/scheme/td_api.tl. Do not edit.
-// TDLib commit: b29c8c09a51ca05c7e74b075be5a275c597a0e32
+// TDLib commit: d18edaa2992e9caf2968d44b5fb8bec52ebd1e66
 
 import Foundation
 import TDLibCxxBridge
@@ -10443,11 +10443,11 @@ public struct TDNativeStarSubscriptionTypeBot: TDNativeObjectView, TDNativeObjec
 
     public var typeID: Int32 { Self.typeID }
 
-    public init(isCanceledByBot: Bool, title: String, photo: TDNativePhoto, invoiceLink: String) {
+    public init(isCanceledByBot: Bool, title: String, photo: TDNativePhoto?, invoiceLink: String) {
         var arguments = tdlibkit.NativeArguments()
         arguments.append_bool(isCanceledByBot)
         arguments.append_buffer(nativeBuffer(title))
-        arguments.append_object(photo.native.value)
+        arguments.append_object(photo?.native.value ?? tdlibkit.NativeObject())
         arguments.append_buffer(nativeBuffer(invoiceLink))
         let object = NativeOwnedObject(
             value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
@@ -10458,7 +10458,7 @@ public struct TDNativeStarSubscriptionTypeBot: TDNativeObjectView, TDNativeObjec
         self = value
     }
 
-    public static func make(isCanceledByBot: Bool, title: String, photo: TDNativePhoto, invoiceLink: String) -> Self? {
+    public static func make(isCanceledByBot: Bool, title: String, photo: TDNativePhoto?, invoiceLink: String) -> Self? {
         Self(isCanceledByBot: isCanceledByBot, title: title, photo: photo, invoiceLink: invoiceLink)
     }
 
@@ -10466,12 +10466,9 @@ public struct TDNativeStarSubscriptionTypeBot: TDNativeObjectView, TDNativeObjec
 
     public var title: String { swiftString(native.value.buffer_field(1)) }
 
-    public var photo: TDNativePhoto {
+    public var photo: TDNativePhoto? {
         let object = NativeOwnedObject(value: native.value.object_field(2))
-        guard let value = TDNativePhoto(native: object) else {
-            preconditionFailure("Required field photo is null")
-        }
-        return value
+        return TDNativePhoto(native: object)
     }
 
     public var invoiceLink: String { swiftString(native.value.buffer_field(3)) }
@@ -22909,9 +22906,9 @@ public struct TDNativeCommunityFullInfo: TDNativeObjectView, TDNativeObjectBacke
 
     public var typeID: Int32 { Self.typeID }
 
-    public init(photo: TDNativeChatPhoto, chats: [TDNativeCommunityChat], administratorCount: Int, bannedCount: Int, addChatRequestCount: Int, notificationSettings: TDNativeChatNotificationSettings) {
+    public init(photo: TDNativeChatPhoto?, chats: [TDNativeCommunityChat], administratorCount: Int, bannedCount: Int, addChatRequestCount: Int, notificationSettings: TDNativeChatNotificationSettings) {
         var arguments = tdlibkit.NativeArguments()
-        arguments.append_object(photo.native.value)
+        arguments.append_object(photo?.native.value ?? tdlibkit.NativeObject())
         var nativeValues1 = tdlibkit.NativeObjectArray()
         for value in chats { nativeValues1.append(value.native.value) }
         arguments.append_object_vector(nativeValues1)
@@ -22928,16 +22925,13 @@ public struct TDNativeCommunityFullInfo: TDNativeObjectView, TDNativeObjectBacke
         self = value
     }
 
-    public static func make(photo: TDNativeChatPhoto, chats: [TDNativeCommunityChat], administratorCount: Int, bannedCount: Int, addChatRequestCount: Int, notificationSettings: TDNativeChatNotificationSettings) -> Self? {
+    public static func make(photo: TDNativeChatPhoto?, chats: [TDNativeCommunityChat], administratorCount: Int, bannedCount: Int, addChatRequestCount: Int, notificationSettings: TDNativeChatNotificationSettings) -> Self? {
         Self(photo: photo, chats: chats, administratorCount: administratorCount, bannedCount: bannedCount, addChatRequestCount: addChatRequestCount, notificationSettings: notificationSettings)
     }
 
-    public var photo: TDNativeChatPhoto {
+    public var photo: TDNativeChatPhoto? {
         let object = NativeOwnedObject(value: native.value.object_field(0))
-        guard let value = TDNativeChatPhoto(native: object) else {
-            preconditionFailure("Required field photo is null")
-        }
-        return value
+        return TDNativeChatPhoto(native: object)
     }
 
     public var chats: [TDNativeCommunityChat] {
@@ -39811,9 +39805,9 @@ public struct TDNativeLinkPreviewTypeApp: TDNativeObjectView, TDNativeObjectBack
 
     public var typeID: Int32 { Self.typeID }
 
-    public init(photo: TDNativePhoto) {
+    public init(photo: TDNativePhoto?) {
         var arguments = tdlibkit.NativeArguments()
-        arguments.append_object(photo.native.value)
+        arguments.append_object(photo?.native.value ?? tdlibkit.NativeObject())
         let object = NativeOwnedObject(
             value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
         )
@@ -39823,16 +39817,13 @@ public struct TDNativeLinkPreviewTypeApp: TDNativeObjectView, TDNativeObjectBack
         self = value
     }
 
-    public static func make(photo: TDNativePhoto) -> Self? {
+    public static func make(photo: TDNativePhoto?) -> Self? {
         Self(photo: photo)
     }
 
-    public var photo: TDNativePhoto {
+    public var photo: TDNativePhoto? {
         let object = NativeOwnedObject(value: native.value.object_field(0))
-        guard let value = TDNativePhoto(native: object) else {
-            preconditionFailure("Required field photo is null")
-        }
-        return value
+        return TDNativePhoto(native: object)
     }
 }
 
