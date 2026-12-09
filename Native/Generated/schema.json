@@ -1,15 +1,15 @@
 {
   "format_version": 2,
-  "tdlib_commit": "d18edaa2992e9caf2968d44b5fb8bec52ebd1e66",
-  "td_api_tl_sha256": "8b85d802172c82bcfce5c15630de0cd757aacd03f1b1f2f7aaca28f79589b4bc",
+  "tdlib_commit": "13dc0eb1222c037858df722cb0141ec436bb23b2",
+  "td_api_tl_sha256": "501957e20ef55681d9eee475d531fab05d4ad54b974d5e6187f26aa82e02e06c",
   "counts": {
-    "declarations": 3464,
-    "objects": 2350,
-    "functions": 1114,
-    "unions": 229,
-    "result_types": 819,
-    "fields": 7624,
-    "optional_object_fields": 643,
+    "declarations": 3522,
+    "objects": 2383,
+    "functions": 1139,
+    "unions": 231,
+    "result_types": 835,
+    "fields": 7743,
+    "optional_object_fields": 656,
     "max_vector_depth": 2
   },
   "unions": [
@@ -443,6 +443,12 @@
       ]
     },
     {
+      "name": "BotProfileWidget",
+      "members": [
+        "botProfileWidget"
+      ]
+    },
+    {
       "name": "BotSetting",
       "members": [
         "botSettingIsInline",
@@ -668,6 +674,12 @@
       "name": "CallId",
       "members": [
         "callId"
+      ]
+    },
+    {
+      "name": "CallPacketRecoveryModel",
+      "members": [
+        "callPacketRecoveryModel"
       ]
     },
     {
@@ -1401,9 +1413,33 @@
       ]
     },
     {
+      "name": "CommunityAdministrator",
+      "members": [
+        "communityAdministrator"
+      ]
+    },
+    {
       "name": "CommunityAdministratorRights",
       "members": [
         "communityAdministratorRights"
+      ]
+    },
+    {
+      "name": "CommunityAdministrators",
+      "members": [
+        "communityAdministrators"
+      ]
+    },
+    {
+      "name": "CommunityBannedMember",
+      "members": [
+        "communityBannedMember"
+      ]
+    },
+    {
+      "name": "CommunityBannedMembers",
+      "members": [
+        "communityBannedMembers"
       ]
     },
     {
@@ -3445,6 +3481,8 @@
         "messageSourceChatEventLog",
         "messageSourceNotification",
         "messageSourceScreenshot",
+        "messageSourceNewsfeed",
+        "messageSourceStory",
         "messageSourceOther"
       ]
     },
@@ -3526,6 +3564,63 @@
       "name": "NewSticker",
       "members": [
         "newSticker"
+      ]
+    },
+    {
+      "name": "NewsfeedAction",
+      "members": [
+        "newsfeedActionShareMessage",
+        "newsfeedActionCopyMessageLink",
+        "newsfeedActionOpenLink",
+        "newsfeedActionOpenMedia",
+        "newsfeedActionHideChat",
+        "newsfeedActionOpenChat",
+        "newsfeedActionOpenMessage",
+        "newsfeedActionOpenInstantView"
+      ]
+    },
+    {
+      "name": "NewsfeedInterestCategories",
+      "members": [
+        "newsfeedInterestCategories"
+      ]
+    },
+    {
+      "name": "NewsfeedInterestCategory",
+      "members": [
+        "newsfeedInterestCategory"
+      ]
+    },
+    {
+      "name": "NewsfeedItem",
+      "members": [
+        "newsfeedItemMessage",
+        "newsfeedItemMessageAlbum",
+        "newsfeedItemInterestCategories"
+      ]
+    },
+    {
+      "name": "NewsfeedPosition",
+      "members": [
+        "newsfeedPosition"
+      ]
+    },
+    {
+      "name": "NewsfeedRecommendation",
+      "members": [
+        "newsfeedRecommendation"
+      ]
+    },
+    {
+      "name": "NewsfeedRecommendations",
+      "members": [
+        "newsfeedRecommendations"
+      ]
+    },
+    {
+      "name": "NewsfeedSponsoredMessages",
+      "members": [
+        "newsfeedSponsoredMessages"
       ]
     },
     {
@@ -5728,6 +5823,18 @@
       ]
     },
     {
+      "name": "TonWalletStakingInfo",
+      "members": [
+        "tonWalletStakingInfo"
+      ]
+    },
+    {
+      "name": "TonWalletStakingTransaction",
+      "members": [
+        "tonWalletStakingTransaction"
+      ]
+    },
+    {
       "name": "TonWalletState",
       "members": [
         "tonWalletState"
@@ -5762,6 +5869,9 @@
         "tonWalletTransactionTypeTelegramGiftOfferCancellation",
         "tonWalletTransactionTypeTelegramGiftOfferDecline",
         "tonWalletTransactionTypeTelegramGiftOfferExpiration",
+        "tonWalletTransactionTypeStakingDeposit",
+        "tonWalletTransactionTypeStakingWithdrawal",
+        "tonWalletTransactionTypeStakingWithdrawalRequest",
         "tonWalletTransactionTypeKeyChange"
       ]
     },
@@ -5876,11 +5986,13 @@
         "updateChatHasProtectedContent",
         "updateChatIsTranslatable",
         "updateChatIsMarkedAsUnread",
+        "updateChatIsMarkedAsSpam",
         "updateChatViewAsTopics",
         "updateChatBlockList",
         "updateChatHasScheduledMessages",
         "updateChatHasWelcomeMessages",
         "updateChatFolders",
+        "updateNewsfeedReadPosition",
         "updateChatOnlineMemberCount",
         "updateSavedMessagesTopic",
         "updateSavedMessagesTopicCount",
@@ -6014,6 +6126,7 @@
         "updateNewWidgetQuery",
         "updateNewInlineWidgetQuery",
         "updateNewWidgetCopyQuery",
+        "updateNewBotProfileWidgetQuery",
         "updateNewShippingQuery",
         "updateNewPreCheckoutQuery",
         "updateNewCustomEvent",
@@ -7606,7 +7719,7 @@
             "kind": "object",
             "name": "termsOfService"
           },
-          "is_optional": false
+          "is_optional": true
         }
       ],
       "is_function": false,
@@ -14810,6 +14923,14 @@
           "is_optional": false
         },
         {
+          "name": "is_new",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
           "name": "auction_info",
           "type": {
             "kind": "object",
@@ -14867,7 +14988,7 @@
         }
       ],
       "is_function": false,
-      "type_id": 1567244615
+      "type_id": -92960776
     },
     {
       "name": "upgradedGift",
@@ -15525,7 +15646,7 @@
             "kind": "object",
             "name": "upgradedGift"
           },
-          "is_optional": false
+          "is_optional": true
         },
         {
           "name": "received_gift_id",
@@ -19194,6 +19315,102 @@
       "type_id": 1337170800
     },
     {
+      "name": "tonWalletStakingInfo",
+      "result": "TonWalletStakingInfo",
+      "fields": [
+        {
+          "name": "is_halted",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "are_deposits_closed",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "annual_rate",
+          "type": {
+            "kind": "primitive",
+            "name": "double"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "staked_amount",
+          "type": {
+            "kind": "primitive",
+            "name": "int64"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "available_amount",
+          "type": {
+            "kind": "primitive",
+            "name": "int64"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "pending_amount",
+          "type": {
+            "kind": "primitive",
+            "name": "int64"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "round_close_date",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": 1634118606
+    },
+    {
+      "name": "tonWalletStakingTransaction",
+      "result": "TonWalletStakingTransaction",
+      "fields": [
+        {
+          "name": "destination_address",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "gram_amount",
+          "type": {
+            "kind": "primitive",
+            "name": "int64"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "body",
+          "type": {
+            "kind": "primitive",
+            "name": "bytes"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": -944244883
+    },
+    {
       "name": "inputTonWalletCardSticker",
       "result": "InputTonWalletCardSticker",
       "fields": [
@@ -19780,6 +19997,45 @@
       "type_id": -614834913
     },
     {
+      "name": "tonWalletTransactionTypeStakingDeposit",
+      "result": "TonWalletTransactionType",
+      "fields": [
+        {
+          "name": "amount",
+          "type": {
+            "kind": "primitive",
+            "name": "int64"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": -905709914
+    },
+    {
+      "name": "tonWalletTransactionTypeStakingWithdrawal",
+      "result": "TonWalletTransactionType",
+      "fields": [
+        {
+          "name": "amount",
+          "type": {
+            "kind": "primitive",
+            "name": "int64"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": -73724245
+    },
+    {
+      "name": "tonWalletTransactionTypeStakingWithdrawalRequest",
+      "result": "TonWalletTransactionType",
+      "fields": [],
+      "is_function": false,
+      "type_id": 1480418712
+    },
+    {
       "name": "tonWalletTransactionTypeKeyChange",
       "result": "TonWalletTransactionType",
       "fields": [],
@@ -19964,7 +20220,7 @@
             "kind": "object",
             "name": "document"
           },
-          "is_optional": false
+          "is_optional": true
         }
       ],
       "is_function": false,
@@ -21494,6 +21750,108 @@
       "type_id": 2068259090
     },
     {
+      "name": "communityAdministrator",
+      "result": "CommunityAdministrator",
+      "fields": [
+        {
+          "name": "user_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "status",
+          "type": {
+            "kind": "object",
+            "name": "CommunityMemberStatus"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": 1126693316
+    },
+    {
+      "name": "communityAdministrators",
+      "result": "CommunityAdministrators",
+      "fields": [
+        {
+          "name": "administrators",
+          "type": {
+            "kind": "vector",
+            "element": {
+              "kind": "object",
+              "name": "communityAdministrator"
+            }
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": 1708062536
+    },
+    {
+      "name": "communityBannedMember",
+      "result": "CommunityBannedMember",
+      "fields": [
+        {
+          "name": "member_id",
+          "type": {
+            "kind": "object",
+            "name": "MessageSender"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "banned_by_user_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "ban_date",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": -954164280
+    },
+    {
+      "name": "communityBannedMembers",
+      "result": "CommunityBannedMembers",
+      "fields": [
+        {
+          "name": "total_count",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "members",
+          "type": {
+            "kind": "vector",
+            "element": {
+              "kind": "object",
+              "name": "communityBannedMember"
+            }
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": -370599715
+    },
+    {
       "name": "userRating",
       "result": "UserRating",
       "fields": [
@@ -21981,6 +22339,62 @@
       "type_id": 1874921182
     },
     {
+      "name": "botProfileWidget",
+      "result": "BotProfileWidget",
+      "fields": [
+        {
+          "name": "html",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "public_data",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "chat_data",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "is_bot_started",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "can_send_queries",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "can_send_background_queries",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": -402520087
+    },
+    {
       "name": "botInfo",
       "result": "BotInfo",
       "fields": [
@@ -22140,6 +22554,14 @@
           "is_optional": false
         },
         {
+          "name": "profile_widget",
+          "type": {
+            "kind": "object",
+            "name": "botProfileWidget"
+          },
+          "is_optional": true
+        },
+        {
           "name": "edit_commands_link",
           "type": {
             "kind": "object",
@@ -22173,7 +22595,7 @@
         }
       ],
       "is_function": false,
-      "type_id": -586441582
+      "type_id": -228023156
     },
     {
       "name": "userFullInfo",
@@ -23742,6 +24164,14 @@
           "is_optional": false
         },
         {
+          "name": "is_hidden_from_chat_lists",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
           "name": "join_to_send_messages",
           "type": {
             "kind": "primitive",
@@ -23863,7 +24293,7 @@
         }
       ],
       "is_function": false,
-      "type_id": -1673662503
+      "type_id": 1081293940
     },
     {
       "name": "supergroupFullInfo",
@@ -26396,6 +26826,291 @@
       "type_id": 1440101430
     },
     {
+      "name": "newsfeedPosition",
+      "result": "NewsfeedPosition",
+      "fields": [
+        {
+          "name": "date",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "chat_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "message_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": 661342614
+    },
+    {
+      "name": "newsfeedItemMessage",
+      "result": "NewsfeedItem",
+      "fields": [
+        {
+          "name": "message",
+          "type": {
+            "kind": "object",
+            "name": "message"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "recommendation_rank",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": -659215480
+    },
+    {
+      "name": "newsfeedItemMessageAlbum",
+      "result": "NewsfeedItem",
+      "fields": [
+        {
+          "name": "messages",
+          "type": {
+            "kind": "vector",
+            "element": {
+              "kind": "object",
+              "name": "message"
+            }
+          },
+          "is_optional": false
+        },
+        {
+          "name": "first_recommendation_rank",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": 149473074
+    },
+    {
+      "name": "newsfeedItemInterestCategories",
+      "result": "NewsfeedItem",
+      "fields": [],
+      "is_function": false,
+      "type_id": 1725218673
+    },
+    {
+      "name": "newsfeedRecommendations",
+      "result": "NewsfeedRecommendations",
+      "fields": [
+        {
+          "name": "recommendation_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int64"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "items",
+          "type": {
+            "kind": "vector",
+            "element": {
+              "kind": "object",
+              "name": "NewsfeedItem"
+            }
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": -1825688399
+    },
+    {
+      "name": "newsfeedRecommendation",
+      "result": "NewsfeedRecommendation",
+      "fields": [
+        {
+          "name": "recommendation_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int64"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "rank",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": 591078619
+    },
+    {
+      "name": "newsfeedInterestCategory",
+      "result": "NewsfeedInterestCategory",
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "title",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "emoji",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "custom_emoji_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int64"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": 632789775
+    },
+    {
+      "name": "newsfeedInterestCategories",
+      "result": "NewsfeedInterestCategories",
+      "fields": [
+        {
+          "name": "categories",
+          "type": {
+            "kind": "vector",
+            "element": {
+              "kind": "object",
+              "name": "newsfeedInterestCategory"
+            }
+          },
+          "is_optional": false
+        },
+        {
+          "name": "selected_category_ids",
+          "type": {
+            "kind": "vector",
+            "element": {
+              "kind": "primitive",
+              "name": "int32"
+            }
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": -693437440
+    },
+    {
+      "name": "newsfeedActionShareMessage",
+      "result": "NewsfeedAction",
+      "fields": [],
+      "is_function": false,
+      "type_id": 961955251
+    },
+    {
+      "name": "newsfeedActionCopyMessageLink",
+      "result": "NewsfeedAction",
+      "fields": [],
+      "is_function": false,
+      "type_id": 1429737588
+    },
+    {
+      "name": "newsfeedActionOpenLink",
+      "result": "NewsfeedAction",
+      "fields": [
+        {
+          "name": "is_in_app",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": -1622155566
+    },
+    {
+      "name": "newsfeedActionOpenMedia",
+      "result": "NewsfeedAction",
+      "fields": [
+        {
+          "name": "file_type",
+          "type": {
+            "kind": "object",
+            "name": "FileType"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": -1138960608
+    },
+    {
+      "name": "newsfeedActionHideChat",
+      "result": "NewsfeedAction",
+      "fields": [],
+      "is_function": false,
+      "type_id": -2121453993
+    },
+    {
+      "name": "newsfeedActionOpenChat",
+      "result": "NewsfeedAction",
+      "fields": [],
+      "is_function": false,
+      "type_id": 2027328975
+    },
+    {
+      "name": "newsfeedActionOpenMessage",
+      "result": "NewsfeedAction",
+      "fields": [],
+      "is_function": false,
+      "type_id": -1016360307
+    },
+    {
+      "name": "newsfeedActionOpenInstantView",
+      "result": "NewsfeedAction",
+      "fields": [],
+      "is_function": false,
+      "type_id": 822765576
+    },
+    {
       "name": "businessMessage",
       "result": "BusinessMessage",
       "fields": [
@@ -26507,6 +27222,20 @@
       "fields": [],
       "is_function": false,
       "type_id": 469982474
+    },
+    {
+      "name": "messageSourceNewsfeed",
+      "result": "MessageSource",
+      "fields": [],
+      "is_function": false,
+      "type_id": 201379686
+    },
+    {
+      "name": "messageSourceStory",
+      "result": "MessageSource",
+      "fields": [],
+      "is_function": false,
+      "type_id": 2031513870
     },
     {
       "name": "messageSourceOther",
@@ -26661,6 +27390,41 @@
       ],
       "is_function": false,
       "type_id": -537674389
+    },
+    {
+      "name": "newsfeedSponsoredMessages",
+      "result": "NewsfeedSponsoredMessages",
+      "fields": [
+        {
+          "name": "messages",
+          "type": {
+            "kind": "vector",
+            "element": {
+              "kind": "object",
+              "name": "sponsoredMessage"
+            }
+          },
+          "is_optional": false
+        },
+        {
+          "name": "messages_before_first",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "messages_between",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": -684327717
     },
     {
       "name": "sponsoredChat",
@@ -28127,6 +28891,14 @@
           "is_optional": false
         },
         {
+          "name": "is_marked_as_spam",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
           "name": "view_as_topics",
           "type": {
             "kind": "primitive",
@@ -28344,7 +29116,7 @@
         }
       ],
       "is_function": false,
-      "type_id": 765433541
+      "type_id": 514365315
     },
     {
       "name": "chats",
@@ -46846,6 +47618,30 @@
       "type_id": 1865932695
     },
     {
+      "name": "callPacketRecoveryModel",
+      "result": "CallPacketRecoveryModel",
+      "fields": [
+        {
+          "name": "version",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "model",
+          "type": {
+            "kind": "object",
+            "name": "document"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": -1560142125
+    },
+    {
       "name": "callId",
       "result": "CallId",
       "fields": [
@@ -62735,7 +63531,7 @@
             "kind": "object",
             "name": "factCheck"
           },
-          "is_optional": false
+          "is_optional": true
         }
       ],
       "is_function": false,
@@ -62767,7 +63563,7 @@
             "kind": "object",
             "name": "suggestedPostInfo"
           },
-          "is_optional": false
+          "is_optional": true
         }
       ],
       "is_function": false,
@@ -63644,6 +64440,30 @@
       "type_id": 1468347188
     },
     {
+      "name": "updateChatIsMarkedAsSpam",
+      "result": "Update",
+      "fields": [
+        {
+          "name": "chat_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "is_marked_as_spam",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": 1313356771
+    },
+    {
       "name": "updateChatViewAsTopics",
       "result": "Update",
       "fields": [
@@ -63773,6 +64593,30 @@
       ],
       "is_function": false,
       "type_id": 1998101395
+    },
+    {
+      "name": "updateNewsfeedReadPosition",
+      "result": "Update",
+      "fields": [
+        {
+          "name": "chat_folder_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "read_position",
+          "type": {
+            "kind": "object",
+            "name": "newsfeedPosition"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": 977951948
     },
     {
       "name": "updateChatOnlineMemberCount",
@@ -67348,6 +68192,54 @@
       "type_id": 755000376
     },
     {
+      "name": "updateNewBotProfileWidgetQuery",
+      "result": "Update",
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "name": "int64"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "sender_user_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "query_type",
+          "type": {
+            "kind": "object",
+            "name": "WidgetQueryType"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "data",
+          "type": {
+            "kind": "primitive",
+            "name": "bytes"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "wallet_card",
+          "type": {
+            "kind": "object",
+            "name": "tonWalletCard"
+          },
+          "is_optional": true
+        }
+      ],
+      "is_function": false,
+      "type_id": 806361112
+    },
+    {
       "name": "updateNewShippingQuery",
       "result": "Update",
       "fields": [
@@ -70907,6 +71799,38 @@
       "type_id": 307460053
     },
     {
+      "name": "setCommunityMemberAdministratorRights",
+      "result": "Ok",
+      "fields": [
+        {
+          "name": "community_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "user_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "rights",
+          "type": {
+            "kind": "object",
+            "name": "communityAdministratorRights"
+          },
+          "is_optional": true
+        }
+      ],
+      "is_function": true,
+      "type_id": 1906816635
+    },
+    {
       "name": "getCommunityMemberChats",
       "result": "CommunityMemberChats",
       "fields": [
@@ -70929,6 +71853,62 @@
       ],
       "is_function": true,
       "type_id": -1898245376
+    },
+    {
+      "name": "getCommunityAdministrators",
+      "result": "CommunityAdministrators",
+      "fields": [
+        {
+          "name": "community_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": 167928358
+    },
+    {
+      "name": "getCommunityBannedMembers",
+      "result": "CommunityBannedMembers",
+      "fields": [
+        {
+          "name": "community_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "query",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "offset",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "limit",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": 1366261431
     },
     {
       "name": "deleteCommunity",
@@ -71025,6 +72005,240 @@
       ],
       "is_function": true,
       "type_id": -799960451
+    },
+    {
+      "name": "getNewsfeed",
+      "result": "Messages",
+      "fields": [
+        {
+          "name": "chat_folder_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "from_position",
+          "type": {
+            "kind": "object",
+            "name": "newsfeedPosition"
+          },
+          "is_optional": true
+        },
+        {
+          "name": "from_read_position",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "offset",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "limit",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": -998050436
+    },
+    {
+      "name": "readNewsfeed",
+      "result": "Ok",
+      "fields": [
+        {
+          "name": "chat_folder_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "position",
+          "type": {
+            "kind": "object",
+            "name": "newsfeedPosition"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": -1499504799
+    },
+    {
+      "name": "getRecommendedNewsfeed",
+      "result": "NewsfeedRecommendations",
+      "fields": [
+        {
+          "name": "limit",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "refresh",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": 111329167
+    },
+    {
+      "name": "searchRecommendedNewsfeed",
+      "result": "NewsfeedRecommendations",
+      "fields": [
+        {
+          "name": "query",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "limit",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": -59306482
+    },
+    {
+      "name": "getNewsfeedInterestCategories",
+      "result": "NewsfeedInterestCategories",
+      "fields": [],
+      "is_function": true,
+      "type_id": 2145491360
+    },
+    {
+      "name": "setNewsfeedInterestCategories",
+      "result": "Ok",
+      "fields": [
+        {
+          "name": "category_ids",
+          "type": {
+            "kind": "vector",
+            "element": {
+              "kind": "primitive",
+              "name": "int32"
+            }
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": 173379882
+    },
+    {
+      "name": "setNewsfeedMessageInterest",
+      "result": "Ok",
+      "fields": [
+        {
+          "name": "chat_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "message_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "is_interesting",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": -178688437
+    },
+    {
+      "name": "sendNewsfeedEvent",
+      "result": "Ok",
+      "fields": [
+        {
+          "name": "chat_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "message_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "action",
+          "type": {
+            "kind": "object",
+            "name": "NewsfeedAction"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "duration_ms",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "source",
+          "type": {
+            "kind": "object",
+            "name": "MessageSource"
+          },
+          "is_optional": true
+        },
+        {
+          "name": "recommendation",
+          "type": {
+            "kind": "object",
+            "name": "newsfeedRecommendation"
+          },
+          "is_optional": true
+        }
+      ],
+      "is_function": true,
+      "type_id": 718281484
     },
     {
       "name": "getMessageThreadHistory",
@@ -72212,6 +73426,94 @@
       ],
       "is_function": true,
       "type_id": 617137942
+    },
+    {
+      "name": "getNewsfeedSponsoredMessages",
+      "result": "NewsfeedSponsoredMessages",
+      "fields": [
+        {
+          "name": "for_recommendations",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": 818028672
+    },
+    {
+      "name": "viewNewsfeedSponsoredMessage",
+      "result": "Ok",
+      "fields": [
+        {
+          "name": "message_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": 2118023718
+    },
+    {
+      "name": "clickNewsfeedSponsoredMessage",
+      "result": "Ok",
+      "fields": [
+        {
+          "name": "message_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "is_media_click",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "from_fullscreen",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": 1761169162
+    },
+    {
+      "name": "reportNewsfeedSponsoredMessage",
+      "result": "ReportSponsoredResult",
+      "fields": [
+        {
+          "name": "message_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "option_id",
+          "type": {
+            "kind": "primitive",
+            "name": "bytes"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": -58841744
     },
     {
       "name": "removeNotification",
@@ -74224,6 +75526,54 @@
       ],
       "is_function": true,
       "type_id": 1057345257
+    },
+    {
+      "name": "editBotProfileWidgetData",
+      "result": "Ok",
+      "fields": [
+        {
+          "name": "public_data",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "cache_time",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": 1304244496
+    },
+    {
+      "name": "editBotProfileWidgetChatData",
+      "result": "Ok",
+      "fields": [
+        {
+          "name": "user_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "chat_data",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": -2007038994
     },
     {
       "name": "editEphemeralMessage",
@@ -78373,6 +79723,54 @@
       "type_id": 785502640
     },
     {
+      "name": "getBotProfileWidgetQueryAnswer",
+      "result": "WidgetQueryAnswer",
+      "fields": [
+        {
+          "name": "bot_user_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "query_type",
+          "type": {
+            "kind": "object",
+            "name": "WidgetQueryType"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "data",
+          "type": {
+            "kind": "primitive",
+            "name": "bytes"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": 1282217105
+    },
+    {
+      "name": "getBotProfileWidgetPublicData",
+      "result": "WidgetPublicData",
+      "fields": [
+        {
+          "name": "bot_user_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": -627362007
+    },
+    {
       "name": "answerShippingQuery",
       "result": "Ok",
       "fields": [
@@ -78997,10 +80395,26 @@
             "name": "int32"
           },
           "is_optional": false
+        },
+        {
+          "name": "source",
+          "type": {
+            "kind": "object",
+            "name": "MessageSource"
+          },
+          "is_optional": true
+        },
+        {
+          "name": "recommendation",
+          "type": {
+            "kind": "object",
+            "name": "newsfeedRecommendation"
+          },
+          "is_optional": true
         }
       ],
       "is_function": true,
-      "type_id": 698012087
+      "type_id": 1163906625
     },
     {
       "name": "getInternalLink",
@@ -80764,6 +82178,30 @@
       ],
       "is_function": true,
       "type_id": -1825080735
+    },
+    {
+      "name": "toggleChatIsHiddenFromChatLists",
+      "result": "ChatJoinResult",
+      "fields": [
+        {
+          "name": "chat_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "is_hidden_from_chat_lists",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": 547809470
     },
     {
       "name": "addChatMember",
@@ -84200,6 +85638,22 @@
       ],
       "is_function": true,
       "type_id": -608809175
+    },
+    {
+      "name": "getCallPacketRecoveryModel",
+      "result": "CallPacketRecoveryModel",
+      "fields": [
+        {
+          "name": "version",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": -1839268415
     },
     {
       "name": "getVideoChatAvailableParticipants",
@@ -90777,10 +92231,21 @@
       "result": "GiftsForResale",
       "fields": [
         {
-          "name": "gift_id",
+          "name": "gift_ids",
+          "type": {
+            "kind": "vector",
+            "element": {
+              "kind": "primitive",
+              "name": "int64"
+            }
+          },
+          "is_optional": false
+        },
+        {
+          "name": "query",
           "type": {
             "kind": "primitive",
-            "name": "int64"
+            "name": "string"
           },
           "is_optional": false
         },
@@ -90789,6 +92254,14 @@
           "type": {
             "kind": "object",
             "name": "GiftForResaleOrder"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "reverse_order",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
           },
           "is_optional": false
         },
@@ -90853,7 +92326,7 @@
         }
       ],
       "is_function": true,
-      "type_id": -254519160
+      "type_id": -1750688227
     },
     {
       "name": "getGiftCollections",
@@ -91857,6 +93330,22 @@
       "type_id": -1650968070
     },
     {
+      "name": "markChatAsNotSpam",
+      "result": "Ok",
+      "fields": [
+        {
+          "name": "chat_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": -2012208805
+    },
+    {
       "name": "reportChat",
       "result": "ReportChatResult",
       "fields": [
@@ -92506,6 +93995,61 @@
       ],
       "is_function": true,
       "type_id": -768400959
+    },
+    {
+      "name": "getTonWalletStakingInfo",
+      "result": "TonWalletStakingInfo",
+      "fields": [],
+      "is_function": true,
+      "type_id": 1484750630
+    },
+    {
+      "name": "getTonWalletStakeTransaction",
+      "result": "TonWalletStakingTransaction",
+      "fields": [
+        {
+          "name": "amount",
+          "type": {
+            "kind": "primitive",
+            "name": "int64"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "stake_all",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": -2121395792
+    },
+    {
+      "name": "getTonWalletUnstakeTransaction",
+      "result": "TonWalletStakingTransaction",
+      "fields": [
+        {
+          "name": "amount",
+          "type": {
+            "kind": "primitive",
+            "name": "int64"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "withdraw_all",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": 1331803964
     },
     {
       "name": "getTonConnectSessions",

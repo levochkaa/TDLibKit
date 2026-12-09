@@ -1,5 +1,5 @@
 // Generated from Vendor/td/td/generate/scheme/td_api.tl. Do not edit.
-// TDLib commit: d18edaa2992e9caf2968d44b5fb8bec52ebd1e66
+// TDLib commit: 13dc0eb1222c037858df722cb0141ec436bb23b2
 
 import Foundation
 import TDLibCxxBridge
@@ -2008,9 +2008,9 @@ public struct TDNativeAuthorizationStateWaitRegistration: TDNativeObjectView, TD
 
     public var typeID: Int32 { Self.typeID }
 
-    public init(termsOfService: TDNativeTermsOfService) {
+    public init(termsOfService: TDNativeTermsOfService?) {
         var arguments = tdlibkit.NativeArguments()
-        arguments.append_object(termsOfService.native.value)
+        arguments.append_object(termsOfService?.native.value ?? tdlibkit.NativeObject())
         let object = NativeOwnedObject(
             value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
         )
@@ -2020,16 +2020,13 @@ public struct TDNativeAuthorizationStateWaitRegistration: TDNativeObjectView, TD
         self = value
     }
 
-    public static func make(termsOfService: TDNativeTermsOfService) -> Self? {
+    public static func make(termsOfService: TDNativeTermsOfService?) -> Self? {
         Self(termsOfService: termsOfService)
     }
 
-    public var termsOfService: TDNativeTermsOfService {
+    public var termsOfService: TDNativeTermsOfService? {
         let object = NativeOwnedObject(value: native.value.object_field(0))
-        guard let value = TDNativeTermsOfService(native: object) else {
-            preconditionFailure("Required field termsOfService is null")
-        }
-        return value
+        return TDNativeTermsOfService(native: object)
     }
 }
 
@@ -13127,7 +13124,7 @@ public struct TDNativeUpgradedGiftColors: TDNativeObjectView, TDNativeObjectBack
 }
 
 public struct TDNativeGift: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
-    public static let typeID: Int32 = 1567244615
+    public static let typeID: Int32 = -92960776
     let native: NativeOwnedObject
 
     init?(native: NativeOwnedObject) {
@@ -13143,7 +13140,7 @@ public struct TDNativeGift: TDNativeObjectView, TDNativeObjectBacked, @unchecked
 
     public var typeID: Int32 { Self.typeID }
 
-    public init(id: Int64, publisherChatId: Int64, sticker: TDNativeSticker, starCount: Int64, defaultSellStarCount: Int64, upgradeStarCount: Int64, upgradeVariantCount: Int, hasColors: Bool, isForBirthday: Bool, isPremium: Bool, auctionInfo: TDNativeGiftAuction?, nextSendDate: Int, userLimits: TDNativeGiftPurchaseLimits?, overallLimits: TDNativeGiftPurchaseLimits?, background: TDNativeGiftBackground?, firstSendDate: Int, lastSendDate: Int) {
+    public init(id: Int64, publisherChatId: Int64, sticker: TDNativeSticker, starCount: Int64, defaultSellStarCount: Int64, upgradeStarCount: Int64, upgradeVariantCount: Int, hasColors: Bool, isForBirthday: Bool, isPremium: Bool, isNew: Bool, auctionInfo: TDNativeGiftAuction?, nextSendDate: Int, userLimits: TDNativeGiftPurchaseLimits?, overallLimits: TDNativeGiftPurchaseLimits?, background: TDNativeGiftBackground?, firstSendDate: Int, lastSendDate: Int) {
         var arguments = tdlibkit.NativeArguments()
         arguments.append_int64(id)
         arguments.append_int64(publisherChatId)
@@ -13155,6 +13152,7 @@ public struct TDNativeGift: TDNativeObjectView, TDNativeObjectBacked, @unchecked
         arguments.append_bool(hasColors)
         arguments.append_bool(isForBirthday)
         arguments.append_bool(isPremium)
+        arguments.append_bool(isNew)
         arguments.append_object(auctionInfo?.native.value ?? tdlibkit.NativeObject())
         arguments.append_int32(nativeInt32(nextSendDate))
         arguments.append_object(userLimits?.native.value ?? tdlibkit.NativeObject())
@@ -13171,8 +13169,8 @@ public struct TDNativeGift: TDNativeObjectView, TDNativeObjectBacked, @unchecked
         self = value
     }
 
-    public static func make(id: Int64, publisherChatId: Int64, sticker: TDNativeSticker, starCount: Int64, defaultSellStarCount: Int64, upgradeStarCount: Int64, upgradeVariantCount: Int, hasColors: Bool, isForBirthday: Bool, isPremium: Bool, auctionInfo: TDNativeGiftAuction?, nextSendDate: Int, userLimits: TDNativeGiftPurchaseLimits?, overallLimits: TDNativeGiftPurchaseLimits?, background: TDNativeGiftBackground?, firstSendDate: Int, lastSendDate: Int) -> Self? {
-        Self(id: id, publisherChatId: publisherChatId, sticker: sticker, starCount: starCount, defaultSellStarCount: defaultSellStarCount, upgradeStarCount: upgradeStarCount, upgradeVariantCount: upgradeVariantCount, hasColors: hasColors, isForBirthday: isForBirthday, isPremium: isPremium, auctionInfo: auctionInfo, nextSendDate: nextSendDate, userLimits: userLimits, overallLimits: overallLimits, background: background, firstSendDate: firstSendDate, lastSendDate: lastSendDate)
+    public static func make(id: Int64, publisherChatId: Int64, sticker: TDNativeSticker, starCount: Int64, defaultSellStarCount: Int64, upgradeStarCount: Int64, upgradeVariantCount: Int, hasColors: Bool, isForBirthday: Bool, isPremium: Bool, isNew: Bool, auctionInfo: TDNativeGiftAuction?, nextSendDate: Int, userLimits: TDNativeGiftPurchaseLimits?, overallLimits: TDNativeGiftPurchaseLimits?, background: TDNativeGiftBackground?, firstSendDate: Int, lastSendDate: Int) -> Self? {
+        Self(id: id, publisherChatId: publisherChatId, sticker: sticker, starCount: starCount, defaultSellStarCount: defaultSellStarCount, upgradeStarCount: upgradeStarCount, upgradeVariantCount: upgradeVariantCount, hasColors: hasColors, isForBirthday: isForBirthday, isPremium: isPremium, isNew: isNew, auctionInfo: auctionInfo, nextSendDate: nextSendDate, userLimits: userLimits, overallLimits: overallLimits, background: background, firstSendDate: firstSendDate, lastSendDate: lastSendDate)
     }
 
     public var id: Int64 { native.value.int64_field(0) }
@@ -13201,31 +13199,33 @@ public struct TDNativeGift: TDNativeObjectView, TDNativeObjectBacked, @unchecked
 
     public var isPremium: Bool { native.value.bool_field(9) }
 
+    public var isNew: Bool { native.value.bool_field(10) }
+
     public var auctionInfo: TDNativeGiftAuction? {
-        let object = NativeOwnedObject(value: native.value.object_field(10))
+        let object = NativeOwnedObject(value: native.value.object_field(11))
         return TDNativeGiftAuction(native: object)
     }
 
-    public var nextSendDate: Int { Int(native.value.int32_field(11)) }
+    public var nextSendDate: Int { Int(native.value.int32_field(12)) }
 
     public var userLimits: TDNativeGiftPurchaseLimits? {
-        let object = NativeOwnedObject(value: native.value.object_field(12))
-        return TDNativeGiftPurchaseLimits(native: object)
-    }
-
-    public var overallLimits: TDNativeGiftPurchaseLimits? {
         let object = NativeOwnedObject(value: native.value.object_field(13))
         return TDNativeGiftPurchaseLimits(native: object)
     }
 
-    public var background: TDNativeGiftBackground? {
+    public var overallLimits: TDNativeGiftPurchaseLimits? {
         let object = NativeOwnedObject(value: native.value.object_field(14))
+        return TDNativeGiftPurchaseLimits(native: object)
+    }
+
+    public var background: TDNativeGiftBackground? {
+        let object = NativeOwnedObject(value: native.value.object_field(15))
         return TDNativeGiftBackground(native: object)
     }
 
-    public var firstSendDate: Int { Int(native.value.int32_field(15)) }
+    public var firstSendDate: Int { Int(native.value.int32_field(16)) }
 
-    public var lastSendDate: Int { Int(native.value.int32_field(16)) }
+    public var lastSendDate: Int { Int(native.value.int32_field(17)) }
 }
 
 public struct TDNativeUpgradedGift: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
@@ -13790,9 +13790,9 @@ public struct TDNativeUpgradeGiftResult: TDNativeObjectView, TDNativeObjectBacke
 
     public var typeID: Int32 { Self.typeID }
 
-    public init(gift: TDNativeUpgradedGift, receivedGiftId: String, isSaved: Bool, canBeTransferred: Bool, transferStarCount: Int64, dropOriginalDetailsStarCount: Int64, nextTransferDate: Int, nextResaleDate: Int, mintDate: Int) {
+    public init(gift: TDNativeUpgradedGift?, receivedGiftId: String, isSaved: Bool, canBeTransferred: Bool, transferStarCount: Int64, dropOriginalDetailsStarCount: Int64, nextTransferDate: Int, nextResaleDate: Int, mintDate: Int) {
         var arguments = tdlibkit.NativeArguments()
-        arguments.append_object(gift.native.value)
+        arguments.append_object(gift?.native.value ?? tdlibkit.NativeObject())
         arguments.append_buffer(nativeBuffer(receivedGiftId))
         arguments.append_bool(isSaved)
         arguments.append_bool(canBeTransferred)
@@ -13810,16 +13810,13 @@ public struct TDNativeUpgradeGiftResult: TDNativeObjectView, TDNativeObjectBacke
         self = value
     }
 
-    public static func make(gift: TDNativeUpgradedGift, receivedGiftId: String, isSaved: Bool, canBeTransferred: Bool, transferStarCount: Int64, dropOriginalDetailsStarCount: Int64, nextTransferDate: Int, nextResaleDate: Int, mintDate: Int) -> Self? {
+    public static func make(gift: TDNativeUpgradedGift?, receivedGiftId: String, isSaved: Bool, canBeTransferred: Bool, transferStarCount: Int64, dropOriginalDetailsStarCount: Int64, nextTransferDate: Int, nextResaleDate: Int, mintDate: Int) -> Self? {
         Self(gift: gift, receivedGiftId: receivedGiftId, isSaved: isSaved, canBeTransferred: canBeTransferred, transferStarCount: transferStarCount, dropOriginalDetailsStarCount: dropOriginalDetailsStarCount, nextTransferDate: nextTransferDate, nextResaleDate: nextResaleDate, mintDate: mintDate)
     }
 
-    public var gift: TDNativeUpgradedGift {
+    public var gift: TDNativeUpgradedGift? {
         let object = NativeOwnedObject(value: native.value.object_field(0))
-        guard let value = TDNativeUpgradedGift(native: object) else {
-            preconditionFailure("Required field gift is null")
-        }
-        return value
+        return TDNativeUpgradedGift(native: object)
     }
 
     public var receivedGiftId: String { swiftString(native.value.buffer_field(1)) }
@@ -19565,6 +19562,102 @@ public struct TDNativeTonWalletCard: TDNativeObjectView, TDNativeObjectBacked, @
     public var backgroundNftAddress: String { swiftString(native.value.buffer_field(3)) }
 }
 
+public struct TDNativeTonWalletStakingInfo: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = 1634118606
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(isHalted: Bool, areDepositsClosed: Bool, annualRate: Double, stakedAmount: Int64, availableAmount: Int64, pendingAmount: Int64, roundCloseDate: Int) {
+        var arguments = tdlibkit.NativeArguments()
+        arguments.append_bool(isHalted)
+        arguments.append_bool(areDepositsClosed)
+        arguments.append_double(annualRate)
+        arguments.append_int64(stakedAmount)
+        arguments.append_int64(availableAmount)
+        arguments.append_int64(pendingAmount)
+        arguments.append_int32(nativeInt32(roundCloseDate))
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeTonWalletStakingInfo")
+        }
+        self = value
+    }
+
+    public static func make(isHalted: Bool, areDepositsClosed: Bool, annualRate: Double, stakedAmount: Int64, availableAmount: Int64, pendingAmount: Int64, roundCloseDate: Int) -> Self? {
+        Self(isHalted: isHalted, areDepositsClosed: areDepositsClosed, annualRate: annualRate, stakedAmount: stakedAmount, availableAmount: availableAmount, pendingAmount: pendingAmount, roundCloseDate: roundCloseDate)
+    }
+
+    public var isHalted: Bool { native.value.bool_field(0) }
+
+    public var areDepositsClosed: Bool { native.value.bool_field(1) }
+
+    public var annualRate: Double { native.value.double_field(2) }
+
+    public var stakedAmount: Int64 { native.value.int64_field(3) }
+
+    public var availableAmount: Int64 { native.value.int64_field(4) }
+
+    public var pendingAmount: Int64 { native.value.int64_field(5) }
+
+    public var roundCloseDate: Int { Int(native.value.int32_field(6)) }
+}
+
+public struct TDNativeTonWalletStakingTransaction: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = -944244883
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(destinationAddress: String, gramAmount: Int64, body: Data) {
+        var arguments = tdlibkit.NativeArguments()
+        arguments.append_buffer(nativeBuffer(destinationAddress))
+        arguments.append_int64(gramAmount)
+        arguments.append_buffer(nativeBuffer(body))
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeTonWalletStakingTransaction")
+        }
+        self = value
+    }
+
+    public static func make(destinationAddress: String, gramAmount: Int64, body: Data) -> Self? {
+        Self(destinationAddress: destinationAddress, gramAmount: gramAmount, body: body)
+    }
+
+    public var destinationAddress: String { swiftString(native.value.buffer_field(0)) }
+
+    public var gramAmount: Int64 { native.value.int64_field(1) }
+
+    public var body: Data { swiftData(native.value.buffer_field(2)) }
+}
+
 public struct TDNativeInputTonWalletCardSticker: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
     public static let typeID: Int32 = 296964261
     let native: NativeOwnedObject
@@ -20344,6 +20437,111 @@ public struct TDNativeTonWalletTransactionTypeTelegramGiftOfferExpiration: TDNat
     public var refundAmount: Int64 { native.value.int64_field(4) }
 }
 
+public struct TDNativeTonWalletTransactionTypeStakingDeposit: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = -905709914
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(amount: Int64) {
+        var arguments = tdlibkit.NativeArguments()
+        arguments.append_int64(amount)
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeTonWalletTransactionTypeStakingDeposit")
+        }
+        self = value
+    }
+
+    public static func make(amount: Int64) -> Self? {
+        Self(amount: amount)
+    }
+
+    public var amount: Int64 { native.value.int64_field(0) }
+}
+
+public struct TDNativeTonWalletTransactionTypeStakingWithdrawal: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = -73724245
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(amount: Int64) {
+        var arguments = tdlibkit.NativeArguments()
+        arguments.append_int64(amount)
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeTonWalletTransactionTypeStakingWithdrawal")
+        }
+        self = value
+    }
+
+    public static func make(amount: Int64) -> Self? {
+        Self(amount: amount)
+    }
+
+    public var amount: Int64 { native.value.int64_field(0) }
+}
+
+public struct TDNativeTonWalletTransactionTypeStakingWithdrawalRequest: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = 1480418712
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init() {
+        let arguments = tdlibkit.NativeArguments()
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeTonWalletTransactionTypeStakingWithdrawalRequest")
+        }
+        self = value
+    }
+
+    public static func make() -> Self? {
+        Self()
+    }
+}
+
 public struct TDNativeTonWalletTransactionTypeKeyChange: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
     public static let typeID: Int32 = 1748368342
     let native: NativeOwnedObject
@@ -20653,11 +20851,11 @@ public struct TDNativeTonConnectManifestInfo: TDNativeObjectView, TDNativeObject
 
     public var typeID: Int32 { Self.typeID }
 
-    public init(url: String, name: String, icon: TDNativeDocument) {
+    public init(url: String, name: String, icon: TDNativeDocument?) {
         var arguments = tdlibkit.NativeArguments()
         arguments.append_buffer(nativeBuffer(url))
         arguments.append_buffer(nativeBuffer(name))
-        arguments.append_object(icon.native.value)
+        arguments.append_object(icon?.native.value ?? tdlibkit.NativeObject())
         let object = NativeOwnedObject(
             value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
         )
@@ -20667,7 +20865,7 @@ public struct TDNativeTonConnectManifestInfo: TDNativeObjectView, TDNativeObject
         self = value
     }
 
-    public static func make(url: String, name: String, icon: TDNativeDocument) -> Self? {
+    public static func make(url: String, name: String, icon: TDNativeDocument?) -> Self? {
         Self(url: url, name: name, icon: icon)
     }
 
@@ -20675,12 +20873,9 @@ public struct TDNativeTonConnectManifestInfo: TDNativeObjectView, TDNativeObject
 
     public var name: String { swiftString(native.value.buffer_field(1)) }
 
-    public var icon: TDNativeDocument {
+    public var icon: TDNativeDocument? {
         let object = NativeOwnedObject(value: native.value.object_field(2))
-        guard let value = TDNativeDocument(native: object) else {
-            preconditionFailure("Required field icon is null")
-        }
-        return value
+        return TDNativeDocument(native: object)
     }
 }
 
@@ -23146,6 +23341,194 @@ public struct TDNativeCommunityMemberChats: TDNativeObjectView, TDNativeObjectBa
     }
 }
 
+public struct TDNativeCommunityAdministrator: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = 1126693316
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(userId: Int64, status: TDNativeCommunityMemberStatus) {
+        var arguments = tdlibkit.NativeArguments()
+        arguments.append_int64(userId)
+        arguments.append_object(status.native.value)
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeCommunityAdministrator")
+        }
+        self = value
+    }
+
+    public static func make(userId: Int64, status: TDNativeCommunityMemberStatus) -> Self? {
+        Self(userId: userId, status: status)
+    }
+
+    public var userId: Int64 { native.value.int64_field(0) }
+
+    public var status: TDNativeCommunityMemberStatus {
+        let object = NativeOwnedObject(value: native.value.object_field(1))
+        guard let value = TDNativeCommunityMemberStatus(native: object) else {
+            preconditionFailure("Required field status is null")
+        }
+        return value
+    }
+}
+
+public struct TDNativeCommunityAdministrators: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = 1708062536
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(administrators: [TDNativeCommunityAdministrator]) {
+        var arguments = tdlibkit.NativeArguments()
+        var nativeValues0 = tdlibkit.NativeObjectArray()
+        for value in administrators { nativeValues0.append(value.native.value) }
+        arguments.append_object_vector(nativeValues0)
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeCommunityAdministrators")
+        }
+        self = value
+    }
+
+    public static func make(administrators: [TDNativeCommunityAdministrator]) -> Self? {
+        Self(administrators: administrators)
+    }
+
+    public var administrators: [TDNativeCommunityAdministrator] {
+        let count = native.value.vector_count(0)
+        return (0..<count).compactMap { element in
+            let object = NativeOwnedObject(
+                value: native.value.vector_object_at(0, element)
+            )
+            return TDNativeCommunityAdministrator(native: object)
+        }
+    }
+}
+
+public struct TDNativeCommunityBannedMember: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = -954164280
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(memberId: TDNativeMessageSender, bannedByUserId: Int64, banDate: Int) {
+        var arguments = tdlibkit.NativeArguments()
+        arguments.append_object(memberId.native.value)
+        arguments.append_int64(bannedByUserId)
+        arguments.append_int32(nativeInt32(banDate))
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeCommunityBannedMember")
+        }
+        self = value
+    }
+
+    public static func make(memberId: TDNativeMessageSender, bannedByUserId: Int64, banDate: Int) -> Self? {
+        Self(memberId: memberId, bannedByUserId: bannedByUserId, banDate: banDate)
+    }
+
+    public var memberId: TDNativeMessageSender {
+        let object = NativeOwnedObject(value: native.value.object_field(0))
+        guard let value = TDNativeMessageSender(native: object) else {
+            preconditionFailure("Required field memberId is null")
+        }
+        return value
+    }
+
+    public var bannedByUserId: Int64 { native.value.int64_field(1) }
+
+    public var banDate: Int { Int(native.value.int32_field(2)) }
+}
+
+public struct TDNativeCommunityBannedMembers: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = -370599715
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(totalCount: Int, members: [TDNativeCommunityBannedMember]) {
+        var arguments = tdlibkit.NativeArguments()
+        arguments.append_int32(nativeInt32(totalCount))
+        var nativeValues1 = tdlibkit.NativeObjectArray()
+        for value in members { nativeValues1.append(value.native.value) }
+        arguments.append_object_vector(nativeValues1)
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeCommunityBannedMembers")
+        }
+        self = value
+    }
+
+    public static func make(totalCount: Int, members: [TDNativeCommunityBannedMember]) -> Self? {
+        Self(totalCount: totalCount, members: members)
+    }
+
+    public var totalCount: Int { Int(native.value.int32_field(0)) }
+
+    public var members: [TDNativeCommunityBannedMember] {
+        let count = native.value.vector_count(1)
+        return (0..<count).compactMap { element in
+            let object = NativeOwnedObject(
+                value: native.value.vector_object_at(1, element)
+            )
+            return TDNativeCommunityBannedMember(native: object)
+        }
+    }
+}
+
 public struct TDNativeUserRating: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
     public static let typeID: Int32 = 532047235
     let native: NativeOwnedObject
@@ -23668,8 +24051,8 @@ public struct TDNativeUser: TDNativeObjectView, TDNativeObjectBacked, @unchecked
     public var addedToAttachmentMenu: Bool { native.value.bool_field(26) }
 }
 
-public struct TDNativeBotInfo: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
-    public static let typeID: Int32 = -586441582
+public struct TDNativeBotProfileWidget: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = -402520087
     let native: NativeOwnedObject
 
     init?(native: NativeOwnedObject) {
@@ -23685,7 +24068,58 @@ public struct TDNativeBotInfo: TDNativeObjectView, TDNativeObjectBacked, @unchec
 
     public var typeID: Int32 { Self.typeID }
 
-    public init(shortDescription: String, description: String, photo: TDNativePhoto?, animation: TDNativeAnimation?, managerBotUserId: Int64, menuButton: TDNativeBotMenuButton?, commands: [TDNativeBotCommand], privacyPolicyUrl: String, defaultGroupAdministratorRights: TDNativeChatAdministratorRights?, defaultChannelAdministratorRights: TDNativeChatAdministratorRights?, affiliateProgram: TDNativeAffiliateProgramInfo?, webAppBackgroundLightColor: Int, webAppBackgroundDarkColor: Int, webAppHeaderLightColor: Int, webAppHeaderDarkColor: Int, verificationParameters: TDNativeBotVerificationParameters?, canGetRevenueStatistics: Bool, canManageEmojiStatus: Bool, hasMediaPreviews: Bool, editCommandsLink: TDNativeInternalLinkType?, editDescriptionLink: TDNativeInternalLinkType?, editDescriptionMediaLink: TDNativeInternalLinkType?, editSettingsLink: TDNativeInternalLinkType?) {
+    public init(html: String, publicData: String, chatData: String, isBotStarted: Bool, canSendQueries: Bool, canSendBackgroundQueries: Bool) {
+        var arguments = tdlibkit.NativeArguments()
+        arguments.append_buffer(nativeBuffer(html))
+        arguments.append_buffer(nativeBuffer(publicData))
+        arguments.append_buffer(nativeBuffer(chatData))
+        arguments.append_bool(isBotStarted)
+        arguments.append_bool(canSendQueries)
+        arguments.append_bool(canSendBackgroundQueries)
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeBotProfileWidget")
+        }
+        self = value
+    }
+
+    public static func make(html: String, publicData: String, chatData: String, isBotStarted: Bool, canSendQueries: Bool, canSendBackgroundQueries: Bool) -> Self? {
+        Self(html: html, publicData: publicData, chatData: chatData, isBotStarted: isBotStarted, canSendQueries: canSendQueries, canSendBackgroundQueries: canSendBackgroundQueries)
+    }
+
+    public var html: String { swiftString(native.value.buffer_field(0)) }
+
+    public var publicData: String { swiftString(native.value.buffer_field(1)) }
+
+    public var chatData: String { swiftString(native.value.buffer_field(2)) }
+
+    public var isBotStarted: Bool { native.value.bool_field(3) }
+
+    public var canSendQueries: Bool { native.value.bool_field(4) }
+
+    public var canSendBackgroundQueries: Bool { native.value.bool_field(5) }
+}
+
+public struct TDNativeBotInfo: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = -228023156
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(shortDescription: String, description: String, photo: TDNativePhoto?, animation: TDNativeAnimation?, managerBotUserId: Int64, menuButton: TDNativeBotMenuButton?, commands: [TDNativeBotCommand], privacyPolicyUrl: String, defaultGroupAdministratorRights: TDNativeChatAdministratorRights?, defaultChannelAdministratorRights: TDNativeChatAdministratorRights?, affiliateProgram: TDNativeAffiliateProgramInfo?, webAppBackgroundLightColor: Int, webAppBackgroundDarkColor: Int, webAppHeaderLightColor: Int, webAppHeaderDarkColor: Int, verificationParameters: TDNativeBotVerificationParameters?, canGetRevenueStatistics: Bool, canManageEmojiStatus: Bool, hasMediaPreviews: Bool, profileWidget: TDNativeBotProfileWidget?, editCommandsLink: TDNativeInternalLinkType?, editDescriptionLink: TDNativeInternalLinkType?, editDescriptionMediaLink: TDNativeInternalLinkType?, editSettingsLink: TDNativeInternalLinkType?) {
         var arguments = tdlibkit.NativeArguments()
         arguments.append_buffer(nativeBuffer(shortDescription))
         arguments.append_buffer(nativeBuffer(description))
@@ -23708,6 +24142,7 @@ public struct TDNativeBotInfo: TDNativeObjectView, TDNativeObjectBacked, @unchec
         arguments.append_bool(canGetRevenueStatistics)
         arguments.append_bool(canManageEmojiStatus)
         arguments.append_bool(hasMediaPreviews)
+        arguments.append_object(profileWidget?.native.value ?? tdlibkit.NativeObject())
         arguments.append_object(editCommandsLink?.native.value ?? tdlibkit.NativeObject())
         arguments.append_object(editDescriptionLink?.native.value ?? tdlibkit.NativeObject())
         arguments.append_object(editDescriptionMediaLink?.native.value ?? tdlibkit.NativeObject())
@@ -23721,8 +24156,8 @@ public struct TDNativeBotInfo: TDNativeObjectView, TDNativeObjectBacked, @unchec
         self = value
     }
 
-    public static func make(shortDescription: String, description: String, photo: TDNativePhoto?, animation: TDNativeAnimation?, managerBotUserId: Int64, menuButton: TDNativeBotMenuButton?, commands: [TDNativeBotCommand], privacyPolicyUrl: String, defaultGroupAdministratorRights: TDNativeChatAdministratorRights?, defaultChannelAdministratorRights: TDNativeChatAdministratorRights?, affiliateProgram: TDNativeAffiliateProgramInfo?, webAppBackgroundLightColor: Int, webAppBackgroundDarkColor: Int, webAppHeaderLightColor: Int, webAppHeaderDarkColor: Int, verificationParameters: TDNativeBotVerificationParameters?, canGetRevenueStatistics: Bool, canManageEmojiStatus: Bool, hasMediaPreviews: Bool, editCommandsLink: TDNativeInternalLinkType?, editDescriptionLink: TDNativeInternalLinkType?, editDescriptionMediaLink: TDNativeInternalLinkType?, editSettingsLink: TDNativeInternalLinkType?) -> Self? {
-        Self(shortDescription: shortDescription, description: description, photo: photo, animation: animation, managerBotUserId: managerBotUserId, menuButton: menuButton, commands: commands, privacyPolicyUrl: privacyPolicyUrl, defaultGroupAdministratorRights: defaultGroupAdministratorRights, defaultChannelAdministratorRights: defaultChannelAdministratorRights, affiliateProgram: affiliateProgram, webAppBackgroundLightColor: webAppBackgroundLightColor, webAppBackgroundDarkColor: webAppBackgroundDarkColor, webAppHeaderLightColor: webAppHeaderLightColor, webAppHeaderDarkColor: webAppHeaderDarkColor, verificationParameters: verificationParameters, canGetRevenueStatistics: canGetRevenueStatistics, canManageEmojiStatus: canManageEmojiStatus, hasMediaPreviews: hasMediaPreviews, editCommandsLink: editCommandsLink, editDescriptionLink: editDescriptionLink, editDescriptionMediaLink: editDescriptionMediaLink, editSettingsLink: editSettingsLink)
+    public static func make(shortDescription: String, description: String, photo: TDNativePhoto?, animation: TDNativeAnimation?, managerBotUserId: Int64, menuButton: TDNativeBotMenuButton?, commands: [TDNativeBotCommand], privacyPolicyUrl: String, defaultGroupAdministratorRights: TDNativeChatAdministratorRights?, defaultChannelAdministratorRights: TDNativeChatAdministratorRights?, affiliateProgram: TDNativeAffiliateProgramInfo?, webAppBackgroundLightColor: Int, webAppBackgroundDarkColor: Int, webAppHeaderLightColor: Int, webAppHeaderDarkColor: Int, verificationParameters: TDNativeBotVerificationParameters?, canGetRevenueStatistics: Bool, canManageEmojiStatus: Bool, hasMediaPreviews: Bool, profileWidget: TDNativeBotProfileWidget?, editCommandsLink: TDNativeInternalLinkType?, editDescriptionLink: TDNativeInternalLinkType?, editDescriptionMediaLink: TDNativeInternalLinkType?, editSettingsLink: TDNativeInternalLinkType?) -> Self? {
+        Self(shortDescription: shortDescription, description: description, photo: photo, animation: animation, managerBotUserId: managerBotUserId, menuButton: menuButton, commands: commands, privacyPolicyUrl: privacyPolicyUrl, defaultGroupAdministratorRights: defaultGroupAdministratorRights, defaultChannelAdministratorRights: defaultChannelAdministratorRights, affiliateProgram: affiliateProgram, webAppBackgroundLightColor: webAppBackgroundLightColor, webAppBackgroundDarkColor: webAppBackgroundDarkColor, webAppHeaderLightColor: webAppHeaderLightColor, webAppHeaderDarkColor: webAppHeaderDarkColor, verificationParameters: verificationParameters, canGetRevenueStatistics: canGetRevenueStatistics, canManageEmojiStatus: canManageEmojiStatus, hasMediaPreviews: hasMediaPreviews, profileWidget: profileWidget, editCommandsLink: editCommandsLink, editDescriptionLink: editDescriptionLink, editDescriptionMediaLink: editDescriptionMediaLink, editSettingsLink: editSettingsLink)
     }
 
     public var shortDescription: String { swiftString(native.value.buffer_field(0)) }
@@ -23792,23 +24227,28 @@ public struct TDNativeBotInfo: TDNativeObjectView, TDNativeObjectBacked, @unchec
 
     public var hasMediaPreviews: Bool { native.value.bool_field(18) }
 
-    public var editCommandsLink: TDNativeInternalLinkType? {
+    public var profileWidget: TDNativeBotProfileWidget? {
         let object = NativeOwnedObject(value: native.value.object_field(19))
-        return TDNativeInternalLinkType(native: object)
+        return TDNativeBotProfileWidget(native: object)
     }
 
-    public var editDescriptionLink: TDNativeInternalLinkType? {
+    public var editCommandsLink: TDNativeInternalLinkType? {
         let object = NativeOwnedObject(value: native.value.object_field(20))
         return TDNativeInternalLinkType(native: object)
     }
 
-    public var editDescriptionMediaLink: TDNativeInternalLinkType? {
+    public var editDescriptionLink: TDNativeInternalLinkType? {
         let object = NativeOwnedObject(value: native.value.object_field(21))
         return TDNativeInternalLinkType(native: object)
     }
 
-    public var editSettingsLink: TDNativeInternalLinkType? {
+    public var editDescriptionMediaLink: TDNativeInternalLinkType? {
         let object = NativeOwnedObject(value: native.value.object_field(22))
+        return TDNativeInternalLinkType(native: object)
+    }
+
+    public var editSettingsLink: TDNativeInternalLinkType? {
+        let object = NativeOwnedObject(value: native.value.object_field(23))
         return TDNativeInternalLinkType(native: object)
     }
 }
@@ -26110,7 +26550,7 @@ public struct TDNativeBasicGroupFullInfo: TDNativeObjectView, TDNativeObjectBack
 }
 
 public struct TDNativeSupergroup: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
-    public static let typeID: Int32 = -1673662503
+    public static let typeID: Int32 = 1081293940
     let native: NativeOwnedObject
 
     init?(native: NativeOwnedObject) {
@@ -26126,7 +26566,7 @@ public struct TDNativeSupergroup: TDNativeObjectView, TDNativeObjectBacked, @unc
 
     public var typeID: Int32 { Self.typeID }
 
-    public init(id: Int64, usernames: TDNativeUsernames?, date: Int, status: TDNativeChatMemberStatus, memberCount: Int, boostLevel: Int, hasAutomaticTranslation: Bool, hasLinkedChat: Bool, hasLocation: Bool, signMessages: Bool, showMessageSender: Bool, joinToSendMessages: Bool, joinByRequest: Bool, isSlowModeEnabled: Bool, isChannel: Bool, isBroadcastGroup: Bool, isForum: Bool, isDirectMessagesGroup: Bool, isAdministeredDirectMessagesGroup: Bool, verificationStatus: TDNativeVerificationStatus?, hasDirectMessagesGroup: Bool, hasForumTabs: Bool, hasForumSidebar: Bool, restrictionInfo: TDNativeRestrictionInfo?, paidMessageStarCount: Int64, activeStoryState: TDNativeActiveStoryState?) {
+    public init(id: Int64, usernames: TDNativeUsernames?, date: Int, status: TDNativeChatMemberStatus, memberCount: Int, boostLevel: Int, hasAutomaticTranslation: Bool, hasLinkedChat: Bool, hasLocation: Bool, signMessages: Bool, showMessageSender: Bool, isHiddenFromChatLists: Bool, joinToSendMessages: Bool, joinByRequest: Bool, isSlowModeEnabled: Bool, isChannel: Bool, isBroadcastGroup: Bool, isForum: Bool, isDirectMessagesGroup: Bool, isAdministeredDirectMessagesGroup: Bool, verificationStatus: TDNativeVerificationStatus?, hasDirectMessagesGroup: Bool, hasForumTabs: Bool, hasForumSidebar: Bool, restrictionInfo: TDNativeRestrictionInfo?, paidMessageStarCount: Int64, activeStoryState: TDNativeActiveStoryState?) {
         var arguments = tdlibkit.NativeArguments()
         arguments.append_int64(id)
         arguments.append_object(usernames?.native.value ?? tdlibkit.NativeObject())
@@ -26139,6 +26579,7 @@ public struct TDNativeSupergroup: TDNativeObjectView, TDNativeObjectBacked, @unc
         arguments.append_bool(hasLocation)
         arguments.append_bool(signMessages)
         arguments.append_bool(showMessageSender)
+        arguments.append_bool(isHiddenFromChatLists)
         arguments.append_bool(joinToSendMessages)
         arguments.append_bool(joinByRequest)
         arguments.append_bool(isSlowModeEnabled)
@@ -26163,8 +26604,8 @@ public struct TDNativeSupergroup: TDNativeObjectView, TDNativeObjectBacked, @unc
         self = value
     }
 
-    public static func make(id: Int64, usernames: TDNativeUsernames?, date: Int, status: TDNativeChatMemberStatus, memberCount: Int, boostLevel: Int, hasAutomaticTranslation: Bool, hasLinkedChat: Bool, hasLocation: Bool, signMessages: Bool, showMessageSender: Bool, joinToSendMessages: Bool, joinByRequest: Bool, isSlowModeEnabled: Bool, isChannel: Bool, isBroadcastGroup: Bool, isForum: Bool, isDirectMessagesGroup: Bool, isAdministeredDirectMessagesGroup: Bool, verificationStatus: TDNativeVerificationStatus?, hasDirectMessagesGroup: Bool, hasForumTabs: Bool, hasForumSidebar: Bool, restrictionInfo: TDNativeRestrictionInfo?, paidMessageStarCount: Int64, activeStoryState: TDNativeActiveStoryState?) -> Self? {
-        Self(id: id, usernames: usernames, date: date, status: status, memberCount: memberCount, boostLevel: boostLevel, hasAutomaticTranslation: hasAutomaticTranslation, hasLinkedChat: hasLinkedChat, hasLocation: hasLocation, signMessages: signMessages, showMessageSender: showMessageSender, joinToSendMessages: joinToSendMessages, joinByRequest: joinByRequest, isSlowModeEnabled: isSlowModeEnabled, isChannel: isChannel, isBroadcastGroup: isBroadcastGroup, isForum: isForum, isDirectMessagesGroup: isDirectMessagesGroup, isAdministeredDirectMessagesGroup: isAdministeredDirectMessagesGroup, verificationStatus: verificationStatus, hasDirectMessagesGroup: hasDirectMessagesGroup, hasForumTabs: hasForumTabs, hasForumSidebar: hasForumSidebar, restrictionInfo: restrictionInfo, paidMessageStarCount: paidMessageStarCount, activeStoryState: activeStoryState)
+    public static func make(id: Int64, usernames: TDNativeUsernames?, date: Int, status: TDNativeChatMemberStatus, memberCount: Int, boostLevel: Int, hasAutomaticTranslation: Bool, hasLinkedChat: Bool, hasLocation: Bool, signMessages: Bool, showMessageSender: Bool, isHiddenFromChatLists: Bool, joinToSendMessages: Bool, joinByRequest: Bool, isSlowModeEnabled: Bool, isChannel: Bool, isBroadcastGroup: Bool, isForum: Bool, isDirectMessagesGroup: Bool, isAdministeredDirectMessagesGroup: Bool, verificationStatus: TDNativeVerificationStatus?, hasDirectMessagesGroup: Bool, hasForumTabs: Bool, hasForumSidebar: Bool, restrictionInfo: TDNativeRestrictionInfo?, paidMessageStarCount: Int64, activeStoryState: TDNativeActiveStoryState?) -> Self? {
+        Self(id: id, usernames: usernames, date: date, status: status, memberCount: memberCount, boostLevel: boostLevel, hasAutomaticTranslation: hasAutomaticTranslation, hasLinkedChat: hasLinkedChat, hasLocation: hasLocation, signMessages: signMessages, showMessageSender: showMessageSender, isHiddenFromChatLists: isHiddenFromChatLists, joinToSendMessages: joinToSendMessages, joinByRequest: joinByRequest, isSlowModeEnabled: isSlowModeEnabled, isChannel: isChannel, isBroadcastGroup: isBroadcastGroup, isForum: isForum, isDirectMessagesGroup: isDirectMessagesGroup, isAdministeredDirectMessagesGroup: isAdministeredDirectMessagesGroup, verificationStatus: verificationStatus, hasDirectMessagesGroup: hasDirectMessagesGroup, hasForumTabs: hasForumTabs, hasForumSidebar: hasForumSidebar, restrictionInfo: restrictionInfo, paidMessageStarCount: paidMessageStarCount, activeStoryState: activeStoryState)
     }
 
     public var id: Int64 { native.value.int64_field(0) }
@@ -26198,42 +26639,44 @@ public struct TDNativeSupergroup: TDNativeObjectView, TDNativeObjectBacked, @unc
 
     public var showMessageSender: Bool { native.value.bool_field(10) }
 
-    public var joinToSendMessages: Bool { native.value.bool_field(11) }
+    public var isHiddenFromChatLists: Bool { native.value.bool_field(11) }
 
-    public var joinByRequest: Bool { native.value.bool_field(12) }
+    public var joinToSendMessages: Bool { native.value.bool_field(12) }
 
-    public var isSlowModeEnabled: Bool { native.value.bool_field(13) }
+    public var joinByRequest: Bool { native.value.bool_field(13) }
 
-    public var isChannel: Bool { native.value.bool_field(14) }
+    public var isSlowModeEnabled: Bool { native.value.bool_field(14) }
 
-    public var isBroadcastGroup: Bool { native.value.bool_field(15) }
+    public var isChannel: Bool { native.value.bool_field(15) }
 
-    public var isForum: Bool { native.value.bool_field(16) }
+    public var isBroadcastGroup: Bool { native.value.bool_field(16) }
 
-    public var isDirectMessagesGroup: Bool { native.value.bool_field(17) }
+    public var isForum: Bool { native.value.bool_field(17) }
 
-    public var isAdministeredDirectMessagesGroup: Bool { native.value.bool_field(18) }
+    public var isDirectMessagesGroup: Bool { native.value.bool_field(18) }
+
+    public var isAdministeredDirectMessagesGroup: Bool { native.value.bool_field(19) }
 
     public var verificationStatus: TDNativeVerificationStatus? {
-        let object = NativeOwnedObject(value: native.value.object_field(19))
+        let object = NativeOwnedObject(value: native.value.object_field(20))
         return TDNativeVerificationStatus(native: object)
     }
 
-    public var hasDirectMessagesGroup: Bool { native.value.bool_field(20) }
+    public var hasDirectMessagesGroup: Bool { native.value.bool_field(21) }
 
-    public var hasForumTabs: Bool { native.value.bool_field(21) }
+    public var hasForumTabs: Bool { native.value.bool_field(22) }
 
-    public var hasForumSidebar: Bool { native.value.bool_field(22) }
+    public var hasForumSidebar: Bool { native.value.bool_field(23) }
 
     public var restrictionInfo: TDNativeRestrictionInfo? {
-        let object = NativeOwnedObject(value: native.value.object_field(23))
+        let object = NativeOwnedObject(value: native.value.object_field(24))
         return TDNativeRestrictionInfo(native: object)
     }
 
-    public var paidMessageStarCount: Int64 { native.value.int64_field(24) }
+    public var paidMessageStarCount: Int64 { native.value.int64_field(25) }
 
     public var activeStoryState: TDNativeActiveStoryState? {
-        let object = NativeOwnedObject(value: native.value.object_field(25))
+        let object = NativeOwnedObject(value: native.value.object_field(26))
         return TDNativeActiveStoryState(native: object)
     }
 }
@@ -29653,6 +30096,639 @@ public struct TDNativeChatMessageCounts: TDNativeObjectView, TDNativeObjectBacke
     }
 }
 
+public struct TDNativeNewsfeedPosition: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = 661342614
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(date: Int, chatId: Int64, messageId: Int64) {
+        var arguments = tdlibkit.NativeArguments()
+        arguments.append_int32(nativeInt32(date))
+        arguments.append_int64(chatId)
+        arguments.append_int64(messageId)
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeNewsfeedPosition")
+        }
+        self = value
+    }
+
+    public static func make(date: Int, chatId: Int64, messageId: Int64) -> Self? {
+        Self(date: date, chatId: chatId, messageId: messageId)
+    }
+
+    public var date: Int { Int(native.value.int32_field(0)) }
+
+    public var chatId: Int64 { native.value.int64_field(1) }
+
+    public var messageId: Int64 { native.value.int64_field(2) }
+}
+
+public struct TDNativeNewsfeedItemMessage: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = -659215480
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(message: TDNativeMessage, recommendationRank: Int) {
+        var arguments = tdlibkit.NativeArguments()
+        arguments.append_object(message.native.value)
+        arguments.append_int32(nativeInt32(recommendationRank))
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeNewsfeedItemMessage")
+        }
+        self = value
+    }
+
+    public static func make(message: TDNativeMessage, recommendationRank: Int) -> Self? {
+        Self(message: message, recommendationRank: recommendationRank)
+    }
+
+    public var message: TDNativeMessage {
+        let object = NativeOwnedObject(value: native.value.object_field(0))
+        guard let value = TDNativeMessage(native: object) else {
+            preconditionFailure("Required field message is null")
+        }
+        return value
+    }
+
+    public var recommendationRank: Int { Int(native.value.int32_field(1)) }
+}
+
+public struct TDNativeNewsfeedItemMessageAlbum: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = 149473074
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(messages: [TDNativeMessage], firstRecommendationRank: Int) {
+        var arguments = tdlibkit.NativeArguments()
+        var nativeValues0 = tdlibkit.NativeObjectArray()
+        for value in messages { nativeValues0.append(value.native.value) }
+        arguments.append_object_vector(nativeValues0)
+        arguments.append_int32(nativeInt32(firstRecommendationRank))
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeNewsfeedItemMessageAlbum")
+        }
+        self = value
+    }
+
+    public static func make(messages: [TDNativeMessage], firstRecommendationRank: Int) -> Self? {
+        Self(messages: messages, firstRecommendationRank: firstRecommendationRank)
+    }
+
+    public var messages: [TDNativeMessage] {
+        let count = native.value.vector_count(0)
+        return (0..<count).compactMap { element in
+            let object = NativeOwnedObject(
+                value: native.value.vector_object_at(0, element)
+            )
+            return TDNativeMessage(native: object)
+        }
+    }
+
+    public var firstRecommendationRank: Int { Int(native.value.int32_field(1)) }
+}
+
+public struct TDNativeNewsfeedItemInterestCategories: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = 1725218673
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init() {
+        let arguments = tdlibkit.NativeArguments()
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeNewsfeedItemInterestCategories")
+        }
+        self = value
+    }
+
+    public static func make() -> Self? {
+        Self()
+    }
+}
+
+public struct TDNativeNewsfeedRecommendations: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = -1825688399
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(recommendationId: Int64, items: [TDNativeNewsfeedItem]) {
+        var arguments = tdlibkit.NativeArguments()
+        arguments.append_int64(recommendationId)
+        var nativeValues1 = tdlibkit.NativeObjectArray()
+        for value in items { nativeValues1.append(value.native.value) }
+        arguments.append_object_vector(nativeValues1)
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeNewsfeedRecommendations")
+        }
+        self = value
+    }
+
+    public static func make(recommendationId: Int64, items: [TDNativeNewsfeedItem]) -> Self? {
+        Self(recommendationId: recommendationId, items: items)
+    }
+
+    public var recommendationId: Int64 { native.value.int64_field(0) }
+
+    public var items: [TDNativeNewsfeedItem] {
+        let count = native.value.vector_count(1)
+        return (0..<count).compactMap { element in
+            let object = NativeOwnedObject(
+                value: native.value.vector_object_at(1, element)
+            )
+            return TDNativeNewsfeedItem(native: object)
+        }
+    }
+}
+
+public struct TDNativeNewsfeedRecommendation: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = 591078619
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(recommendationId: Int64, rank: Int) {
+        var arguments = tdlibkit.NativeArguments()
+        arguments.append_int64(recommendationId)
+        arguments.append_int32(nativeInt32(rank))
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeNewsfeedRecommendation")
+        }
+        self = value
+    }
+
+    public static func make(recommendationId: Int64, rank: Int) -> Self? {
+        Self(recommendationId: recommendationId, rank: rank)
+    }
+
+    public var recommendationId: Int64 { native.value.int64_field(0) }
+
+    public var rank: Int { Int(native.value.int32_field(1)) }
+}
+
+public struct TDNativeNewsfeedInterestCategory: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = 632789775
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(id: Int, title: String, emoji: String, customEmojiId: Int64) {
+        var arguments = tdlibkit.NativeArguments()
+        arguments.append_int32(nativeInt32(id))
+        arguments.append_buffer(nativeBuffer(title))
+        arguments.append_buffer(nativeBuffer(emoji))
+        arguments.append_int64(customEmojiId)
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeNewsfeedInterestCategory")
+        }
+        self = value
+    }
+
+    public static func make(id: Int, title: String, emoji: String, customEmojiId: Int64) -> Self? {
+        Self(id: id, title: title, emoji: emoji, customEmojiId: customEmojiId)
+    }
+
+    public var id: Int { Int(native.value.int32_field(0)) }
+
+    public var title: String { swiftString(native.value.buffer_field(1)) }
+
+    public var emoji: String { swiftString(native.value.buffer_field(2)) }
+
+    public var customEmojiId: Int64 { native.value.int64_field(3) }
+}
+
+public struct TDNativeNewsfeedInterestCategories: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = -693437440
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(categories: [TDNativeNewsfeedInterestCategory], selectedCategoryIds: [Int]) {
+        var arguments = tdlibkit.NativeArguments()
+        var nativeValues0 = tdlibkit.NativeObjectArray()
+        for value in categories { nativeValues0.append(value.native.value) }
+        arguments.append_object_vector(nativeValues0)
+        let nativeValues1 = selectedCategoryIds.map(nativeInt32)
+        nativeValues1.withUnsafeBufferPointer { buffer in
+            arguments.append_int32_vector(buffer.baseAddress, buffer.count)
+        }
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeNewsfeedInterestCategories")
+        }
+        self = value
+    }
+
+    public static func make(categories: [TDNativeNewsfeedInterestCategory], selectedCategoryIds: [Int]) -> Self? {
+        Self(categories: categories, selectedCategoryIds: selectedCategoryIds)
+    }
+
+    public var categories: [TDNativeNewsfeedInterestCategory] {
+        let count = native.value.vector_count(0)
+        return (0..<count).compactMap { element in
+            let object = NativeOwnedObject(
+                value: native.value.vector_object_at(0, element)
+            )
+            return TDNativeNewsfeedInterestCategory(native: object)
+        }
+    }
+
+    public var selectedCategoryIds: [Int] {
+        let count = native.value.vector_count(1)
+        return (0..<count).map { element in Int(native.value.vector_int32_at(1, element)) }
+    }
+}
+
+public struct TDNativeNewsfeedActionShareMessage: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = 961955251
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init() {
+        let arguments = tdlibkit.NativeArguments()
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeNewsfeedActionShareMessage")
+        }
+        self = value
+    }
+
+    public static func make() -> Self? {
+        Self()
+    }
+}
+
+public struct TDNativeNewsfeedActionCopyMessageLink: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = 1429737588
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init() {
+        let arguments = tdlibkit.NativeArguments()
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeNewsfeedActionCopyMessageLink")
+        }
+        self = value
+    }
+
+    public static func make() -> Self? {
+        Self()
+    }
+}
+
+public struct TDNativeNewsfeedActionOpenLink: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = -1622155566
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(isInApp: Bool) {
+        var arguments = tdlibkit.NativeArguments()
+        arguments.append_bool(isInApp)
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeNewsfeedActionOpenLink")
+        }
+        self = value
+    }
+
+    public static func make(isInApp: Bool) -> Self? {
+        Self(isInApp: isInApp)
+    }
+
+    public var isInApp: Bool { native.value.bool_field(0) }
+}
+
+public struct TDNativeNewsfeedActionOpenMedia: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = -1138960608
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(fileType: TDNativeFileType) {
+        var arguments = tdlibkit.NativeArguments()
+        arguments.append_object(fileType.native.value)
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeNewsfeedActionOpenMedia")
+        }
+        self = value
+    }
+
+    public static func make(fileType: TDNativeFileType) -> Self? {
+        Self(fileType: fileType)
+    }
+
+    public var fileType: TDNativeFileType {
+        let object = NativeOwnedObject(value: native.value.object_field(0))
+        guard let value = TDNativeFileType(native: object) else {
+            preconditionFailure("Required field fileType is null")
+        }
+        return value
+    }
+}
+
+public struct TDNativeNewsfeedActionHideChat: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = -2121453993
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init() {
+        let arguments = tdlibkit.NativeArguments()
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeNewsfeedActionHideChat")
+        }
+        self = value
+    }
+
+    public static func make() -> Self? {
+        Self()
+    }
+}
+
+public struct TDNativeNewsfeedActionOpenChat: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = 2027328975
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init() {
+        let arguments = tdlibkit.NativeArguments()
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeNewsfeedActionOpenChat")
+        }
+        self = value
+    }
+
+    public static func make() -> Self? {
+        Self()
+    }
+}
+
+public struct TDNativeNewsfeedActionOpenMessage: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = -1016360307
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init() {
+        let arguments = tdlibkit.NativeArguments()
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeNewsfeedActionOpenMessage")
+        }
+        self = value
+    }
+
+    public static func make() -> Self? {
+        Self()
+    }
+}
+
+public struct TDNativeNewsfeedActionOpenInstantView: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = 822765576
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init() {
+        let arguments = tdlibkit.NativeArguments()
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeNewsfeedActionOpenInstantView")
+        }
+        self = value
+    }
+
+    public static func make() -> Self? {
+        Self()
+    }
+}
+
 public struct TDNativeBusinessMessage: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
     public static let typeID: Int32 = -94353850
     let native: NativeOwnedObject
@@ -30077,6 +31153,72 @@ public struct TDNativeMessageSourceScreenshot: TDNativeObjectView, TDNativeObjec
     }
 }
 
+public struct TDNativeMessageSourceNewsfeed: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = 201379686
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init() {
+        let arguments = tdlibkit.NativeArguments()
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeMessageSourceNewsfeed")
+        }
+        self = value
+    }
+
+    public static func make() -> Self? {
+        Self()
+    }
+}
+
+public struct TDNativeMessageSourceStory: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = 2031513870
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init() {
+        let arguments = tdlibkit.NativeArguments()
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeMessageSourceStory")
+        }
+        self = value
+    }
+
+    public static func make() -> Self? {
+        Self()
+    }
+}
+
 public struct TDNativeMessageSourceOther: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
     public static let typeID: Int32 = 901818114
     let native: NativeOwnedObject
@@ -30277,6 +31419,58 @@ public struct TDNativeSponsoredMessages: TDNativeObjectView, TDNativeObjectBacke
     }
 
     public var messagesBetween: Int { Int(native.value.int32_field(1)) }
+}
+
+public struct TDNativeNewsfeedSponsoredMessages: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = -684327717
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(messages: [TDNativeSponsoredMessage], messagesBeforeFirst: Int, messagesBetween: Int) {
+        var arguments = tdlibkit.NativeArguments()
+        var nativeValues0 = tdlibkit.NativeObjectArray()
+        for value in messages { nativeValues0.append(value.native.value) }
+        arguments.append_object_vector(nativeValues0)
+        arguments.append_int32(nativeInt32(messagesBeforeFirst))
+        arguments.append_int32(nativeInt32(messagesBetween))
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeNewsfeedSponsoredMessages")
+        }
+        self = value
+    }
+
+    public static func make(messages: [TDNativeSponsoredMessage], messagesBeforeFirst: Int, messagesBetween: Int) -> Self? {
+        Self(messages: messages, messagesBeforeFirst: messagesBeforeFirst, messagesBetween: messagesBetween)
+    }
+
+    public var messages: [TDNativeSponsoredMessage] {
+        let count = native.value.vector_count(0)
+        return (0..<count).compactMap { element in
+            let object = NativeOwnedObject(
+                value: native.value.vector_object_at(0, element)
+            )
+            return TDNativeSponsoredMessage(native: object)
+        }
+    }
+
+    public var messagesBeforeFirst: Int { Int(native.value.int32_field(1)) }
+
+    public var messagesBetween: Int { Int(native.value.int32_field(2)) }
 }
 
 public struct TDNativeSponsoredChat: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
@@ -32371,7 +33565,7 @@ public struct TDNativeVideoChat: TDNativeObjectView, TDNativeObjectBacked, @unch
 }
 
 public struct TDNativeChat: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
-    public static let typeID: Int32 = 765433541
+    public static let typeID: Int32 = 514365315
     let native: NativeOwnedObject
 
     init?(native: NativeOwnedObject) {
@@ -32387,7 +33581,7 @@ public struct TDNativeChat: TDNativeObjectView, TDNativeObjectBacked, @unchecked
 
     public var typeID: Int32 { Self.typeID }
 
-    public init(id: Int64, type: TDNativeChatType, title: String, photo: TDNativeChatPhotoInfo?, accentColorId: Int, backgroundCustomEmojiId: Int64, upgradedGiftColors: TDNativeUpgradedGiftColors?, profileAccentColorId: Int, profileBackgroundCustomEmojiId: Int64, permissions: TDNativeChatPermissions, lastMessage: TDNativeMessage?, positions: [TDNativeChatPosition], chatLists: [TDNativeChatList], messageSenderId: TDNativeMessageSender?, blockList: TDNativeBlockList?, hasProtectedContent: Bool, isTranslatable: Bool, isMarkedAsUnread: Bool, viewAsTopics: Bool, hasScheduledMessages: Bool, hasWelcomeMessages: Bool, canBeDeletedOnlyForSelf: Bool, canBeDeletedForAllUsers: Bool, canBeReported: Bool, defaultDisableNotification: Bool, unreadCount: Int, lastReadInboxMessageId: Int64, lastReadOutboxMessageId: Int64, unreadMentionCount: Int, unreadReactionCount: Int, unreadPollVoteCount: Int, notificationSettings: TDNativeChatNotificationSettings, availableReactions: TDNativeChatAvailableReactions, messageAutoDeleteTime: Int, emojiStatus: TDNativeEmojiStatus?, background: TDNativeChatBackground?, theme: TDNativeChatTheme?, actionBar: TDNativeChatActionBar?, businessBotManageBar: TDNativeBusinessBotManageBar?, videoChat: TDNativeVideoChat, pendingJoinRequests: TDNativeChatJoinRequestsInfo?, replyMarkupMessageId: Int64, draftMessage: TDNativeDraftMessage?, textCompositionParameters: TDNativeTextCompositionParameters?, clientData: String) {
+    public init(id: Int64, type: TDNativeChatType, title: String, photo: TDNativeChatPhotoInfo?, accentColorId: Int, backgroundCustomEmojiId: Int64, upgradedGiftColors: TDNativeUpgradedGiftColors?, profileAccentColorId: Int, profileBackgroundCustomEmojiId: Int64, permissions: TDNativeChatPermissions, lastMessage: TDNativeMessage?, positions: [TDNativeChatPosition], chatLists: [TDNativeChatList], messageSenderId: TDNativeMessageSender?, blockList: TDNativeBlockList?, hasProtectedContent: Bool, isTranslatable: Bool, isMarkedAsUnread: Bool, isMarkedAsSpam: Bool, viewAsTopics: Bool, hasScheduledMessages: Bool, hasWelcomeMessages: Bool, canBeDeletedOnlyForSelf: Bool, canBeDeletedForAllUsers: Bool, canBeReported: Bool, defaultDisableNotification: Bool, unreadCount: Int, lastReadInboxMessageId: Int64, lastReadOutboxMessageId: Int64, unreadMentionCount: Int, unreadReactionCount: Int, unreadPollVoteCount: Int, notificationSettings: TDNativeChatNotificationSettings, availableReactions: TDNativeChatAvailableReactions, messageAutoDeleteTime: Int, emojiStatus: TDNativeEmojiStatus?, background: TDNativeChatBackground?, theme: TDNativeChatTheme?, actionBar: TDNativeChatActionBar?, businessBotManageBar: TDNativeBusinessBotManageBar?, videoChat: TDNativeVideoChat, pendingJoinRequests: TDNativeChatJoinRequestsInfo?, replyMarkupMessageId: Int64, draftMessage: TDNativeDraftMessage?, textCompositionParameters: TDNativeTextCompositionParameters?, clientData: String) {
         var arguments = tdlibkit.NativeArguments()
         arguments.append_int64(id)
         arguments.append_object(type.native.value)
@@ -32411,6 +33605,7 @@ public struct TDNativeChat: TDNativeObjectView, TDNativeObjectBacked, @unchecked
         arguments.append_bool(hasProtectedContent)
         arguments.append_bool(isTranslatable)
         arguments.append_bool(isMarkedAsUnread)
+        arguments.append_bool(isMarkedAsSpam)
         arguments.append_bool(viewAsTopics)
         arguments.append_bool(hasScheduledMessages)
         arguments.append_bool(hasWelcomeMessages)
@@ -32447,8 +33642,8 @@ public struct TDNativeChat: TDNativeObjectView, TDNativeObjectBacked, @unchecked
         self = value
     }
 
-    public static func make(id: Int64, type: TDNativeChatType, title: String, photo: TDNativeChatPhotoInfo?, accentColorId: Int, backgroundCustomEmojiId: Int64, upgradedGiftColors: TDNativeUpgradedGiftColors?, profileAccentColorId: Int, profileBackgroundCustomEmojiId: Int64, permissions: TDNativeChatPermissions, lastMessage: TDNativeMessage?, positions: [TDNativeChatPosition], chatLists: [TDNativeChatList], messageSenderId: TDNativeMessageSender?, blockList: TDNativeBlockList?, hasProtectedContent: Bool, isTranslatable: Bool, isMarkedAsUnread: Bool, viewAsTopics: Bool, hasScheduledMessages: Bool, hasWelcomeMessages: Bool, canBeDeletedOnlyForSelf: Bool, canBeDeletedForAllUsers: Bool, canBeReported: Bool, defaultDisableNotification: Bool, unreadCount: Int, lastReadInboxMessageId: Int64, lastReadOutboxMessageId: Int64, unreadMentionCount: Int, unreadReactionCount: Int, unreadPollVoteCount: Int, notificationSettings: TDNativeChatNotificationSettings, availableReactions: TDNativeChatAvailableReactions, messageAutoDeleteTime: Int, emojiStatus: TDNativeEmojiStatus?, background: TDNativeChatBackground?, theme: TDNativeChatTheme?, actionBar: TDNativeChatActionBar?, businessBotManageBar: TDNativeBusinessBotManageBar?, videoChat: TDNativeVideoChat, pendingJoinRequests: TDNativeChatJoinRequestsInfo?, replyMarkupMessageId: Int64, draftMessage: TDNativeDraftMessage?, textCompositionParameters: TDNativeTextCompositionParameters?, clientData: String) -> Self? {
-        Self(id: id, type: type, title: title, photo: photo, accentColorId: accentColorId, backgroundCustomEmojiId: backgroundCustomEmojiId, upgradedGiftColors: upgradedGiftColors, profileAccentColorId: profileAccentColorId, profileBackgroundCustomEmojiId: profileBackgroundCustomEmojiId, permissions: permissions, lastMessage: lastMessage, positions: positions, chatLists: chatLists, messageSenderId: messageSenderId, blockList: blockList, hasProtectedContent: hasProtectedContent, isTranslatable: isTranslatable, isMarkedAsUnread: isMarkedAsUnread, viewAsTopics: viewAsTopics, hasScheduledMessages: hasScheduledMessages, hasWelcomeMessages: hasWelcomeMessages, canBeDeletedOnlyForSelf: canBeDeletedOnlyForSelf, canBeDeletedForAllUsers: canBeDeletedForAllUsers, canBeReported: canBeReported, defaultDisableNotification: defaultDisableNotification, unreadCount: unreadCount, lastReadInboxMessageId: lastReadInboxMessageId, lastReadOutboxMessageId: lastReadOutboxMessageId, unreadMentionCount: unreadMentionCount, unreadReactionCount: unreadReactionCount, unreadPollVoteCount: unreadPollVoteCount, notificationSettings: notificationSettings, availableReactions: availableReactions, messageAutoDeleteTime: messageAutoDeleteTime, emojiStatus: emojiStatus, background: background, theme: theme, actionBar: actionBar, businessBotManageBar: businessBotManageBar, videoChat: videoChat, pendingJoinRequests: pendingJoinRequests, replyMarkupMessageId: replyMarkupMessageId, draftMessage: draftMessage, textCompositionParameters: textCompositionParameters, clientData: clientData)
+    public static func make(id: Int64, type: TDNativeChatType, title: String, photo: TDNativeChatPhotoInfo?, accentColorId: Int, backgroundCustomEmojiId: Int64, upgradedGiftColors: TDNativeUpgradedGiftColors?, profileAccentColorId: Int, profileBackgroundCustomEmojiId: Int64, permissions: TDNativeChatPermissions, lastMessage: TDNativeMessage?, positions: [TDNativeChatPosition], chatLists: [TDNativeChatList], messageSenderId: TDNativeMessageSender?, blockList: TDNativeBlockList?, hasProtectedContent: Bool, isTranslatable: Bool, isMarkedAsUnread: Bool, isMarkedAsSpam: Bool, viewAsTopics: Bool, hasScheduledMessages: Bool, hasWelcomeMessages: Bool, canBeDeletedOnlyForSelf: Bool, canBeDeletedForAllUsers: Bool, canBeReported: Bool, defaultDisableNotification: Bool, unreadCount: Int, lastReadInboxMessageId: Int64, lastReadOutboxMessageId: Int64, unreadMentionCount: Int, unreadReactionCount: Int, unreadPollVoteCount: Int, notificationSettings: TDNativeChatNotificationSettings, availableReactions: TDNativeChatAvailableReactions, messageAutoDeleteTime: Int, emojiStatus: TDNativeEmojiStatus?, background: TDNativeChatBackground?, theme: TDNativeChatTheme?, actionBar: TDNativeChatActionBar?, businessBotManageBar: TDNativeBusinessBotManageBar?, videoChat: TDNativeVideoChat, pendingJoinRequests: TDNativeChatJoinRequestsInfo?, replyMarkupMessageId: Int64, draftMessage: TDNativeDraftMessage?, textCompositionParameters: TDNativeTextCompositionParameters?, clientData: String) -> Self? {
+        Self(id: id, type: type, title: title, photo: photo, accentColorId: accentColorId, backgroundCustomEmojiId: backgroundCustomEmojiId, upgradedGiftColors: upgradedGiftColors, profileAccentColorId: profileAccentColorId, profileBackgroundCustomEmojiId: profileBackgroundCustomEmojiId, permissions: permissions, lastMessage: lastMessage, positions: positions, chatLists: chatLists, messageSenderId: messageSenderId, blockList: blockList, hasProtectedContent: hasProtectedContent, isTranslatable: isTranslatable, isMarkedAsUnread: isMarkedAsUnread, isMarkedAsSpam: isMarkedAsSpam, viewAsTopics: viewAsTopics, hasScheduledMessages: hasScheduledMessages, hasWelcomeMessages: hasWelcomeMessages, canBeDeletedOnlyForSelf: canBeDeletedOnlyForSelf, canBeDeletedForAllUsers: canBeDeletedForAllUsers, canBeReported: canBeReported, defaultDisableNotification: defaultDisableNotification, unreadCount: unreadCount, lastReadInboxMessageId: lastReadInboxMessageId, lastReadOutboxMessageId: lastReadOutboxMessageId, unreadMentionCount: unreadMentionCount, unreadReactionCount: unreadReactionCount, unreadPollVoteCount: unreadPollVoteCount, notificationSettings: notificationSettings, availableReactions: availableReactions, messageAutoDeleteTime: messageAutoDeleteTime, emojiStatus: emojiStatus, background: background, theme: theme, actionBar: actionBar, businessBotManageBar: businessBotManageBar, videoChat: videoChat, pendingJoinRequests: pendingJoinRequests, replyMarkupMessageId: replyMarkupMessageId, draftMessage: draftMessage, textCompositionParameters: textCompositionParameters, clientData: clientData)
     }
 
     public var id: Int64 { native.value.int64_field(0) }
@@ -32530,34 +33725,36 @@ public struct TDNativeChat: TDNativeObjectView, TDNativeObjectBacked, @unchecked
 
     public var isMarkedAsUnread: Bool { native.value.bool_field(17) }
 
-    public var viewAsTopics: Bool { native.value.bool_field(18) }
+    public var isMarkedAsSpam: Bool { native.value.bool_field(18) }
 
-    public var hasScheduledMessages: Bool { native.value.bool_field(19) }
+    public var viewAsTopics: Bool { native.value.bool_field(19) }
 
-    public var hasWelcomeMessages: Bool { native.value.bool_field(20) }
+    public var hasScheduledMessages: Bool { native.value.bool_field(20) }
 
-    public var canBeDeletedOnlyForSelf: Bool { native.value.bool_field(21) }
+    public var hasWelcomeMessages: Bool { native.value.bool_field(21) }
 
-    public var canBeDeletedForAllUsers: Bool { native.value.bool_field(22) }
+    public var canBeDeletedOnlyForSelf: Bool { native.value.bool_field(22) }
 
-    public var canBeReported: Bool { native.value.bool_field(23) }
+    public var canBeDeletedForAllUsers: Bool { native.value.bool_field(23) }
 
-    public var defaultDisableNotification: Bool { native.value.bool_field(24) }
+    public var canBeReported: Bool { native.value.bool_field(24) }
 
-    public var unreadCount: Int { Int(native.value.int32_field(25)) }
+    public var defaultDisableNotification: Bool { native.value.bool_field(25) }
 
-    public var lastReadInboxMessageId: Int64 { native.value.int64_field(26) }
+    public var unreadCount: Int { Int(native.value.int32_field(26)) }
 
-    public var lastReadOutboxMessageId: Int64 { native.value.int64_field(27) }
+    public var lastReadInboxMessageId: Int64 { native.value.int64_field(27) }
 
-    public var unreadMentionCount: Int { Int(native.value.int32_field(28)) }
+    public var lastReadOutboxMessageId: Int64 { native.value.int64_field(28) }
 
-    public var unreadReactionCount: Int { Int(native.value.int32_field(29)) }
+    public var unreadMentionCount: Int { Int(native.value.int32_field(29)) }
 
-    public var unreadPollVoteCount: Int { Int(native.value.int32_field(30)) }
+    public var unreadReactionCount: Int { Int(native.value.int32_field(30)) }
+
+    public var unreadPollVoteCount: Int { Int(native.value.int32_field(31)) }
 
     public var notificationSettings: TDNativeChatNotificationSettings {
-        let object = NativeOwnedObject(value: native.value.object_field(31))
+        let object = NativeOwnedObject(value: native.value.object_field(32))
         guard let value = TDNativeChatNotificationSettings(native: object) else {
             preconditionFailure("Required field notificationSettings is null")
         }
@@ -32565,42 +33762,42 @@ public struct TDNativeChat: TDNativeObjectView, TDNativeObjectBacked, @unchecked
     }
 
     public var availableReactions: TDNativeChatAvailableReactions {
-        let object = NativeOwnedObject(value: native.value.object_field(32))
+        let object = NativeOwnedObject(value: native.value.object_field(33))
         guard let value = TDNativeChatAvailableReactions(native: object) else {
             preconditionFailure("Required field availableReactions is null")
         }
         return value
     }
 
-    public var messageAutoDeleteTime: Int { Int(native.value.int32_field(33)) }
+    public var messageAutoDeleteTime: Int { Int(native.value.int32_field(34)) }
 
     public var emojiStatus: TDNativeEmojiStatus? {
-        let object = NativeOwnedObject(value: native.value.object_field(34))
+        let object = NativeOwnedObject(value: native.value.object_field(35))
         return TDNativeEmojiStatus(native: object)
     }
 
     public var background: TDNativeChatBackground? {
-        let object = NativeOwnedObject(value: native.value.object_field(35))
+        let object = NativeOwnedObject(value: native.value.object_field(36))
         return TDNativeChatBackground(native: object)
     }
 
     public var theme: TDNativeChatTheme? {
-        let object = NativeOwnedObject(value: native.value.object_field(36))
+        let object = NativeOwnedObject(value: native.value.object_field(37))
         return TDNativeChatTheme(native: object)
     }
 
     public var actionBar: TDNativeChatActionBar? {
-        let object = NativeOwnedObject(value: native.value.object_field(37))
+        let object = NativeOwnedObject(value: native.value.object_field(38))
         return TDNativeChatActionBar(native: object)
     }
 
     public var businessBotManageBar: TDNativeBusinessBotManageBar? {
-        let object = NativeOwnedObject(value: native.value.object_field(38))
+        let object = NativeOwnedObject(value: native.value.object_field(39))
         return TDNativeBusinessBotManageBar(native: object)
     }
 
     public var videoChat: TDNativeVideoChat {
-        let object = NativeOwnedObject(value: native.value.object_field(39))
+        let object = NativeOwnedObject(value: native.value.object_field(40))
         guard let value = TDNativeVideoChat(native: object) else {
             preconditionFailure("Required field videoChat is null")
         }
@@ -32608,23 +33805,23 @@ public struct TDNativeChat: TDNativeObjectView, TDNativeObjectBacked, @unchecked
     }
 
     public var pendingJoinRequests: TDNativeChatJoinRequestsInfo? {
-        let object = NativeOwnedObject(value: native.value.object_field(40))
+        let object = NativeOwnedObject(value: native.value.object_field(41))
         return TDNativeChatJoinRequestsInfo(native: object)
     }
 
-    public var replyMarkupMessageId: Int64 { native.value.int64_field(41) }
+    public var replyMarkupMessageId: Int64 { native.value.int64_field(42) }
 
     public var draftMessage: TDNativeDraftMessage? {
-        let object = NativeOwnedObject(value: native.value.object_field(42))
+        let object = NativeOwnedObject(value: native.value.object_field(43))
         return TDNativeDraftMessage(native: object)
     }
 
     public var textCompositionParameters: TDNativeTextCompositionParameters? {
-        let object = NativeOwnedObject(value: native.value.object_field(43))
+        let object = NativeOwnedObject(value: native.value.object_field(44))
         return TDNativeTextCompositionParameters(native: object)
     }
 
-    public var clientData: String { swiftString(native.value.buffer_field(44)) }
+    public var clientData: String { swiftString(native.value.buffer_field(45)) }
 }
 
 public struct TDNativeChats: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
@@ -63418,6 +64615,51 @@ public struct TDNativeCallServer: TDNativeObjectView, TDNativeObjectBacked, @unc
     }
 }
 
+public struct TDNativeCallPacketRecoveryModel: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = -1560142125
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(version: Int, model: TDNativeDocument) {
+        var arguments = tdlibkit.NativeArguments()
+        arguments.append_int32(nativeInt32(version))
+        arguments.append_object(model.native.value)
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeCallPacketRecoveryModel")
+        }
+        self = value
+    }
+
+    public static func make(version: Int, model: TDNativeDocument) -> Self? {
+        Self(version: version, model: model)
+    }
+
+    public var version: Int { Int(native.value.int32_field(0)) }
+
+    public var model: TDNativeDocument {
+        let object = NativeOwnedObject(value: native.value.object_field(1))
+        guard let value = TDNativeDocument(native: object) else {
+            preconditionFailure("Required field model is null")
+        }
+        return value
+    }
+}
+
 public struct TDNativeCallId: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
     public static let typeID: Int32 = 65717769
     let native: NativeOwnedObject
@@ -94205,11 +95447,11 @@ public struct TDNativeUpdateMessageFactCheck: TDNativeObjectView, TDNativeObject
 
     public var typeID: Int32 { Self.typeID }
 
-    public init(chatId: Int64, messageId: Int64, factCheck: TDNativeFactCheck) {
+    public init(chatId: Int64, messageId: Int64, factCheck: TDNativeFactCheck?) {
         var arguments = tdlibkit.NativeArguments()
         arguments.append_int64(chatId)
         arguments.append_int64(messageId)
-        arguments.append_object(factCheck.native.value)
+        arguments.append_object(factCheck?.native.value ?? tdlibkit.NativeObject())
         let object = NativeOwnedObject(
             value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
         )
@@ -94219,7 +95461,7 @@ public struct TDNativeUpdateMessageFactCheck: TDNativeObjectView, TDNativeObject
         self = value
     }
 
-    public static func make(chatId: Int64, messageId: Int64, factCheck: TDNativeFactCheck) -> Self? {
+    public static func make(chatId: Int64, messageId: Int64, factCheck: TDNativeFactCheck?) -> Self? {
         Self(chatId: chatId, messageId: messageId, factCheck: factCheck)
     }
 
@@ -94227,12 +95469,9 @@ public struct TDNativeUpdateMessageFactCheck: TDNativeObjectView, TDNativeObject
 
     public var messageId: Int64 { native.value.int64_field(1) }
 
-    public var factCheck: TDNativeFactCheck {
+    public var factCheck: TDNativeFactCheck? {
         let object = NativeOwnedObject(value: native.value.object_field(2))
-        guard let value = TDNativeFactCheck(native: object) else {
-            preconditionFailure("Required field factCheck is null")
-        }
-        return value
+        return TDNativeFactCheck(native: object)
     }
 }
 
@@ -94253,11 +95492,11 @@ public struct TDNativeUpdateMessageSuggestedPostInfo: TDNativeObjectView, TDNati
 
     public var typeID: Int32 { Self.typeID }
 
-    public init(chatId: Int64, messageId: Int64, suggestedPostInfo: TDNativeSuggestedPostInfo) {
+    public init(chatId: Int64, messageId: Int64, suggestedPostInfo: TDNativeSuggestedPostInfo?) {
         var arguments = tdlibkit.NativeArguments()
         arguments.append_int64(chatId)
         arguments.append_int64(messageId)
-        arguments.append_object(suggestedPostInfo.native.value)
+        arguments.append_object(suggestedPostInfo?.native.value ?? tdlibkit.NativeObject())
         let object = NativeOwnedObject(
             value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
         )
@@ -94267,7 +95506,7 @@ public struct TDNativeUpdateMessageSuggestedPostInfo: TDNativeObjectView, TDNati
         self = value
     }
 
-    public static func make(chatId: Int64, messageId: Int64, suggestedPostInfo: TDNativeSuggestedPostInfo) -> Self? {
+    public static func make(chatId: Int64, messageId: Int64, suggestedPostInfo: TDNativeSuggestedPostInfo?) -> Self? {
         Self(chatId: chatId, messageId: messageId, suggestedPostInfo: suggestedPostInfo)
     }
 
@@ -94275,12 +95514,9 @@ public struct TDNativeUpdateMessageSuggestedPostInfo: TDNativeObjectView, TDNati
 
     public var messageId: Int64 { native.value.int64_field(1) }
 
-    public var suggestedPostInfo: TDNativeSuggestedPostInfo {
+    public var suggestedPostInfo: TDNativeSuggestedPostInfo? {
         let object = NativeOwnedObject(value: native.value.object_field(2))
-        guard let value = TDNativeSuggestedPostInfo(native: object) else {
-            preconditionFailure("Required field suggestedPostInfo is null")
-        }
-        return value
+        return TDNativeSuggestedPostInfo(native: object)
     }
 }
 
@@ -95735,6 +96971,45 @@ public struct TDNativeUpdateChatIsMarkedAsUnread: TDNativeObjectView, TDNativeOb
     public var isMarkedAsUnread: Bool { native.value.bool_field(1) }
 }
 
+public struct TDNativeUpdateChatIsMarkedAsSpam: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = 1313356771
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(chatId: Int64, isMarkedAsSpam: Bool) {
+        var arguments = tdlibkit.NativeArguments()
+        arguments.append_int64(chatId)
+        arguments.append_bool(isMarkedAsSpam)
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeUpdateChatIsMarkedAsSpam")
+        }
+        self = value
+    }
+
+    public static func make(chatId: Int64, isMarkedAsSpam: Bool) -> Self? {
+        Self(chatId: chatId, isMarkedAsSpam: isMarkedAsSpam)
+    }
+
+    public var chatId: Int64 { native.value.int64_field(0) }
+
+    public var isMarkedAsSpam: Bool { native.value.bool_field(1) }
+}
+
 public struct TDNativeUpdateChatViewAsTopics: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
     public static let typeID: Int32 = 1543444029
     let native: NativeOwnedObject
@@ -95944,6 +97219,51 @@ public struct TDNativeUpdateChatFolders: TDNativeObjectView, TDNativeObjectBacke
     public var mainChatListPosition: Int { Int(native.value.int32_field(1)) }
 
     public var areTagsEnabled: Bool { native.value.bool_field(2) }
+}
+
+public struct TDNativeUpdateNewsfeedReadPosition: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = 977951948
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(chatFolderId: Int, readPosition: TDNativeNewsfeedPosition) {
+        var arguments = tdlibkit.NativeArguments()
+        arguments.append_int32(nativeInt32(chatFolderId))
+        arguments.append_object(readPosition.native.value)
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeUpdateNewsfeedReadPosition")
+        }
+        self = value
+    }
+
+    public static func make(chatFolderId: Int, readPosition: TDNativeNewsfeedPosition) -> Self? {
+        Self(chatFolderId: chatFolderId, readPosition: readPosition)
+    }
+
+    public var chatFolderId: Int { Int(native.value.int32_field(0)) }
+
+    public var readPosition: TDNativeNewsfeedPosition {
+        let object = NativeOwnedObject(value: native.value.object_field(1))
+        guard let value = TDNativeNewsfeedPosition(native: object) else {
+            preconditionFailure("Required field readPosition is null")
+        }
+        return value
+    }
 }
 
 public struct TDNativeUpdateChatOnlineMemberCount: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
@@ -102053,6 +103373,63 @@ public struct TDNativeUpdateNewWidgetCopyQuery: TDNativeObjectView, TDNativeObje
 
     public var walletCard: TDNativeTonWalletCard? {
         let object = NativeOwnedObject(value: native.value.object_field(5))
+        return TDNativeTonWalletCard(native: object)
+    }
+}
+
+public struct TDNativeUpdateNewBotProfileWidgetQuery: TDNativeObjectView, TDNativeObjectBacked, @unchecked Sendable {
+    public static let typeID: Int32 = 806361112
+    let native: NativeOwnedObject
+
+    init?(native: NativeOwnedObject) {
+        guard native.value.is_valid(), native.value.type_id() == Self.typeID else {
+            return nil
+        }
+        self.native = native
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public var typeID: Int32 { Self.typeID }
+
+    public init(id: Int64, senderUserId: Int64, queryType: TDNativeWidgetQueryType, data: Data, walletCard: TDNativeTonWalletCard?) {
+        var arguments = tdlibkit.NativeArguments()
+        arguments.append_int64(id)
+        arguments.append_int64(senderUserId)
+        arguments.append_object(queryType.native.value)
+        arguments.append_buffer(nativeBuffer(data))
+        arguments.append_object(walletCard?.native.value ?? tdlibkit.NativeObject())
+        let object = NativeOwnedObject(
+            value: tdlibkit.NativeSchemaFactory.make_object(Self.typeID, arguments)
+        )
+        guard let value = Self(native: object) else {
+            preconditionFailure("Unable to construct TDNativeUpdateNewBotProfileWidgetQuery")
+        }
+        self = value
+    }
+
+    public static func make(id: Int64, senderUserId: Int64, queryType: TDNativeWidgetQueryType, data: Data, walletCard: TDNativeTonWalletCard?) -> Self? {
+        Self(id: id, senderUserId: senderUserId, queryType: queryType, data: data, walletCard: walletCard)
+    }
+
+    public var id: Int64 { native.value.int64_field(0) }
+
+    public var senderUserId: Int64 { native.value.int64_field(1) }
+
+    public var queryType: TDNativeWidgetQueryType {
+        let object = NativeOwnedObject(value: native.value.object_field(2))
+        guard let value = TDNativeWidgetQueryType(native: object) else {
+            preconditionFailure("Required field queryType is null")
+        }
+        return value
+    }
+
+    public var data: Data { swiftData(native.value.buffer_field(3)) }
+
+    public var walletCard: TDNativeTonWalletCard? {
+        let object = NativeOwnedObject(value: native.value.object_field(4))
         return TDNativeTonWalletCard(native: object)
     }
 }
@@ -111232,6 +112609,8 @@ public enum TDNativeMessageSource: TDNativeObjectView, TDNativeObjectBacked, Sen
     case messageSourceChatEventLog
     case messageSourceNotification
     case messageSourceScreenshot
+    case messageSourceNewsfeed
+    case messageSourceStory
     case messageSourceOther
 
     init?(native: NativeOwnedObject) {
@@ -111256,6 +112635,10 @@ public enum TDNativeMessageSource: TDNativeObjectView, TDNativeObjectBacked, Sen
             self = .messageSourceNotification
         case TDNativeMessageSourceScreenshot.typeID:
             self = .messageSourceScreenshot
+        case TDNativeMessageSourceNewsfeed.typeID:
+            self = .messageSourceNewsfeed
+        case TDNativeMessageSourceStory.typeID:
+            self = .messageSourceStory
         case TDNativeMessageSourceOther.typeID:
             self = .messageSourceOther
         default:
@@ -111281,6 +112664,8 @@ public enum TDNativeMessageSource: TDNativeObjectView, TDNativeObjectBacked, Sen
         case .messageSourceChatEventLog: return TDNativeMessageSourceChatEventLog().native
         case .messageSourceNotification: return TDNativeMessageSourceNotification().native
         case .messageSourceScreenshot: return TDNativeMessageSourceScreenshot().native
+        case .messageSourceNewsfeed: return TDNativeMessageSourceNewsfeed().native
+        case .messageSourceStory: return TDNativeMessageSourceStory().native
         case .messageSourceOther: return TDNativeMessageSourceOther().native
         }
     }
@@ -111297,6 +112682,8 @@ public enum TDNativeMessageSource: TDNativeObjectView, TDNativeObjectBacked, Sen
         case .messageSourceChatEventLog: return TDNativeMessageSourceOther.typeID
         case .messageSourceNotification: return TDNativeMessageSourceOther.typeID
         case .messageSourceScreenshot: return TDNativeMessageSourceOther.typeID
+        case .messageSourceNewsfeed: return TDNativeMessageSourceOther.typeID
+        case .messageSourceStory: return TDNativeMessageSourceOther.typeID
         case .messageSourceOther: return TDNativeMessageSourceOther.typeID
         }
     }
@@ -111437,6 +112824,117 @@ public enum TDNativeNetworkType: TDNativeObjectView, TDNativeObjectBacked, Senda
         case .networkTypeMobileRoaming: return TDNativeNetworkTypeOther.typeID
         case .networkTypeWiFi: return TDNativeNetworkTypeOther.typeID
         case .networkTypeOther: return TDNativeNetworkTypeOther.typeID
+        }
+    }
+}
+
+public enum TDNativeNewsfeedAction: TDNativeObjectView, TDNativeObjectBacked, Sendable {
+    case newsfeedActionShareMessage
+    case newsfeedActionCopyMessageLink
+    case newsfeedActionOpenLink(TDNativeNewsfeedActionOpenLink)
+    case newsfeedActionOpenMedia(TDNativeNewsfeedActionOpenMedia)
+    case newsfeedActionHideChat
+    case newsfeedActionOpenChat
+    case newsfeedActionOpenMessage
+    case newsfeedActionOpenInstantView
+
+    init?(native: NativeOwnedObject) {
+        switch native.value.type_id() {
+        case TDNativeNewsfeedActionShareMessage.typeID:
+            self = .newsfeedActionShareMessage
+        case TDNativeNewsfeedActionCopyMessageLink.typeID:
+            self = .newsfeedActionCopyMessageLink
+        case TDNativeNewsfeedActionOpenLink.typeID:
+            guard let value = TDNativeNewsfeedActionOpenLink(native: native) else { return nil }
+            self = .newsfeedActionOpenLink(value)
+        case TDNativeNewsfeedActionOpenMedia.typeID:
+            guard let value = TDNativeNewsfeedActionOpenMedia(native: native) else { return nil }
+            self = .newsfeedActionOpenMedia(value)
+        case TDNativeNewsfeedActionHideChat.typeID:
+            self = .newsfeedActionHideChat
+        case TDNativeNewsfeedActionOpenChat.typeID:
+            self = .newsfeedActionOpenChat
+        case TDNativeNewsfeedActionOpenMessage.typeID:
+            self = .newsfeedActionOpenMessage
+        case TDNativeNewsfeedActionOpenInstantView.typeID:
+            self = .newsfeedActionOpenInstantView
+        default:
+            return nil
+        }
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public static var typeID: Int32 { 0 }
+
+    var native: NativeOwnedObject {
+        switch self {
+        case .newsfeedActionShareMessage: return TDNativeNewsfeedActionShareMessage().native
+        case .newsfeedActionCopyMessageLink: return TDNativeNewsfeedActionCopyMessageLink().native
+        case .newsfeedActionOpenLink(let value): return value.native
+        case .newsfeedActionOpenMedia(let value): return value.native
+        case .newsfeedActionHideChat: return TDNativeNewsfeedActionHideChat().native
+        case .newsfeedActionOpenChat: return TDNativeNewsfeedActionOpenChat().native
+        case .newsfeedActionOpenMessage: return TDNativeNewsfeedActionOpenMessage().native
+        case .newsfeedActionOpenInstantView: return TDNativeNewsfeedActionOpenInstantView().native
+        }
+    }
+
+    public var typeID: Int32 {
+        switch self {
+        case .newsfeedActionShareMessage: return TDNativeNewsfeedActionOpenInstantView.typeID
+        case .newsfeedActionCopyMessageLink: return TDNativeNewsfeedActionOpenInstantView.typeID
+        case .newsfeedActionOpenLink(let value): return value.typeID
+        case .newsfeedActionOpenMedia(let value): return value.typeID
+        case .newsfeedActionHideChat: return TDNativeNewsfeedActionOpenInstantView.typeID
+        case .newsfeedActionOpenChat: return TDNativeNewsfeedActionOpenInstantView.typeID
+        case .newsfeedActionOpenMessage: return TDNativeNewsfeedActionOpenInstantView.typeID
+        case .newsfeedActionOpenInstantView: return TDNativeNewsfeedActionOpenInstantView.typeID
+        }
+    }
+}
+
+public enum TDNativeNewsfeedItem: TDNativeObjectView, TDNativeObjectBacked, Sendable {
+    case newsfeedItemMessage(TDNativeNewsfeedItemMessage)
+    case newsfeedItemMessageAlbum(TDNativeNewsfeedItemMessageAlbum)
+    case newsfeedItemInterestCategories
+
+    init?(native: NativeOwnedObject) {
+        switch native.value.type_id() {
+        case TDNativeNewsfeedItemMessage.typeID:
+            guard let value = TDNativeNewsfeedItemMessage(native: native) else { return nil }
+            self = .newsfeedItemMessage(value)
+        case TDNativeNewsfeedItemMessageAlbum.typeID:
+            guard let value = TDNativeNewsfeedItemMessageAlbum(native: native) else { return nil }
+            self = .newsfeedItemMessageAlbum(value)
+        case TDNativeNewsfeedItemInterestCategories.typeID:
+            self = .newsfeedItemInterestCategories
+        default:
+            return nil
+        }
+    }
+
+    public init?(_ object: TDUnknownObject) {
+        self.init(native: object.native)
+    }
+
+    public static var typeID: Int32 { 0 }
+
+    var native: NativeOwnedObject {
+        switch self {
+        case .newsfeedItemMessage(let value): return value.native
+        case .newsfeedItemMessageAlbum(let value): return value.native
+        case .newsfeedItemInterestCategories: return TDNativeNewsfeedItemInterestCategories().native
+        }
+    }
+
+    public var typeID: Int32 {
+        switch self {
+        case .newsfeedItemMessage(let value): return value.typeID
+        case .newsfeedItemMessageAlbum(let value): return value.typeID
+        case .newsfeedItemInterestCategories: return TDNativeNewsfeedItemInterestCategories.typeID
         }
     }
 }
@@ -117076,6 +118574,9 @@ public enum TDNativeTonWalletTransactionType: TDNativeObjectView, TDNativeObject
     case tonWalletTransactionTypeTelegramGiftOfferCancellation(TDNativeTonWalletTransactionTypeTelegramGiftOfferCancellation)
     case tonWalletTransactionTypeTelegramGiftOfferDecline(TDNativeTonWalletTransactionTypeTelegramGiftOfferDecline)
     case tonWalletTransactionTypeTelegramGiftOfferExpiration(TDNativeTonWalletTransactionTypeTelegramGiftOfferExpiration)
+    case tonWalletTransactionTypeStakingDeposit(TDNativeTonWalletTransactionTypeStakingDeposit)
+    case tonWalletTransactionTypeStakingWithdrawal(TDNativeTonWalletTransactionTypeStakingWithdrawal)
+    case tonWalletTransactionTypeStakingWithdrawalRequest
     case tonWalletTransactionTypeKeyChange
 
     init?(native: NativeOwnedObject) {
@@ -117119,6 +118620,14 @@ public enum TDNativeTonWalletTransactionType: TDNativeObjectView, TDNativeObject
         case TDNativeTonWalletTransactionTypeTelegramGiftOfferExpiration.typeID:
             guard let value = TDNativeTonWalletTransactionTypeTelegramGiftOfferExpiration(native: native) else { return nil }
             self = .tonWalletTransactionTypeTelegramGiftOfferExpiration(value)
+        case TDNativeTonWalletTransactionTypeStakingDeposit.typeID:
+            guard let value = TDNativeTonWalletTransactionTypeStakingDeposit(native: native) else { return nil }
+            self = .tonWalletTransactionTypeStakingDeposit(value)
+        case TDNativeTonWalletTransactionTypeStakingWithdrawal.typeID:
+            guard let value = TDNativeTonWalletTransactionTypeStakingWithdrawal(native: native) else { return nil }
+            self = .tonWalletTransactionTypeStakingWithdrawal(value)
+        case TDNativeTonWalletTransactionTypeStakingWithdrawalRequest.typeID:
+            self = .tonWalletTransactionTypeStakingWithdrawalRequest
         case TDNativeTonWalletTransactionTypeKeyChange.typeID:
             self = .tonWalletTransactionTypeKeyChange
         default:
@@ -117147,6 +118656,9 @@ public enum TDNativeTonWalletTransactionType: TDNativeObjectView, TDNativeObject
         case .tonWalletTransactionTypeTelegramGiftOfferCancellation(let value): return value.native
         case .tonWalletTransactionTypeTelegramGiftOfferDecline(let value): return value.native
         case .tonWalletTransactionTypeTelegramGiftOfferExpiration(let value): return value.native
+        case .tonWalletTransactionTypeStakingDeposit(let value): return value.native
+        case .tonWalletTransactionTypeStakingWithdrawal(let value): return value.native
+        case .tonWalletTransactionTypeStakingWithdrawalRequest: return TDNativeTonWalletTransactionTypeStakingWithdrawalRequest().native
         case .tonWalletTransactionTypeKeyChange: return TDNativeTonWalletTransactionTypeKeyChange().native
         }
     }
@@ -117166,6 +118678,9 @@ public enum TDNativeTonWalletTransactionType: TDNativeObjectView, TDNativeObject
         case .tonWalletTransactionTypeTelegramGiftOfferCancellation(let value): return value.typeID
         case .tonWalletTransactionTypeTelegramGiftOfferDecline(let value): return value.typeID
         case .tonWalletTransactionTypeTelegramGiftOfferExpiration(let value): return value.typeID
+        case .tonWalletTransactionTypeStakingDeposit(let value): return value.typeID
+        case .tonWalletTransactionTypeStakingWithdrawal(let value): return value.typeID
+        case .tonWalletTransactionTypeStakingWithdrawalRequest: return TDNativeTonWalletTransactionTypeKeyChange.typeID
         case .tonWalletTransactionTypeKeyChange: return TDNativeTonWalletTransactionTypeKeyChange.typeID
         }
     }
@@ -117367,11 +118882,13 @@ public enum TDNativeUpdate: TDNativeObjectView, TDNativeObjectBacked, Sendable {
     case updateChatHasProtectedContent(TDNativeUpdateChatHasProtectedContent)
     case updateChatIsTranslatable(TDNativeUpdateChatIsTranslatable)
     case updateChatIsMarkedAsUnread(TDNativeUpdateChatIsMarkedAsUnread)
+    case updateChatIsMarkedAsSpam(TDNativeUpdateChatIsMarkedAsSpam)
     case updateChatViewAsTopics(TDNativeUpdateChatViewAsTopics)
     case updateChatBlockList(TDNativeUpdateChatBlockList)
     case updateChatHasScheduledMessages(TDNativeUpdateChatHasScheduledMessages)
     case updateChatHasWelcomeMessages(TDNativeUpdateChatHasWelcomeMessages)
     case updateChatFolders(TDNativeUpdateChatFolders)
+    case updateNewsfeedReadPosition(TDNativeUpdateNewsfeedReadPosition)
     case updateChatOnlineMemberCount(TDNativeUpdateChatOnlineMemberCount)
     case updateSavedMessagesTopic(TDNativeUpdateSavedMessagesTopic)
     case updateSavedMessagesTopicCount(TDNativeUpdateSavedMessagesTopicCount)
@@ -117505,6 +119022,7 @@ public enum TDNativeUpdate: TDNativeObjectView, TDNativeObjectBacked, Sendable {
     case updateNewWidgetQuery(TDNativeUpdateNewWidgetQuery)
     case updateNewInlineWidgetQuery(TDNativeUpdateNewInlineWidgetQuery)
     case updateNewWidgetCopyQuery(TDNativeUpdateNewWidgetCopyQuery)
+    case updateNewBotProfileWidgetQuery(TDNativeUpdateNewBotProfileWidgetQuery)
     case updateNewShippingQuery(TDNativeUpdateNewShippingQuery)
     case updateNewPreCheckoutQuery(TDNativeUpdateNewPreCheckoutQuery)
     case updateNewCustomEvent(TDNativeUpdateNewCustomEvent)
@@ -117672,6 +119190,9 @@ public enum TDNativeUpdate: TDNativeObjectView, TDNativeObjectBacked, Sendable {
         case TDNativeUpdateChatIsMarkedAsUnread.typeID:
             guard let value = TDNativeUpdateChatIsMarkedAsUnread(native: native) else { return nil }
             self = .updateChatIsMarkedAsUnread(value)
+        case TDNativeUpdateChatIsMarkedAsSpam.typeID:
+            guard let value = TDNativeUpdateChatIsMarkedAsSpam(native: native) else { return nil }
+            self = .updateChatIsMarkedAsSpam(value)
         case TDNativeUpdateChatViewAsTopics.typeID:
             guard let value = TDNativeUpdateChatViewAsTopics(native: native) else { return nil }
             self = .updateChatViewAsTopics(value)
@@ -117687,6 +119208,9 @@ public enum TDNativeUpdate: TDNativeObjectView, TDNativeObjectBacked, Sendable {
         case TDNativeUpdateChatFolders.typeID:
             guard let value = TDNativeUpdateChatFolders(native: native) else { return nil }
             self = .updateChatFolders(value)
+        case TDNativeUpdateNewsfeedReadPosition.typeID:
+            guard let value = TDNativeUpdateNewsfeedReadPosition(native: native) else { return nil }
+            self = .updateNewsfeedReadPosition(value)
         case TDNativeUpdateChatOnlineMemberCount.typeID:
             guard let value = TDNativeUpdateChatOnlineMemberCount(native: native) else { return nil }
             self = .updateChatOnlineMemberCount(value)
@@ -118086,6 +119610,9 @@ public enum TDNativeUpdate: TDNativeObjectView, TDNativeObjectBacked, Sendable {
         case TDNativeUpdateNewWidgetCopyQuery.typeID:
             guard let value = TDNativeUpdateNewWidgetCopyQuery(native: native) else { return nil }
             self = .updateNewWidgetCopyQuery(value)
+        case TDNativeUpdateNewBotProfileWidgetQuery.typeID:
+            guard let value = TDNativeUpdateNewBotProfileWidgetQuery(native: native) else { return nil }
+            self = .updateNewBotProfileWidgetQuery(value)
         case TDNativeUpdateNewShippingQuery.typeID:
             guard let value = TDNativeUpdateNewShippingQuery(native: native) else { return nil }
             self = .updateNewShippingQuery(value)
@@ -118191,11 +119718,13 @@ public enum TDNativeUpdate: TDNativeObjectView, TDNativeObjectBacked, Sendable {
         case .updateChatHasProtectedContent(let value): return value.native
         case .updateChatIsTranslatable(let value): return value.native
         case .updateChatIsMarkedAsUnread(let value): return value.native
+        case .updateChatIsMarkedAsSpam(let value): return value.native
         case .updateChatViewAsTopics(let value): return value.native
         case .updateChatBlockList(let value): return value.native
         case .updateChatHasScheduledMessages(let value): return value.native
         case .updateChatHasWelcomeMessages(let value): return value.native
         case .updateChatFolders(let value): return value.native
+        case .updateNewsfeedReadPosition(let value): return value.native
         case .updateChatOnlineMemberCount(let value): return value.native
         case .updateSavedMessagesTopic(let value): return value.native
         case .updateSavedMessagesTopicCount(let value): return value.native
@@ -118329,6 +119858,7 @@ public enum TDNativeUpdate: TDNativeObjectView, TDNativeObjectBacked, Sendable {
         case .updateNewWidgetQuery(let value): return value.native
         case .updateNewInlineWidgetQuery(let value): return value.native
         case .updateNewWidgetCopyQuery(let value): return value.native
+        case .updateNewBotProfileWidgetQuery(let value): return value.native
         case .updateNewShippingQuery(let value): return value.native
         case .updateNewPreCheckoutQuery(let value): return value.native
         case .updateNewCustomEvent(let value): return value.native
@@ -118398,11 +119928,13 @@ public enum TDNativeUpdate: TDNativeObjectView, TDNativeObjectBacked, Sendable {
         case .updateChatHasProtectedContent(let value): return value.typeID
         case .updateChatIsTranslatable(let value): return value.typeID
         case .updateChatIsMarkedAsUnread(let value): return value.typeID
+        case .updateChatIsMarkedAsSpam(let value): return value.typeID
         case .updateChatViewAsTopics(let value): return value.typeID
         case .updateChatBlockList(let value): return value.typeID
         case .updateChatHasScheduledMessages(let value): return value.typeID
         case .updateChatHasWelcomeMessages(let value): return value.typeID
         case .updateChatFolders(let value): return value.typeID
+        case .updateNewsfeedReadPosition(let value): return value.typeID
         case .updateChatOnlineMemberCount(let value): return value.typeID
         case .updateSavedMessagesTopic(let value): return value.typeID
         case .updateSavedMessagesTopicCount(let value): return value.typeID
@@ -118536,6 +120068,7 @@ public enum TDNativeUpdate: TDNativeObjectView, TDNativeObjectBacked, Sendable {
         case .updateNewWidgetQuery(let value): return value.typeID
         case .updateNewInlineWidgetQuery(let value): return value.typeID
         case .updateNewWidgetCopyQuery(let value): return value.typeID
+        case .updateNewBotProfileWidgetQuery(let value): return value.typeID
         case .updateNewShippingQuery(let value): return value.typeID
         case .updateNewPreCheckoutQuery(let value): return value.typeID
         case .updateNewCustomEvent(let value): return value.typeID
@@ -122196,6 +123729,30 @@ public enum TDNativeRequests {
         )
     }
 
+    public static func setCommunityMemberAdministratorRights(communityId: Int64, userId: Int64, rights: TDNativeCommunityAdministratorRights?) -> TDRequest<TDNativeOk> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_int64(communityId)
+                arguments.append_int64(userId)
+                arguments.append_object(rights?.native.value ?? tdlibkit.NativeObject())
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    1906816635,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeOk(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "Ok",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
     public static func getCommunityMemberChats(communityId: Int64, memberId: TDNativeMessageSender) -> TDRequest<TDNativeCommunityMemberChats> {
         TDRequest(
             make: {
@@ -122211,6 +123768,53 @@ public enum TDNativeRequests {
                 guard let value = TDNativeCommunityMemberChats(native: object) else {
                     throw TDLibRuntimeError.unexpectedType(
                         expected: "CommunityMemberChats",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func getCommunityAdministrators(communityId: Int64) -> TDRequest<TDNativeCommunityAdministrators> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_int64(communityId)
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    167928358,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeCommunityAdministrators(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "CommunityAdministrators",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func getCommunityBannedMembers(communityId: Int64, query: String, offset: Int, limit: Int) -> TDRequest<TDNativeCommunityBannedMembers> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_int64(communityId)
+                arguments.append_buffer(nativeBuffer(query))
+                arguments.append_int32(nativeInt32(offset))
+                arguments.append_int32(nativeInt32(limit))
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    1366261431,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeCommunityBannedMembers(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "CommunityBannedMembers",
                         actualTypeID: object.value.type_id()
                     )
                 }
@@ -122283,6 +123887,198 @@ public enum TDNativeRequests {
                 guard let value = TDNativeMessages(native: object) else {
                     throw TDLibRuntimeError.unexpectedType(
                         expected: "Messages",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func getNewsfeed(chatFolderId: Int, fromPosition: TDNativeNewsfeedPosition?, fromReadPosition: Bool, offset: Int, limit: Int) -> TDRequest<TDNativeMessages> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_int32(nativeInt32(chatFolderId))
+                arguments.append_object(fromPosition?.native.value ?? tdlibkit.NativeObject())
+                arguments.append_bool(fromReadPosition)
+                arguments.append_int32(nativeInt32(offset))
+                arguments.append_int32(nativeInt32(limit))
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    -998050436,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeMessages(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "Messages",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func readNewsfeed(chatFolderId: Int, position: TDNativeNewsfeedPosition) -> TDRequest<TDNativeOk> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_int32(nativeInt32(chatFolderId))
+                arguments.append_object(position.native.value)
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    -1499504799,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeOk(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "Ok",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func getRecommendedNewsfeed(limit: Int, refresh: Bool) -> TDRequest<TDNativeNewsfeedRecommendations> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_int32(nativeInt32(limit))
+                arguments.append_bool(refresh)
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    111329167,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeNewsfeedRecommendations(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "NewsfeedRecommendations",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func searchRecommendedNewsfeed(query: String, limit: Int) -> TDRequest<TDNativeNewsfeedRecommendations> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_buffer(nativeBuffer(query))
+                arguments.append_int32(nativeInt32(limit))
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    -59306482,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeNewsfeedRecommendations(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "NewsfeedRecommendations",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func getNewsfeedInterestCategories() -> TDRequest<TDNativeNewsfeedInterestCategories> {
+        TDRequest(
+            make: {
+                let arguments = tdlibkit.NativeArguments()
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    2145491360,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeNewsfeedInterestCategories(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "NewsfeedInterestCategories",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func setNewsfeedInterestCategories(categoryIds: [Int]) -> TDRequest<TDNativeOk> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                let nativeValues0 = categoryIds.map(nativeInt32)
+                nativeValues0.withUnsafeBufferPointer { buffer in
+                    arguments.append_int32_vector(buffer.baseAddress, buffer.count)
+                }
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    173379882,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeOk(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "Ok",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func setNewsfeedMessageInterest(chatId: Int64, messageId: Int64, isInteresting: Bool) -> TDRequest<TDNativeOk> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_int64(chatId)
+                arguments.append_int64(messageId)
+                arguments.append_bool(isInteresting)
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    -178688437,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeOk(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "Ok",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func sendNewsfeedEvent(chatId: Int64, messageId: Int64, action: TDNativeNewsfeedAction, durationMs: Int, source: TDNativeMessageSource?, recommendation: TDNativeNewsfeedRecommendation?) -> TDRequest<TDNativeOk> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_int64(chatId)
+                arguments.append_int64(messageId)
+                arguments.append_object(action.native.value)
+                arguments.append_int32(nativeInt32(durationMs))
+                arguments.append_object(source?.native.value ?? tdlibkit.NativeObject())
+                arguments.append_object(recommendation?.native.value ?? tdlibkit.NativeObject())
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    718281484,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeOk(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "Ok",
                         actualTypeID: object.value.type_id()
                     )
                 }
@@ -123186,6 +124982,97 @@ public enum TDNativeRequests {
                 arguments.append_buffer(nativeBuffer(optionId))
                 return tdlibkit.NativeSchemaFactory.make_function(
                     617137942,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeReportSponsoredResult(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "ReportSponsoredResult",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func getNewsfeedSponsoredMessages(forRecommendations: Bool) -> TDRequest<TDNativeNewsfeedSponsoredMessages> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_bool(forRecommendations)
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    818028672,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeNewsfeedSponsoredMessages(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "NewsfeedSponsoredMessages",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func viewNewsfeedSponsoredMessage(messageId: Int64) -> TDRequest<TDNativeOk> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_int64(messageId)
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    2118023718,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeOk(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "Ok",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func clickNewsfeedSponsoredMessage(messageId: Int64, isMediaClick: Bool, fromFullscreen: Bool) -> TDRequest<TDNativeOk> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_int64(messageId)
+                arguments.append_bool(isMediaClick)
+                arguments.append_bool(fromFullscreen)
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    1761169162,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeOk(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "Ok",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func reportNewsfeedSponsoredMessage(messageId: Int64, optionId: Data) -> TDRequest<TDNativeReportSponsoredResult> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_int64(messageId)
+                arguments.append_buffer(nativeBuffer(optionId))
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    -58841744,
                     arguments
                 )
             },
@@ -124604,6 +126491,52 @@ public enum TDNativeRequests {
                 arguments.append_int32(nativeInt32(cacheTime))
                 return tdlibkit.NativeSchemaFactory.make_function(
                     1057345257,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeOk(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "Ok",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func editBotProfileWidgetData(publicData: String, cacheTime: Int) -> TDRequest<TDNativeOk> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_buffer(nativeBuffer(publicData))
+                arguments.append_int32(nativeInt32(cacheTime))
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    1304244496,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeOk(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "Ok",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func editBotProfileWidgetChatData(userId: Int64, chatData: String) -> TDRequest<TDNativeOk> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_int64(userId)
+                arguments.append_buffer(nativeBuffer(chatData))
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    -2007038994,
                     arguments
                 )
             },
@@ -127946,6 +129879,52 @@ public enum TDNativeRequests {
         )
     }
 
+    public static func getBotProfileWidgetQueryAnswer(botUserId: Int64, queryType: TDNativeWidgetQueryType, data: Data) -> TDRequest<TDNativeWidgetQueryAnswer> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_int64(botUserId)
+                arguments.append_object(queryType.native.value)
+                arguments.append_buffer(nativeBuffer(data))
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    1282217105,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeWidgetQueryAnswer(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "WidgetQueryAnswer",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func getBotProfileWidgetPublicData(botUserId: Int64) -> TDRequest<TDNativeWidgetPublicData> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_int64(botUserId)
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    -627362007,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeWidgetPublicData(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "WidgetPublicData",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
     public static func answerShippingQuery(shippingQueryId: Int64, shippingOptions: [TDNativeShippingOption], errorMessage: String) -> TDRequest<TDNativeOk> {
         TDRequest(
             make: {
@@ -128361,7 +130340,7 @@ public enum TDNativeRequests {
         )
     }
 
-    public static func sendMessageViewMetrics(chatId: Int64, messageId: Int64, timeInViewMs: Int, activeTimeInViewMs: Int, heightToViewportRatioPerMille: Int, seenRangeRatioPerMille: Int) -> TDRequest<TDNativeOk> {
+    public static func sendMessageViewMetrics(chatId: Int64, messageId: Int64, timeInViewMs: Int, activeTimeInViewMs: Int, heightToViewportRatioPerMille: Int, seenRangeRatioPerMille: Int, source: TDNativeMessageSource?, recommendation: TDNativeNewsfeedRecommendation?) -> TDRequest<TDNativeOk> {
         TDRequest(
             make: {
                 var arguments = tdlibkit.NativeArguments()
@@ -128371,8 +130350,10 @@ public enum TDNativeRequests {
                 arguments.append_int32(nativeInt32(activeTimeInViewMs))
                 arguments.append_int32(nativeInt32(heightToViewportRatioPerMille))
                 arguments.append_int32(nativeInt32(seenRangeRatioPerMille))
+                arguments.append_object(source?.native.value ?? tdlibkit.NativeObject())
+                arguments.append_object(recommendation?.native.value ?? tdlibkit.NativeObject())
                 return tdlibkit.NativeSchemaFactory.make_function(
-                    698012087,
+                    1163906625,
                     arguments
                 )
             },
@@ -130113,6 +132094,29 @@ public enum TDNativeRequests {
                 guard let value = TDNativeOk(native: object) else {
                     throw TDLibRuntimeError.unexpectedType(
                         expected: "Ok",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func toggleChatIsHiddenFromChatLists(chatId: Int64, isHiddenFromChatLists: Bool) -> TDRequest<TDNativeChatJoinResult> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_int64(chatId)
+                arguments.append_bool(isHiddenFromChatLists)
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    547809470,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeChatJoinResult(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "ChatJoinResult",
                         actualTypeID: object.value.type_id()
                     )
                 }
@@ -133152,6 +135156,28 @@ public enum TDNativeRequests {
                 guard let value = TDNativeOk(native: object) else {
                     throw TDLibRuntimeError.unexpectedType(
                         expected: "Ok",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func getCallPacketRecoveryModel(version: Int) -> TDRequest<TDNativeCallPacketRecoveryModel> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_int32(nativeInt32(version))
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    -1839268415,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeCallPacketRecoveryModel(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "CallPacketRecoveryModel",
                         actualTypeID: object.value.type_id()
                     )
                 }
@@ -139728,23 +141754,27 @@ public enum TDNativeRequests {
         )
     }
 
-    public static func searchGiftsForResale(giftId: Int64, order: TDNativeGiftForResaleOrder, forCrafting: Bool, forStars: Bool, forGrams: Bool, forFragment: Bool, attributes: [TDNativeUpgradedGiftAttributeId], offset: String, limit: Int) -> TDRequest<TDNativeGiftsForResale> {
+    public static func searchGiftsForResale(giftIds: [Int64], query: String, order: TDNativeGiftForResaleOrder, reverseOrder: Bool, forCrafting: Bool, forStars: Bool, forGrams: Bool, forFragment: Bool, attributes: [TDNativeUpgradedGiftAttributeId], offset: String, limit: Int) -> TDRequest<TDNativeGiftsForResale> {
         TDRequest(
             make: {
                 var arguments = tdlibkit.NativeArguments()
-                arguments.append_int64(giftId)
+                giftIds.withUnsafeBufferPointer { buffer in
+                    arguments.append_int64_vector(buffer.baseAddress, buffer.count)
+                }
+                arguments.append_buffer(nativeBuffer(query))
                 arguments.append_object(order.native.value)
+                arguments.append_bool(reverseOrder)
                 arguments.append_bool(forCrafting)
                 arguments.append_bool(forStars)
                 arguments.append_bool(forGrams)
                 arguments.append_bool(forFragment)
-                var nativeValues6 = tdlibkit.NativeObjectArray()
-                for value in attributes { nativeValues6.append(value.native.value) }
-                arguments.append_object_vector(nativeValues6)
+                var nativeValues8 = tdlibkit.NativeObjectArray()
+                for value in attributes { nativeValues8.append(value.native.value) }
+                arguments.append_object_vector(nativeValues8)
                 arguments.append_buffer(nativeBuffer(offset))
                 arguments.append_int32(nativeInt32(limit))
                 return tdlibkit.NativeSchemaFactory.make_function(
-                    -254519160,
+                    -1750688227,
                     arguments
                 )
             },
@@ -140920,6 +142950,28 @@ public enum TDNativeRequests {
         )
     }
 
+    public static func markChatAsNotSpam(chatId: Int64) -> TDRequest<TDNativeOk> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_int64(chatId)
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    -2012208805,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeOk(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "Ok",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
     public static func reportChat(chatId: Int64, optionId: Data, messageIds: [Int64], text: String) -> TDRequest<TDNativeReportChatResult> {
         TDRequest(
             make: {
@@ -141579,6 +143631,73 @@ public enum TDNativeRequests {
                 guard let value = TDNativeTonWalletCard(native: object) else {
                     throw TDLibRuntimeError.unexpectedType(
                         expected: "TonWalletCard",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func getTonWalletStakingInfo() -> TDRequest<TDNativeTonWalletStakingInfo> {
+        TDRequest(
+            make: {
+                let arguments = tdlibkit.NativeArguments()
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    1484750630,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeTonWalletStakingInfo(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "TonWalletStakingInfo",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func getTonWalletStakeTransaction(amount: Int64, stakeAll: Bool) -> TDRequest<TDNativeTonWalletStakingTransaction> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_int64(amount)
+                arguments.append_bool(stakeAll)
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    -2121395792,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeTonWalletStakingTransaction(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "TonWalletStakingTransaction",
+                        actualTypeID: object.value.type_id()
+                    )
+                }
+                return value
+            }
+        )
+    }
+
+    public static func getTonWalletUnstakeTransaction(amount: Int64, withdrawAll: Bool) -> TDRequest<TDNativeTonWalletStakingTransaction> {
+        TDRequest(
+            make: {
+                var arguments = tdlibkit.NativeArguments()
+                arguments.append_int64(amount)
+                arguments.append_bool(withdrawAll)
+                return tdlibkit.NativeSchemaFactory.make_function(
+                    1331803964,
+                    arguments
+                )
+            },
+            decode: { object in
+                guard let value = TDNativeTonWalletStakingTransaction(native: object) else {
+                    throw TDLibRuntimeError.unexpectedType(
+                        expected: "TonWalletStakingTransaction",
                         actualTypeID: object.value.type_id()
                     )
                 }

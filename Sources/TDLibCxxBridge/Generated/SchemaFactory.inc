@@ -1,5 +1,5 @@
 // Generated from Vendor/td/td/generate/scheme/td_api.tl. Do not edit.
-// TDLib commit: d18edaa2992e9caf2968d44b5fb8bec52ebd1e66
+// TDLib commit: 13dc0eb1222c037858df722cb0141ec436bb23b2
 
 api::object_ptr<api::Object> generated_clone_schema_object(
     const api::Object *object, bool &valid) noexcept {
@@ -2150,6 +2150,7 @@ api::object_ptr<api::Object> generated_clone_schema_object(
       result->has_colors_ = value->has_colors_;
       result->is_for_birthday_ = value->is_for_birthday_;
       result->is_premium_ = value->is_premium_;
+      result->is_new_ = value->is_new_;
       result->auction_info_ = clone_schema_value(value->auction_info_, valid);
       result->next_send_date_ = value->next_send_date_;
       result->user_limits_ = clone_schema_value(value->user_limits_, valid);
@@ -3202,6 +3203,26 @@ api::object_ptr<api::Object> generated_clone_schema_object(
       result->background_nft_address_ = value->background_nft_address_;
       return api::object_ptr<api::Object>(std::move(result));
     }
+    case api::tonWalletStakingInfo::ID: {
+      const auto *value = static_cast<const api::tonWalletStakingInfo *>(object);
+      auto result = api::make_object<api::tonWalletStakingInfo>();
+      result->is_halted_ = value->is_halted_;
+      result->are_deposits_closed_ = value->are_deposits_closed_;
+      result->annual_rate_ = value->annual_rate_;
+      result->staked_amount_ = value->staked_amount_;
+      result->available_amount_ = value->available_amount_;
+      result->pending_amount_ = value->pending_amount_;
+      result->round_close_date_ = value->round_close_date_;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::tonWalletStakingTransaction::ID: {
+      const auto *value = static_cast<const api::tonWalletStakingTransaction *>(object);
+      auto result = api::make_object<api::tonWalletStakingTransaction>();
+      result->destination_address_ = value->destination_address_;
+      result->gram_amount_ = value->gram_amount_;
+      result->body_ = value->body_;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
     case api::inputTonWalletCardSticker::ID: {
       const auto *value = static_cast<const api::inputTonWalletCardSticker *>(object);
       auto result = api::make_object<api::inputTonWalletCardSticker>();
@@ -3340,6 +3361,22 @@ api::object_ptr<api::Object> generated_clone_schema_object(
       result->counterparty_address_ = value->counterparty_address_;
       result->price_ = value->price_;
       result->refund_amount_ = value->refund_amount_;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::tonWalletTransactionTypeStakingDeposit::ID: {
+      const auto *value = static_cast<const api::tonWalletTransactionTypeStakingDeposit *>(object);
+      auto result = api::make_object<api::tonWalletTransactionTypeStakingDeposit>();
+      result->amount_ = value->amount_;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::tonWalletTransactionTypeStakingWithdrawal::ID: {
+      const auto *value = static_cast<const api::tonWalletTransactionTypeStakingWithdrawal *>(object);
+      auto result = api::make_object<api::tonWalletTransactionTypeStakingWithdrawal>();
+      result->amount_ = value->amount_;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::tonWalletTransactionTypeStakingWithdrawalRequest::ID: {
+      auto result = api::make_object<api::tonWalletTransactionTypeStakingWithdrawalRequest>();
       return api::object_ptr<api::Object>(std::move(result));
     }
     case api::tonWalletTransactionTypeKeyChange::ID: {
@@ -3790,6 +3827,34 @@ api::object_ptr<api::Object> generated_clone_schema_object(
       result->joined_chat_ids_ = value->joined_chat_ids_;
       return api::object_ptr<api::Object>(std::move(result));
     }
+    case api::communityAdministrator::ID: {
+      const auto *value = static_cast<const api::communityAdministrator *>(object);
+      auto result = api::make_object<api::communityAdministrator>();
+      result->user_id_ = value->user_id_;
+      result->status_ = clone_schema_value(value->status_, valid);
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::communityAdministrators::ID: {
+      const auto *value = static_cast<const api::communityAdministrators *>(object);
+      auto result = api::make_object<api::communityAdministrators>();
+      result->administrators_ = clone_schema_value(value->administrators_, valid);
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::communityBannedMember::ID: {
+      const auto *value = static_cast<const api::communityBannedMember *>(object);
+      auto result = api::make_object<api::communityBannedMember>();
+      result->member_id_ = clone_schema_value(value->member_id_, valid);
+      result->banned_by_user_id_ = value->banned_by_user_id_;
+      result->ban_date_ = value->ban_date_;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::communityBannedMembers::ID: {
+      const auto *value = static_cast<const api::communityBannedMembers *>(object);
+      auto result = api::make_object<api::communityBannedMembers>();
+      result->total_count_ = value->total_count_;
+      result->members_ = clone_schema_value(value->members_, valid);
+      return api::object_ptr<api::Object>(std::move(result));
+    }
     case api::userRating::ID: {
       const auto *value = static_cast<const api::userRating *>(object);
       auto result = api::make_object<api::userRating>();
@@ -3885,6 +3950,17 @@ api::object_ptr<api::Object> generated_clone_schema_object(
       result->added_to_attachment_menu_ = value->added_to_attachment_menu_;
       return api::object_ptr<api::Object>(std::move(result));
     }
+    case api::botProfileWidget::ID: {
+      const auto *value = static_cast<const api::botProfileWidget *>(object);
+      auto result = api::make_object<api::botProfileWidget>();
+      result->html_ = value->html_;
+      result->public_data_ = value->public_data_;
+      result->chat_data_ = value->chat_data_;
+      result->is_bot_started_ = value->is_bot_started_;
+      result->can_send_queries_ = value->can_send_queries_;
+      result->can_send_background_queries_ = value->can_send_background_queries_;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
     case api::botInfo::ID: {
       const auto *value = static_cast<const api::botInfo *>(object);
       auto result = api::make_object<api::botInfo>();
@@ -3907,6 +3983,7 @@ api::object_ptr<api::Object> generated_clone_schema_object(
       result->can_get_revenue_statistics_ = value->can_get_revenue_statistics_;
       result->can_manage_emoji_status_ = value->can_manage_emoji_status_;
       result->has_media_previews_ = value->has_media_previews_;
+      result->profile_widget_ = clone_schema_value(value->profile_widget_, valid);
       result->edit_commands_link_ = clone_schema_value(value->edit_commands_link_, valid);
       result->edit_description_link_ = clone_schema_value(value->edit_description_link_, valid);
       result->edit_description_media_link_ = clone_schema_value(value->edit_description_media_link_, valid);
@@ -4295,6 +4372,7 @@ api::object_ptr<api::Object> generated_clone_schema_object(
       result->has_location_ = value->has_location_;
       result->sign_messages_ = value->sign_messages_;
       result->show_message_sender_ = value->show_message_sender_;
+      result->is_hidden_from_chat_lists_ = value->is_hidden_from_chat_lists_;
       result->join_to_send_messages_ = value->join_to_send_messages_;
       result->join_by_request_ = value->join_by_request_;
       result->is_slow_mode_enabled_ = value->is_slow_mode_enabled_;
@@ -4888,6 +4966,98 @@ api::object_ptr<api::Object> generated_clone_schema_object(
       result->counts_ = value->counts_;
       return api::object_ptr<api::Object>(std::move(result));
     }
+    case api::newsfeedPosition::ID: {
+      const auto *value = static_cast<const api::newsfeedPosition *>(object);
+      auto result = api::make_object<api::newsfeedPosition>();
+      result->date_ = value->date_;
+      result->chat_id_ = value->chat_id_;
+      result->message_id_ = value->message_id_;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedItemMessage::ID: {
+      const auto *value = static_cast<const api::newsfeedItemMessage *>(object);
+      auto result = api::make_object<api::newsfeedItemMessage>();
+      result->message_ = clone_schema_value(value->message_, valid);
+      result->recommendation_rank_ = value->recommendation_rank_;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedItemMessageAlbum::ID: {
+      const auto *value = static_cast<const api::newsfeedItemMessageAlbum *>(object);
+      auto result = api::make_object<api::newsfeedItemMessageAlbum>();
+      result->messages_ = clone_schema_value(value->messages_, valid);
+      result->first_recommendation_rank_ = value->first_recommendation_rank_;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedItemInterestCategories::ID: {
+      auto result = api::make_object<api::newsfeedItemInterestCategories>();
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedRecommendations::ID: {
+      const auto *value = static_cast<const api::newsfeedRecommendations *>(object);
+      auto result = api::make_object<api::newsfeedRecommendations>();
+      result->recommendation_id_ = value->recommendation_id_;
+      result->items_ = clone_schema_value(value->items_, valid);
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedRecommendation::ID: {
+      const auto *value = static_cast<const api::newsfeedRecommendation *>(object);
+      auto result = api::make_object<api::newsfeedRecommendation>();
+      result->recommendation_id_ = value->recommendation_id_;
+      result->rank_ = value->rank_;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedInterestCategory::ID: {
+      const auto *value = static_cast<const api::newsfeedInterestCategory *>(object);
+      auto result = api::make_object<api::newsfeedInterestCategory>();
+      result->id_ = value->id_;
+      result->title_ = value->title_;
+      result->emoji_ = value->emoji_;
+      result->custom_emoji_id_ = value->custom_emoji_id_;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedInterestCategories::ID: {
+      const auto *value = static_cast<const api::newsfeedInterestCategories *>(object);
+      auto result = api::make_object<api::newsfeedInterestCategories>();
+      result->categories_ = clone_schema_value(value->categories_, valid);
+      result->selected_category_ids_ = value->selected_category_ids_;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedActionShareMessage::ID: {
+      auto result = api::make_object<api::newsfeedActionShareMessage>();
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedActionCopyMessageLink::ID: {
+      auto result = api::make_object<api::newsfeedActionCopyMessageLink>();
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedActionOpenLink::ID: {
+      const auto *value = static_cast<const api::newsfeedActionOpenLink *>(object);
+      auto result = api::make_object<api::newsfeedActionOpenLink>();
+      result->is_in_app_ = value->is_in_app_;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedActionOpenMedia::ID: {
+      const auto *value = static_cast<const api::newsfeedActionOpenMedia *>(object);
+      auto result = api::make_object<api::newsfeedActionOpenMedia>();
+      result->file_type_ = clone_schema_value(value->file_type_, valid);
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedActionHideChat::ID: {
+      auto result = api::make_object<api::newsfeedActionHideChat>();
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedActionOpenChat::ID: {
+      auto result = api::make_object<api::newsfeedActionOpenChat>();
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedActionOpenMessage::ID: {
+      auto result = api::make_object<api::newsfeedActionOpenMessage>();
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedActionOpenInstantView::ID: {
+      auto result = api::make_object<api::newsfeedActionOpenInstantView>();
+      return api::object_ptr<api::Object>(std::move(result));
+    }
     case api::businessMessage::ID: {
       const auto *value = static_cast<const api::businessMessage *>(object);
       auto result = api::make_object<api::businessMessage>();
@@ -4941,6 +5111,14 @@ api::object_ptr<api::Object> generated_clone_schema_object(
       auto result = api::make_object<api::messageSourceScreenshot>();
       return api::object_ptr<api::Object>(std::move(result));
     }
+    case api::messageSourceNewsfeed::ID: {
+      auto result = api::make_object<api::messageSourceNewsfeed>();
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::messageSourceStory::ID: {
+      auto result = api::make_object<api::messageSourceStory>();
+      return api::object_ptr<api::Object>(std::move(result));
+    }
     case api::messageSourceOther::ID: {
       auto result = api::make_object<api::messageSourceOther>();
       return api::object_ptr<api::Object>(std::move(result));
@@ -4972,6 +5150,14 @@ api::object_ptr<api::Object> generated_clone_schema_object(
       const auto *value = static_cast<const api::sponsoredMessages *>(object);
       auto result = api::make_object<api::sponsoredMessages>();
       result->messages_ = clone_schema_value(value->messages_, valid);
+      result->messages_between_ = value->messages_between_;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedSponsoredMessages::ID: {
+      const auto *value = static_cast<const api::newsfeedSponsoredMessages *>(object);
+      auto result = api::make_object<api::newsfeedSponsoredMessages>();
+      result->messages_ = clone_schema_value(value->messages_, valid);
+      result->messages_before_first_ = value->messages_before_first_;
       result->messages_between_ = value->messages_between_;
       return api::object_ptr<api::Object>(std::move(result));
     }
@@ -5332,6 +5518,7 @@ api::object_ptr<api::Object> generated_clone_schema_object(
       result->has_protected_content_ = value->has_protected_content_;
       result->is_translatable_ = value->is_translatable_;
       result->is_marked_as_unread_ = value->is_marked_as_unread_;
+      result->is_marked_as_spam_ = value->is_marked_as_spam_;
       result->view_as_topics_ = value->view_as_topics_;
       result->has_scheduled_messages_ = value->has_scheduled_messages_;
       result->has_welcome_messages_ = value->has_welcome_messages_;
@@ -10238,6 +10425,13 @@ api::object_ptr<api::Object> generated_clone_schema_object(
       result->ipv6_address_ = value->ipv6_address_;
       result->port_ = value->port_;
       result->type_ = clone_schema_value(value->type_, valid);
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::callPacketRecoveryModel::ID: {
+      const auto *value = static_cast<const api::callPacketRecoveryModel *>(object);
+      auto result = api::make_object<api::callPacketRecoveryModel>();
+      result->version_ = value->version_;
+      result->model_ = clone_schema_value(value->model_, valid);
       return api::object_ptr<api::Object>(std::move(result));
     }
     case api::callId::ID: {
@@ -15241,6 +15435,13 @@ api::object_ptr<api::Object> generated_clone_schema_object(
       result->is_marked_as_unread_ = value->is_marked_as_unread_;
       return api::object_ptr<api::Object>(std::move(result));
     }
+    case api::updateChatIsMarkedAsSpam::ID: {
+      const auto *value = static_cast<const api::updateChatIsMarkedAsSpam *>(object);
+      auto result = api::make_object<api::updateChatIsMarkedAsSpam>();
+      result->chat_id_ = value->chat_id_;
+      result->is_marked_as_spam_ = value->is_marked_as_spam_;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
     case api::updateChatViewAsTopics::ID: {
       const auto *value = static_cast<const api::updateChatViewAsTopics *>(object);
       auto result = api::make_object<api::updateChatViewAsTopics>();
@@ -15275,6 +15476,13 @@ api::object_ptr<api::Object> generated_clone_schema_object(
       result->chat_folders_ = clone_schema_value(value->chat_folders_, valid);
       result->main_chat_list_position_ = value->main_chat_list_position_;
       result->are_tags_enabled_ = value->are_tags_enabled_;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::updateNewsfeedReadPosition::ID: {
+      const auto *value = static_cast<const api::updateNewsfeedReadPosition *>(object);
+      auto result = api::make_object<api::updateNewsfeedReadPosition>();
+      result->chat_folder_id_ = value->chat_folder_id_;
+      result->read_position_ = clone_schema_value(value->read_position_, valid);
       return api::object_ptr<api::Object>(std::move(result));
     }
     case api::updateChatOnlineMemberCount::ID: {
@@ -16241,6 +16449,16 @@ api::object_ptr<api::Object> generated_clone_schema_object(
       result->wallet_card_ = clone_schema_value(value->wallet_card_, valid);
       return api::object_ptr<api::Object>(std::move(result));
     }
+    case api::updateNewBotProfileWidgetQuery::ID: {
+      const auto *value = static_cast<const api::updateNewBotProfileWidgetQuery *>(object);
+      auto result = api::make_object<api::updateNewBotProfileWidgetQuery>();
+      result->id_ = value->id_;
+      result->sender_user_id_ = value->sender_user_id_;
+      result->query_type_ = clone_schema_value(value->query_type_, valid);
+      result->data_ = value->data_;
+      result->wallet_card_ = clone_schema_value(value->wallet_card_, valid);
+      return api::object_ptr<api::Object>(std::move(result));
+    }
     case api::updateNewShippingQuery::ID: {
       const auto *value = static_cast<const api::updateNewShippingQuery *>(object);
       auto result = api::make_object<api::updateNewShippingQuery>();
@@ -16849,7 +17067,7 @@ api::object_ptr<api::Object> generated_make_schema_object(
     }
     case api::authorizationStateWaitRegistration::ID: {
       if (arguments.values_.size() != 1) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 0, {api::termsOfService::ID}, false)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 0, {api::termsOfService::ID}, true)) return nullptr;
       bool valid = true;
       auto result = api::make_object<api::authorizationStateWaitRegistration>();
       result->terms_of_service_ = NativeArgumentAccess::object_at<api::termsOfService>(arguments, 0, valid);
@@ -19100,12 +19318,12 @@ api::object_ptr<api::Object> generated_make_schema_object(
       return api::object_ptr<api::Object>(std::move(result));
     }
     case api::gift::ID: {
-      if (arguments.values_.size() != 17) return nullptr;
+      if (arguments.values_.size() != 18) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 2, {api::sticker::ID}, false)) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 10, {api::giftAuction::ID}, true)) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 12, {api::giftPurchaseLimits::ID}, true)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 11, {api::giftAuction::ID}, true)) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 13, {api::giftPurchaseLimits::ID}, true)) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 14, {api::giftBackground::ID}, true)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 14, {api::giftPurchaseLimits::ID}, true)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 15, {api::giftBackground::ID}, true)) return nullptr;
       bool valid = true;
       auto result = api::make_object<api::gift>();
       result->id_ = NativeArgumentAccess::int64_at(arguments, 0);
@@ -19118,13 +19336,14 @@ api::object_ptr<api::Object> generated_make_schema_object(
       result->has_colors_ = NativeArgumentAccess::bool_at(arguments, 7);
       result->is_for_birthday_ = NativeArgumentAccess::bool_at(arguments, 8);
       result->is_premium_ = NativeArgumentAccess::bool_at(arguments, 9);
-      result->auction_info_ = NativeArgumentAccess::object_at<api::giftAuction>(arguments, 10, valid);
-      result->next_send_date_ = NativeArgumentAccess::int32_at(arguments, 11);
-      result->user_limits_ = NativeArgumentAccess::object_at<api::giftPurchaseLimits>(arguments, 12, valid);
-      result->overall_limits_ = NativeArgumentAccess::object_at<api::giftPurchaseLimits>(arguments, 13, valid);
-      result->background_ = NativeArgumentAccess::object_at<api::giftBackground>(arguments, 14, valid);
-      result->first_send_date_ = NativeArgumentAccess::int32_at(arguments, 15);
-      result->last_send_date_ = NativeArgumentAccess::int32_at(arguments, 16);
+      result->is_new_ = NativeArgumentAccess::bool_at(arguments, 10);
+      result->auction_info_ = NativeArgumentAccess::object_at<api::giftAuction>(arguments, 11, valid);
+      result->next_send_date_ = NativeArgumentAccess::int32_at(arguments, 12);
+      result->user_limits_ = NativeArgumentAccess::object_at<api::giftPurchaseLimits>(arguments, 13, valid);
+      result->overall_limits_ = NativeArgumentAccess::object_at<api::giftPurchaseLimits>(arguments, 14, valid);
+      result->background_ = NativeArgumentAccess::object_at<api::giftBackground>(arguments, 15, valid);
+      result->first_send_date_ = NativeArgumentAccess::int32_at(arguments, 16);
+      result->last_send_date_ = NativeArgumentAccess::int32_at(arguments, 17);
       if (!valid) return nullptr;
       return api::object_ptr<api::Object>(std::move(result));
     }
@@ -19263,7 +19482,7 @@ api::object_ptr<api::Object> generated_make_schema_object(
     }
     case api::upgradeGiftResult::ID: {
       if (arguments.values_.size() != 9) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 0, {api::upgradedGift::ID}, false)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 0, {api::upgradedGift::ID}, true)) return nullptr;
       bool valid = true;
       auto result = api::make_object<api::upgradeGiftResult>();
       result->gift_ = NativeArgumentAccess::object_at<api::upgradedGift>(arguments, 0, valid);
@@ -20435,6 +20654,26 @@ api::object_ptr<api::Object> generated_make_schema_object(
       if (!valid) return nullptr;
       return api::object_ptr<api::Object>(std::move(result));
     }
+    case api::tonWalletStakingInfo::ID: {
+      if (arguments.values_.size() != 7) return nullptr;
+      auto result = api::make_object<api::tonWalletStakingInfo>();
+      result->is_halted_ = NativeArgumentAccess::bool_at(arguments, 0);
+      result->are_deposits_closed_ = NativeArgumentAccess::bool_at(arguments, 1);
+      result->annual_rate_ = NativeArgumentAccess::double_at(arguments, 2);
+      result->staked_amount_ = NativeArgumentAccess::int64_at(arguments, 3);
+      result->available_amount_ = NativeArgumentAccess::int64_at(arguments, 4);
+      result->pending_amount_ = NativeArgumentAccess::int64_at(arguments, 5);
+      result->round_close_date_ = NativeArgumentAccess::int32_at(arguments, 6);
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::tonWalletStakingTransaction::ID: {
+      if (arguments.values_.size() != 3) return nullptr;
+      auto result = api::make_object<api::tonWalletStakingTransaction>();
+      result->destination_address_ = NativeArgumentAccess::buffer_at(arguments, 0);
+      result->gram_amount_ = NativeArgumentAccess::int64_at(arguments, 1);
+      result->body_ = NativeArgumentAccess::buffer_at(arguments, 2);
+      return api::object_ptr<api::Object>(std::move(result));
+    }
     case api::inputTonWalletCardSticker::ID: {
       if (arguments.values_.size() != 2) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 0, {api::areaPosition::ID}, false)) return nullptr;
@@ -20612,6 +20851,23 @@ api::object_ptr<api::Object> generated_make_schema_object(
       if (!valid) return nullptr;
       return api::object_ptr<api::Object>(std::move(result));
     }
+    case api::tonWalletTransactionTypeStakingDeposit::ID: {
+      if (arguments.values_.size() != 1) return nullptr;
+      auto result = api::make_object<api::tonWalletTransactionTypeStakingDeposit>();
+      result->amount_ = NativeArgumentAccess::int64_at(arguments, 0);
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::tonWalletTransactionTypeStakingWithdrawal::ID: {
+      if (arguments.values_.size() != 1) return nullptr;
+      auto result = api::make_object<api::tonWalletTransactionTypeStakingWithdrawal>();
+      result->amount_ = NativeArgumentAccess::int64_at(arguments, 0);
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::tonWalletTransactionTypeStakingWithdrawalRequest::ID: {
+      if (arguments.values_.size() != 0) return nullptr;
+      auto result = api::make_object<api::tonWalletTransactionTypeStakingWithdrawalRequest>();
+      return api::object_ptr<api::Object>(std::move(result));
+    }
     case api::tonWalletTransactionTypeKeyChange::ID: {
       if (arguments.values_.size() != 0) return nullptr;
       auto result = api::make_object<api::tonWalletTransactionTypeKeyChange>();
@@ -20620,7 +20876,7 @@ api::object_ptr<api::Object> generated_make_schema_object(
     case api::tonWalletTransaction::ID: {
       if (arguments.values_.size() != 9) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 7, {api::tonWalletTransactionStateSucceeded::ID, api::tonWalletTransactionStateFailed::ID}, false)) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 8, {api::tonWalletTransactionTypeOnRampDeposit::ID, api::tonWalletTransactionTypeTransfer::ID, api::tonWalletTransactionTypeNftTransfer::ID, api::tonWalletTransactionTypeTelegramGiftTransfer::ID, api::tonWalletTransactionTypeTelegramGiftPurchase::ID, api::tonWalletTransactionTypeTelegramGiftSale::ID, api::tonWalletTransactionTypeTelegramGiftListing::ID, api::tonWalletTransactionTypeTelegramGiftDelisting::ID, api::tonWalletTransactionTypeTelegramGiftOfferCreation::ID, api::tonWalletTransactionTypeTelegramGiftOfferAcceptance::ID, api::tonWalletTransactionTypeTelegramGiftOfferCancellation::ID, api::tonWalletTransactionTypeTelegramGiftOfferDecline::ID, api::tonWalletTransactionTypeTelegramGiftOfferExpiration::ID, api::tonWalletTransactionTypeKeyChange::ID}, false)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 8, {api::tonWalletTransactionTypeOnRampDeposit::ID, api::tonWalletTransactionTypeTransfer::ID, api::tonWalletTransactionTypeNftTransfer::ID, api::tonWalletTransactionTypeTelegramGiftTransfer::ID, api::tonWalletTransactionTypeTelegramGiftPurchase::ID, api::tonWalletTransactionTypeTelegramGiftSale::ID, api::tonWalletTransactionTypeTelegramGiftListing::ID, api::tonWalletTransactionTypeTelegramGiftDelisting::ID, api::tonWalletTransactionTypeTelegramGiftOfferCreation::ID, api::tonWalletTransactionTypeTelegramGiftOfferAcceptance::ID, api::tonWalletTransactionTypeTelegramGiftOfferCancellation::ID, api::tonWalletTransactionTypeTelegramGiftOfferDecline::ID, api::tonWalletTransactionTypeTelegramGiftOfferExpiration::ID, api::tonWalletTransactionTypeStakingDeposit::ID, api::tonWalletTransactionTypeStakingWithdrawal::ID, api::tonWalletTransactionTypeStakingWithdrawalRequest::ID, api::tonWalletTransactionTypeKeyChange::ID}, false)) return nullptr;
       bool valid = true;
       auto result = api::make_object<api::tonWalletTransaction>();
       result->id_ = NativeArgumentAccess::buffer_at(arguments, 0);
@@ -20669,7 +20925,7 @@ api::object_ptr<api::Object> generated_make_schema_object(
     }
     case api::tonConnectManifestInfo::ID: {
       if (arguments.values_.size() != 3) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 2, {api::document::ID}, false)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 2, {api::document::ID}, true)) return nullptr;
       bool valid = true;
       auto result = api::make_object<api::tonConnectManifestInfo>();
       result->url_ = NativeArgumentAccess::buffer_at(arguments, 0);
@@ -21142,6 +21398,46 @@ api::object_ptr<api::Object> generated_make_schema_object(
       result->joined_chat_ids_ = NativeArgumentAccess::int64_vector_at(arguments, 1);
       return api::object_ptr<api::Object>(std::move(result));
     }
+    case api::communityAdministrator::ID: {
+      if (arguments.values_.size() != 2) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 1, {api::communityMemberStatusCreator::ID, api::communityMemberStatusAdministrator::ID, api::communityMemberStatusMember::ID, api::communityMemberStatusLeft::ID, api::communityMemberStatusBanned::ID}, false)) return nullptr;
+      bool valid = true;
+      auto result = api::make_object<api::communityAdministrator>();
+      result->user_id_ = NativeArgumentAccess::int64_at(arguments, 0);
+      result->status_ = NativeArgumentAccess::object_at<api::CommunityMemberStatus>(arguments, 1, valid);
+      if (!valid) return nullptr;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::communityAdministrators::ID: {
+      if (arguments.values_.size() != 1) return nullptr;
+      if (!NativeArgumentAccess::object_vector_matches(arguments, 0, {api::communityAdministrator::ID})) return nullptr;
+      bool valid = true;
+      auto result = api::make_object<api::communityAdministrators>();
+      result->administrators_ = NativeArgumentAccess::object_vector_at<api::communityAdministrator>(arguments, 0, valid);
+      if (!valid) return nullptr;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::communityBannedMember::ID: {
+      if (arguments.values_.size() != 3) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 0, {api::messageSenderUser::ID, api::messageSenderChat::ID}, false)) return nullptr;
+      bool valid = true;
+      auto result = api::make_object<api::communityBannedMember>();
+      result->member_id_ = NativeArgumentAccess::object_at<api::MessageSender>(arguments, 0, valid);
+      result->banned_by_user_id_ = NativeArgumentAccess::int64_at(arguments, 1);
+      result->ban_date_ = NativeArgumentAccess::int32_at(arguments, 2);
+      if (!valid) return nullptr;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::communityBannedMembers::ID: {
+      if (arguments.values_.size() != 2) return nullptr;
+      if (!NativeArgumentAccess::object_vector_matches(arguments, 1, {api::communityBannedMember::ID})) return nullptr;
+      bool valid = true;
+      auto result = api::make_object<api::communityBannedMembers>();
+      result->total_count_ = NativeArgumentAccess::int32_at(arguments, 0);
+      result->members_ = NativeArgumentAccess::object_vector_at<api::communityBannedMember>(arguments, 1, valid);
+      if (!valid) return nullptr;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
     case api::userRating::ID: {
       if (arguments.values_.size() != 5) return nullptr;
       auto result = api::make_object<api::userRating>();
@@ -21257,8 +21553,19 @@ api::object_ptr<api::Object> generated_make_schema_object(
       if (!valid) return nullptr;
       return api::object_ptr<api::Object>(std::move(result));
     }
+    case api::botProfileWidget::ID: {
+      if (arguments.values_.size() != 6) return nullptr;
+      auto result = api::make_object<api::botProfileWidget>();
+      result->html_ = NativeArgumentAccess::buffer_at(arguments, 0);
+      result->public_data_ = NativeArgumentAccess::buffer_at(arguments, 1);
+      result->chat_data_ = NativeArgumentAccess::buffer_at(arguments, 2);
+      result->is_bot_started_ = NativeArgumentAccess::bool_at(arguments, 3);
+      result->can_send_queries_ = NativeArgumentAccess::bool_at(arguments, 4);
+      result->can_send_background_queries_ = NativeArgumentAccess::bool_at(arguments, 5);
+      return api::object_ptr<api::Object>(std::move(result));
+    }
     case api::botInfo::ID: {
-      if (arguments.values_.size() != 23) return nullptr;
+      if (arguments.values_.size() != 24) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 2, {api::photo::ID}, true)) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 3, {api::animation::ID}, true)) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 5, {api::botMenuButton::ID}, true)) return nullptr;
@@ -21267,10 +21574,11 @@ api::object_ptr<api::Object> generated_make_schema_object(
       if (!NativeArgumentAccess::object_matches(arguments, 9, {api::chatAdministratorRights::ID}, true)) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 10, {api::affiliateProgramInfo::ID}, true)) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 15, {api::botVerificationParameters::ID}, true)) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 19, {api::internalLinkTypeAttachmentMenuBot::ID, api::internalLinkTypeAuthenticationCode::ID, api::internalLinkTypeBackground::ID, api::internalLinkTypeBotAddToChannel::ID, api::internalLinkTypeBotInvite::ID, api::internalLinkTypeBotStart::ID, api::internalLinkTypeBotStartInGroup::ID, api::internalLinkTypeBusinessChat::ID, api::internalLinkTypeCallsPage::ID, api::internalLinkTypeChatAffiliateProgram::ID, api::internalLinkTypeChatBoost::ID, api::internalLinkTypeChatFolderInvite::ID, api::internalLinkTypeChatInvite::ID, api::internalLinkTypeChatSelection::ID, api::internalLinkTypeContactsPage::ID, api::internalLinkTypeDirectMessagesChat::ID, api::internalLinkTypeGame::ID, api::internalLinkTypeGiftAuction::ID, api::internalLinkTypeGiftCollection::ID, api::internalLinkTypeGroupCall::ID, api::internalLinkTypeInstantView::ID, api::internalLinkTypeInvoice::ID, api::internalLinkTypeLanguagePack::ID, api::internalLinkTypeLiveStory::ID, api::internalLinkTypeMainWebApp::ID, api::internalLinkTypeMessage::ID, api::internalLinkTypeMessageDraft::ID, api::internalLinkTypeMyProfilePage::ID, api::internalLinkTypeNewChannelChat::ID, api::internalLinkTypeNewGroupChat::ID, api::internalLinkTypeNewPrivateChat::ID, api::internalLinkTypeNewStory::ID, api::internalLinkTypeOauth::ID, api::internalLinkTypePassportDataRequest::ID, api::internalLinkTypePhoneNumberConfirmation::ID, api::internalLinkTypePremiumFeaturesPage::ID, api::internalLinkTypePremiumGiftCode::ID, api::internalLinkTypePremiumGiftPurchase::ID, api::internalLinkTypeProxy::ID, api::internalLinkTypePublicChat::ID, api::internalLinkTypeQrCodeAuthentication::ID, api::internalLinkTypeRequestManagedBot::ID, api::internalLinkTypeRestorePurchases::ID, api::internalLinkTypeSavedMessages::ID, api::internalLinkTypeSearch::ID, api::internalLinkTypeSettings::ID, api::internalLinkTypeStarPurchase::ID, api::internalLinkTypeStickerSet::ID, api::internalLinkTypeStory::ID, api::internalLinkTypeStoryAlbum::ID, api::internalLinkTypeTextCompositionStyle::ID, api::internalLinkTypeTheme::ID, api::internalLinkTypeTonConnect::ID, api::internalLinkTypeTonWalletTransfer::ID, api::internalLinkTypeUnknownDeepLink::ID, api::internalLinkTypeUpgradedGift::ID, api::internalLinkTypeUserPhoneNumber::ID, api::internalLinkTypeUserToken::ID, api::internalLinkTypeVideoChat::ID, api::internalLinkTypeWebApp::ID}, true)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 19, {api::botProfileWidget::ID}, true)) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 20, {api::internalLinkTypeAttachmentMenuBot::ID, api::internalLinkTypeAuthenticationCode::ID, api::internalLinkTypeBackground::ID, api::internalLinkTypeBotAddToChannel::ID, api::internalLinkTypeBotInvite::ID, api::internalLinkTypeBotStart::ID, api::internalLinkTypeBotStartInGroup::ID, api::internalLinkTypeBusinessChat::ID, api::internalLinkTypeCallsPage::ID, api::internalLinkTypeChatAffiliateProgram::ID, api::internalLinkTypeChatBoost::ID, api::internalLinkTypeChatFolderInvite::ID, api::internalLinkTypeChatInvite::ID, api::internalLinkTypeChatSelection::ID, api::internalLinkTypeContactsPage::ID, api::internalLinkTypeDirectMessagesChat::ID, api::internalLinkTypeGame::ID, api::internalLinkTypeGiftAuction::ID, api::internalLinkTypeGiftCollection::ID, api::internalLinkTypeGroupCall::ID, api::internalLinkTypeInstantView::ID, api::internalLinkTypeInvoice::ID, api::internalLinkTypeLanguagePack::ID, api::internalLinkTypeLiveStory::ID, api::internalLinkTypeMainWebApp::ID, api::internalLinkTypeMessage::ID, api::internalLinkTypeMessageDraft::ID, api::internalLinkTypeMyProfilePage::ID, api::internalLinkTypeNewChannelChat::ID, api::internalLinkTypeNewGroupChat::ID, api::internalLinkTypeNewPrivateChat::ID, api::internalLinkTypeNewStory::ID, api::internalLinkTypeOauth::ID, api::internalLinkTypePassportDataRequest::ID, api::internalLinkTypePhoneNumberConfirmation::ID, api::internalLinkTypePremiumFeaturesPage::ID, api::internalLinkTypePremiumGiftCode::ID, api::internalLinkTypePremiumGiftPurchase::ID, api::internalLinkTypeProxy::ID, api::internalLinkTypePublicChat::ID, api::internalLinkTypeQrCodeAuthentication::ID, api::internalLinkTypeRequestManagedBot::ID, api::internalLinkTypeRestorePurchases::ID, api::internalLinkTypeSavedMessages::ID, api::internalLinkTypeSearch::ID, api::internalLinkTypeSettings::ID, api::internalLinkTypeStarPurchase::ID, api::internalLinkTypeStickerSet::ID, api::internalLinkTypeStory::ID, api::internalLinkTypeStoryAlbum::ID, api::internalLinkTypeTextCompositionStyle::ID, api::internalLinkTypeTheme::ID, api::internalLinkTypeTonConnect::ID, api::internalLinkTypeTonWalletTransfer::ID, api::internalLinkTypeUnknownDeepLink::ID, api::internalLinkTypeUpgradedGift::ID, api::internalLinkTypeUserPhoneNumber::ID, api::internalLinkTypeUserToken::ID, api::internalLinkTypeVideoChat::ID, api::internalLinkTypeWebApp::ID}, true)) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 21, {api::internalLinkTypeAttachmentMenuBot::ID, api::internalLinkTypeAuthenticationCode::ID, api::internalLinkTypeBackground::ID, api::internalLinkTypeBotAddToChannel::ID, api::internalLinkTypeBotInvite::ID, api::internalLinkTypeBotStart::ID, api::internalLinkTypeBotStartInGroup::ID, api::internalLinkTypeBusinessChat::ID, api::internalLinkTypeCallsPage::ID, api::internalLinkTypeChatAffiliateProgram::ID, api::internalLinkTypeChatBoost::ID, api::internalLinkTypeChatFolderInvite::ID, api::internalLinkTypeChatInvite::ID, api::internalLinkTypeChatSelection::ID, api::internalLinkTypeContactsPage::ID, api::internalLinkTypeDirectMessagesChat::ID, api::internalLinkTypeGame::ID, api::internalLinkTypeGiftAuction::ID, api::internalLinkTypeGiftCollection::ID, api::internalLinkTypeGroupCall::ID, api::internalLinkTypeInstantView::ID, api::internalLinkTypeInvoice::ID, api::internalLinkTypeLanguagePack::ID, api::internalLinkTypeLiveStory::ID, api::internalLinkTypeMainWebApp::ID, api::internalLinkTypeMessage::ID, api::internalLinkTypeMessageDraft::ID, api::internalLinkTypeMyProfilePage::ID, api::internalLinkTypeNewChannelChat::ID, api::internalLinkTypeNewGroupChat::ID, api::internalLinkTypeNewPrivateChat::ID, api::internalLinkTypeNewStory::ID, api::internalLinkTypeOauth::ID, api::internalLinkTypePassportDataRequest::ID, api::internalLinkTypePhoneNumberConfirmation::ID, api::internalLinkTypePremiumFeaturesPage::ID, api::internalLinkTypePremiumGiftCode::ID, api::internalLinkTypePremiumGiftPurchase::ID, api::internalLinkTypeProxy::ID, api::internalLinkTypePublicChat::ID, api::internalLinkTypeQrCodeAuthentication::ID, api::internalLinkTypeRequestManagedBot::ID, api::internalLinkTypeRestorePurchases::ID, api::internalLinkTypeSavedMessages::ID, api::internalLinkTypeSearch::ID, api::internalLinkTypeSettings::ID, api::internalLinkTypeStarPurchase::ID, api::internalLinkTypeStickerSet::ID, api::internalLinkTypeStory::ID, api::internalLinkTypeStoryAlbum::ID, api::internalLinkTypeTextCompositionStyle::ID, api::internalLinkTypeTheme::ID, api::internalLinkTypeTonConnect::ID, api::internalLinkTypeTonWalletTransfer::ID, api::internalLinkTypeUnknownDeepLink::ID, api::internalLinkTypeUpgradedGift::ID, api::internalLinkTypeUserPhoneNumber::ID, api::internalLinkTypeUserToken::ID, api::internalLinkTypeVideoChat::ID, api::internalLinkTypeWebApp::ID}, true)) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 22, {api::internalLinkTypeAttachmentMenuBot::ID, api::internalLinkTypeAuthenticationCode::ID, api::internalLinkTypeBackground::ID, api::internalLinkTypeBotAddToChannel::ID, api::internalLinkTypeBotInvite::ID, api::internalLinkTypeBotStart::ID, api::internalLinkTypeBotStartInGroup::ID, api::internalLinkTypeBusinessChat::ID, api::internalLinkTypeCallsPage::ID, api::internalLinkTypeChatAffiliateProgram::ID, api::internalLinkTypeChatBoost::ID, api::internalLinkTypeChatFolderInvite::ID, api::internalLinkTypeChatInvite::ID, api::internalLinkTypeChatSelection::ID, api::internalLinkTypeContactsPage::ID, api::internalLinkTypeDirectMessagesChat::ID, api::internalLinkTypeGame::ID, api::internalLinkTypeGiftAuction::ID, api::internalLinkTypeGiftCollection::ID, api::internalLinkTypeGroupCall::ID, api::internalLinkTypeInstantView::ID, api::internalLinkTypeInvoice::ID, api::internalLinkTypeLanguagePack::ID, api::internalLinkTypeLiveStory::ID, api::internalLinkTypeMainWebApp::ID, api::internalLinkTypeMessage::ID, api::internalLinkTypeMessageDraft::ID, api::internalLinkTypeMyProfilePage::ID, api::internalLinkTypeNewChannelChat::ID, api::internalLinkTypeNewGroupChat::ID, api::internalLinkTypeNewPrivateChat::ID, api::internalLinkTypeNewStory::ID, api::internalLinkTypeOauth::ID, api::internalLinkTypePassportDataRequest::ID, api::internalLinkTypePhoneNumberConfirmation::ID, api::internalLinkTypePremiumFeaturesPage::ID, api::internalLinkTypePremiumGiftCode::ID, api::internalLinkTypePremiumGiftPurchase::ID, api::internalLinkTypeProxy::ID, api::internalLinkTypePublicChat::ID, api::internalLinkTypeQrCodeAuthentication::ID, api::internalLinkTypeRequestManagedBot::ID, api::internalLinkTypeRestorePurchases::ID, api::internalLinkTypeSavedMessages::ID, api::internalLinkTypeSearch::ID, api::internalLinkTypeSettings::ID, api::internalLinkTypeStarPurchase::ID, api::internalLinkTypeStickerSet::ID, api::internalLinkTypeStory::ID, api::internalLinkTypeStoryAlbum::ID, api::internalLinkTypeTextCompositionStyle::ID, api::internalLinkTypeTheme::ID, api::internalLinkTypeTonConnect::ID, api::internalLinkTypeTonWalletTransfer::ID, api::internalLinkTypeUnknownDeepLink::ID, api::internalLinkTypeUpgradedGift::ID, api::internalLinkTypeUserPhoneNumber::ID, api::internalLinkTypeUserToken::ID, api::internalLinkTypeVideoChat::ID, api::internalLinkTypeWebApp::ID}, true)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 23, {api::internalLinkTypeAttachmentMenuBot::ID, api::internalLinkTypeAuthenticationCode::ID, api::internalLinkTypeBackground::ID, api::internalLinkTypeBotAddToChannel::ID, api::internalLinkTypeBotInvite::ID, api::internalLinkTypeBotStart::ID, api::internalLinkTypeBotStartInGroup::ID, api::internalLinkTypeBusinessChat::ID, api::internalLinkTypeCallsPage::ID, api::internalLinkTypeChatAffiliateProgram::ID, api::internalLinkTypeChatBoost::ID, api::internalLinkTypeChatFolderInvite::ID, api::internalLinkTypeChatInvite::ID, api::internalLinkTypeChatSelection::ID, api::internalLinkTypeContactsPage::ID, api::internalLinkTypeDirectMessagesChat::ID, api::internalLinkTypeGame::ID, api::internalLinkTypeGiftAuction::ID, api::internalLinkTypeGiftCollection::ID, api::internalLinkTypeGroupCall::ID, api::internalLinkTypeInstantView::ID, api::internalLinkTypeInvoice::ID, api::internalLinkTypeLanguagePack::ID, api::internalLinkTypeLiveStory::ID, api::internalLinkTypeMainWebApp::ID, api::internalLinkTypeMessage::ID, api::internalLinkTypeMessageDraft::ID, api::internalLinkTypeMyProfilePage::ID, api::internalLinkTypeNewChannelChat::ID, api::internalLinkTypeNewGroupChat::ID, api::internalLinkTypeNewPrivateChat::ID, api::internalLinkTypeNewStory::ID, api::internalLinkTypeOauth::ID, api::internalLinkTypePassportDataRequest::ID, api::internalLinkTypePhoneNumberConfirmation::ID, api::internalLinkTypePremiumFeaturesPage::ID, api::internalLinkTypePremiumGiftCode::ID, api::internalLinkTypePremiumGiftPurchase::ID, api::internalLinkTypeProxy::ID, api::internalLinkTypePublicChat::ID, api::internalLinkTypeQrCodeAuthentication::ID, api::internalLinkTypeRequestManagedBot::ID, api::internalLinkTypeRestorePurchases::ID, api::internalLinkTypeSavedMessages::ID, api::internalLinkTypeSearch::ID, api::internalLinkTypeSettings::ID, api::internalLinkTypeStarPurchase::ID, api::internalLinkTypeStickerSet::ID, api::internalLinkTypeStory::ID, api::internalLinkTypeStoryAlbum::ID, api::internalLinkTypeTextCompositionStyle::ID, api::internalLinkTypeTheme::ID, api::internalLinkTypeTonConnect::ID, api::internalLinkTypeTonWalletTransfer::ID, api::internalLinkTypeUnknownDeepLink::ID, api::internalLinkTypeUpgradedGift::ID, api::internalLinkTypeUserPhoneNumber::ID, api::internalLinkTypeUserToken::ID, api::internalLinkTypeVideoChat::ID, api::internalLinkTypeWebApp::ID}, true)) return nullptr;
       bool valid = true;
       auto result = api::make_object<api::botInfo>();
       result->short_description_ = NativeArgumentAccess::buffer_at(arguments, 0);
@@ -21292,10 +21600,11 @@ api::object_ptr<api::Object> generated_make_schema_object(
       result->can_get_revenue_statistics_ = NativeArgumentAccess::bool_at(arguments, 16);
       result->can_manage_emoji_status_ = NativeArgumentAccess::bool_at(arguments, 17);
       result->has_media_previews_ = NativeArgumentAccess::bool_at(arguments, 18);
-      result->edit_commands_link_ = NativeArgumentAccess::object_at<api::InternalLinkType>(arguments, 19, valid);
-      result->edit_description_link_ = NativeArgumentAccess::object_at<api::InternalLinkType>(arguments, 20, valid);
-      result->edit_description_media_link_ = NativeArgumentAccess::object_at<api::InternalLinkType>(arguments, 21, valid);
-      result->edit_settings_link_ = NativeArgumentAccess::object_at<api::InternalLinkType>(arguments, 22, valid);
+      result->profile_widget_ = NativeArgumentAccess::object_at<api::botProfileWidget>(arguments, 19, valid);
+      result->edit_commands_link_ = NativeArgumentAccess::object_at<api::InternalLinkType>(arguments, 20, valid);
+      result->edit_description_link_ = NativeArgumentAccess::object_at<api::InternalLinkType>(arguments, 21, valid);
+      result->edit_description_media_link_ = NativeArgumentAccess::object_at<api::InternalLinkType>(arguments, 22, valid);
+      result->edit_settings_link_ = NativeArgumentAccess::object_at<api::InternalLinkType>(arguments, 23, valid);
       if (!valid) return nullptr;
       return api::object_ptr<api::Object>(std::move(result));
     }
@@ -21760,12 +22069,12 @@ api::object_ptr<api::Object> generated_make_schema_object(
       return api::object_ptr<api::Object>(std::move(result));
     }
     case api::supergroup::ID: {
-      if (arguments.values_.size() != 26) return nullptr;
+      if (arguments.values_.size() != 27) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 1, {api::usernames::ID}, true)) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 3, {api::chatMemberStatusCreator::ID, api::chatMemberStatusAdministrator::ID, api::chatMemberStatusMember::ID, api::chatMemberStatusRestricted::ID, api::chatMemberStatusLeft::ID, api::chatMemberStatusBanned::ID}, false)) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 19, {api::verificationStatus::ID}, true)) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 23, {api::restrictionInfo::ID}, true)) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 25, {api::activeStoryStateLive::ID, api::activeStoryStateUnread::ID, api::activeStoryStateRead::ID}, true)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 20, {api::verificationStatus::ID}, true)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 24, {api::restrictionInfo::ID}, true)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 26, {api::activeStoryStateLive::ID, api::activeStoryStateUnread::ID, api::activeStoryStateRead::ID}, true)) return nullptr;
       bool valid = true;
       auto result = api::make_object<api::supergroup>();
       result->id_ = NativeArgumentAccess::int64_at(arguments, 0);
@@ -21779,21 +22088,22 @@ api::object_ptr<api::Object> generated_make_schema_object(
       result->has_location_ = NativeArgumentAccess::bool_at(arguments, 8);
       result->sign_messages_ = NativeArgumentAccess::bool_at(arguments, 9);
       result->show_message_sender_ = NativeArgumentAccess::bool_at(arguments, 10);
-      result->join_to_send_messages_ = NativeArgumentAccess::bool_at(arguments, 11);
-      result->join_by_request_ = NativeArgumentAccess::bool_at(arguments, 12);
-      result->is_slow_mode_enabled_ = NativeArgumentAccess::bool_at(arguments, 13);
-      result->is_channel_ = NativeArgumentAccess::bool_at(arguments, 14);
-      result->is_broadcast_group_ = NativeArgumentAccess::bool_at(arguments, 15);
-      result->is_forum_ = NativeArgumentAccess::bool_at(arguments, 16);
-      result->is_direct_messages_group_ = NativeArgumentAccess::bool_at(arguments, 17);
-      result->is_administered_direct_messages_group_ = NativeArgumentAccess::bool_at(arguments, 18);
-      result->verification_status_ = NativeArgumentAccess::object_at<api::verificationStatus>(arguments, 19, valid);
-      result->has_direct_messages_group_ = NativeArgumentAccess::bool_at(arguments, 20);
-      result->has_forum_tabs_ = NativeArgumentAccess::bool_at(arguments, 21);
-      result->has_forum_sidebar_ = NativeArgumentAccess::bool_at(arguments, 22);
-      result->restriction_info_ = NativeArgumentAccess::object_at<api::restrictionInfo>(arguments, 23, valid);
-      result->paid_message_star_count_ = NativeArgumentAccess::int64_at(arguments, 24);
-      result->active_story_state_ = NativeArgumentAccess::object_at<api::ActiveStoryState>(arguments, 25, valid);
+      result->is_hidden_from_chat_lists_ = NativeArgumentAccess::bool_at(arguments, 11);
+      result->join_to_send_messages_ = NativeArgumentAccess::bool_at(arguments, 12);
+      result->join_by_request_ = NativeArgumentAccess::bool_at(arguments, 13);
+      result->is_slow_mode_enabled_ = NativeArgumentAccess::bool_at(arguments, 14);
+      result->is_channel_ = NativeArgumentAccess::bool_at(arguments, 15);
+      result->is_broadcast_group_ = NativeArgumentAccess::bool_at(arguments, 16);
+      result->is_forum_ = NativeArgumentAccess::bool_at(arguments, 17);
+      result->is_direct_messages_group_ = NativeArgumentAccess::bool_at(arguments, 18);
+      result->is_administered_direct_messages_group_ = NativeArgumentAccess::bool_at(arguments, 19);
+      result->verification_status_ = NativeArgumentAccess::object_at<api::verificationStatus>(arguments, 20, valid);
+      result->has_direct_messages_group_ = NativeArgumentAccess::bool_at(arguments, 21);
+      result->has_forum_tabs_ = NativeArgumentAccess::bool_at(arguments, 22);
+      result->has_forum_sidebar_ = NativeArgumentAccess::bool_at(arguments, 23);
+      result->restriction_info_ = NativeArgumentAccess::object_at<api::restrictionInfo>(arguments, 24, valid);
+      result->paid_message_star_count_ = NativeArgumentAccess::int64_at(arguments, 25);
+      result->active_story_state_ = NativeArgumentAccess::object_at<api::ActiveStoryState>(arguments, 26, valid);
       if (!valid) return nullptr;
       return api::object_ptr<api::Object>(std::move(result));
     }
@@ -22528,6 +22838,120 @@ api::object_ptr<api::Object> generated_make_schema_object(
       result->counts_ = NativeArgumentAccess::int32_vector_at(arguments, 0);
       return api::object_ptr<api::Object>(std::move(result));
     }
+    case api::newsfeedPosition::ID: {
+      if (arguments.values_.size() != 3) return nullptr;
+      auto result = api::make_object<api::newsfeedPosition>();
+      result->date_ = NativeArgumentAccess::int32_at(arguments, 0);
+      result->chat_id_ = NativeArgumentAccess::int64_at(arguments, 1);
+      result->message_id_ = NativeArgumentAccess::int64_at(arguments, 2);
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedItemMessage::ID: {
+      if (arguments.values_.size() != 2) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 0, {api::message::ID}, false)) return nullptr;
+      bool valid = true;
+      auto result = api::make_object<api::newsfeedItemMessage>();
+      result->message_ = NativeArgumentAccess::object_at<api::message>(arguments, 0, valid);
+      result->recommendation_rank_ = NativeArgumentAccess::int32_at(arguments, 1);
+      if (!valid) return nullptr;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedItemMessageAlbum::ID: {
+      if (arguments.values_.size() != 2) return nullptr;
+      if (!NativeArgumentAccess::object_vector_matches(arguments, 0, {api::message::ID})) return nullptr;
+      bool valid = true;
+      auto result = api::make_object<api::newsfeedItemMessageAlbum>();
+      result->messages_ = NativeArgumentAccess::object_vector_at<api::message>(arguments, 0, valid);
+      result->first_recommendation_rank_ = NativeArgumentAccess::int32_at(arguments, 1);
+      if (!valid) return nullptr;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedItemInterestCategories::ID: {
+      if (arguments.values_.size() != 0) return nullptr;
+      auto result = api::make_object<api::newsfeedItemInterestCategories>();
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedRecommendations::ID: {
+      if (arguments.values_.size() != 2) return nullptr;
+      if (!NativeArgumentAccess::object_vector_matches(arguments, 1, {api::newsfeedItemMessage::ID, api::newsfeedItemMessageAlbum::ID, api::newsfeedItemInterestCategories::ID})) return nullptr;
+      bool valid = true;
+      auto result = api::make_object<api::newsfeedRecommendations>();
+      result->recommendation_id_ = NativeArgumentAccess::int64_at(arguments, 0);
+      result->items_ = NativeArgumentAccess::object_vector_at<api::NewsfeedItem>(arguments, 1, valid);
+      if (!valid) return nullptr;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedRecommendation::ID: {
+      if (arguments.values_.size() != 2) return nullptr;
+      auto result = api::make_object<api::newsfeedRecommendation>();
+      result->recommendation_id_ = NativeArgumentAccess::int64_at(arguments, 0);
+      result->rank_ = NativeArgumentAccess::int32_at(arguments, 1);
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedInterestCategory::ID: {
+      if (arguments.values_.size() != 4) return nullptr;
+      auto result = api::make_object<api::newsfeedInterestCategory>();
+      result->id_ = NativeArgumentAccess::int32_at(arguments, 0);
+      result->title_ = NativeArgumentAccess::buffer_at(arguments, 1);
+      result->emoji_ = NativeArgumentAccess::buffer_at(arguments, 2);
+      result->custom_emoji_id_ = NativeArgumentAccess::int64_at(arguments, 3);
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedInterestCategories::ID: {
+      if (arguments.values_.size() != 2) return nullptr;
+      if (!NativeArgumentAccess::object_vector_matches(arguments, 0, {api::newsfeedInterestCategory::ID})) return nullptr;
+      bool valid = true;
+      auto result = api::make_object<api::newsfeedInterestCategories>();
+      result->categories_ = NativeArgumentAccess::object_vector_at<api::newsfeedInterestCategory>(arguments, 0, valid);
+      result->selected_category_ids_ = NativeArgumentAccess::int32_vector_at(arguments, 1);
+      if (!valid) return nullptr;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedActionShareMessage::ID: {
+      if (arguments.values_.size() != 0) return nullptr;
+      auto result = api::make_object<api::newsfeedActionShareMessage>();
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedActionCopyMessageLink::ID: {
+      if (arguments.values_.size() != 0) return nullptr;
+      auto result = api::make_object<api::newsfeedActionCopyMessageLink>();
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedActionOpenLink::ID: {
+      if (arguments.values_.size() != 1) return nullptr;
+      auto result = api::make_object<api::newsfeedActionOpenLink>();
+      result->is_in_app_ = NativeArgumentAccess::bool_at(arguments, 0);
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedActionOpenMedia::ID: {
+      if (arguments.values_.size() != 1) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 0, {api::fileTypeNone::ID, api::fileTypeAnimation::ID, api::fileTypeAudio::ID, api::fileTypeDocument::ID, api::fileTypeLivePhotoVideo::ID, api::fileTypeNotificationSound::ID, api::fileTypePhoto::ID, api::fileTypePhotoStory::ID, api::fileTypeProfilePhoto::ID, api::fileTypeSecret::ID, api::fileTypeSecretThumbnail::ID, api::fileTypeSecure::ID, api::fileTypeSelfDestructingLivePhotoVideo::ID, api::fileTypeSelfDestructingPhoto::ID, api::fileTypeSelfDestructingVideo::ID, api::fileTypeSelfDestructingVideoNote::ID, api::fileTypeSelfDestructingVoiceNote::ID, api::fileTypeSticker::ID, api::fileTypeThumbnail::ID, api::fileTypeUnknown::ID, api::fileTypeVideo::ID, api::fileTypeVideoNote::ID, api::fileTypeVideoStory::ID, api::fileTypeVoiceNote::ID, api::fileTypeWallpaper::ID}, false)) return nullptr;
+      bool valid = true;
+      auto result = api::make_object<api::newsfeedActionOpenMedia>();
+      result->file_type_ = NativeArgumentAccess::object_at<api::FileType>(arguments, 0, valid);
+      if (!valid) return nullptr;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedActionHideChat::ID: {
+      if (arguments.values_.size() != 0) return nullptr;
+      auto result = api::make_object<api::newsfeedActionHideChat>();
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedActionOpenChat::ID: {
+      if (arguments.values_.size() != 0) return nullptr;
+      auto result = api::make_object<api::newsfeedActionOpenChat>();
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedActionOpenMessage::ID: {
+      if (arguments.values_.size() != 0) return nullptr;
+      auto result = api::make_object<api::newsfeedActionOpenMessage>();
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedActionOpenInstantView::ID: {
+      if (arguments.values_.size() != 0) return nullptr;
+      auto result = api::make_object<api::newsfeedActionOpenInstantView>();
+      return api::object_ptr<api::Object>(std::move(result));
+    }
     case api::businessMessage::ID: {
       if (arguments.values_.size() != 2) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 0, {api::message::ID}, false)) return nullptr;
@@ -22598,6 +23022,16 @@ api::object_ptr<api::Object> generated_make_schema_object(
       auto result = api::make_object<api::messageSourceScreenshot>();
       return api::object_ptr<api::Object>(std::move(result));
     }
+    case api::messageSourceNewsfeed::ID: {
+      if (arguments.values_.size() != 0) return nullptr;
+      auto result = api::make_object<api::messageSourceNewsfeed>();
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::messageSourceStory::ID: {
+      if (arguments.values_.size() != 0) return nullptr;
+      auto result = api::make_object<api::messageSourceStory>();
+      return api::object_ptr<api::Object>(std::move(result));
+    }
     case api::messageSourceOther::ID: {
       if (arguments.values_.size() != 0) return nullptr;
       auto result = api::make_object<api::messageSourceOther>();
@@ -22640,6 +23074,17 @@ api::object_ptr<api::Object> generated_make_schema_object(
       auto result = api::make_object<api::sponsoredMessages>();
       result->messages_ = NativeArgumentAccess::object_vector_at<api::sponsoredMessage>(arguments, 0, valid);
       result->messages_between_ = NativeArgumentAccess::int32_at(arguments, 1);
+      if (!valid) return nullptr;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::newsfeedSponsoredMessages::ID: {
+      if (arguments.values_.size() != 3) return nullptr;
+      if (!NativeArgumentAccess::object_vector_matches(arguments, 0, {api::sponsoredMessage::ID})) return nullptr;
+      bool valid = true;
+      auto result = api::make_object<api::newsfeedSponsoredMessages>();
+      result->messages_ = NativeArgumentAccess::object_vector_at<api::sponsoredMessage>(arguments, 0, valid);
+      result->messages_before_first_ = NativeArgumentAccess::int32_at(arguments, 1);
+      result->messages_between_ = NativeArgumentAccess::int32_at(arguments, 2);
       if (!valid) return nullptr;
       return api::object_ptr<api::Object>(std::move(result));
     }
@@ -23069,7 +23514,7 @@ api::object_ptr<api::Object> generated_make_schema_object(
       return api::object_ptr<api::Object>(std::move(result));
     }
     case api::chat::ID: {
-      if (arguments.values_.size() != 45) return nullptr;
+      if (arguments.values_.size() != 46) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 1, {api::chatTypePrivate::ID, api::chatTypeBasicGroup::ID, api::chatTypeSupergroup::ID, api::chatTypeSecret::ID}, false)) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 3, {api::chatPhotoInfo::ID}, true)) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 6, {api::upgradedGiftColors::ID}, true)) return nullptr;
@@ -23079,17 +23524,17 @@ api::object_ptr<api::Object> generated_make_schema_object(
       if (!NativeArgumentAccess::object_vector_matches(arguments, 12, {api::chatListMain::ID, api::chatListArchive::ID, api::chatListFolder::ID})) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 13, {api::messageSenderUser::ID, api::messageSenderChat::ID}, true)) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 14, {api::blockListMain::ID, api::blockListStories::ID}, true)) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 31, {api::chatNotificationSettings::ID}, false)) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 32, {api::chatAvailableReactionsAll::ID, api::chatAvailableReactionsSome::ID}, false)) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 34, {api::emojiStatus::ID}, true)) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 35, {api::chatBackground::ID}, true)) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 36, {api::chatThemeEmoji::ID, api::chatThemeGift::ID}, true)) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 37, {api::chatActionBarReportSpam::ID, api::chatActionBarInviteMembers::ID, api::chatActionBarReportAddBlock::ID, api::chatActionBarAddContact::ID, api::chatActionBarSharePhoneNumber::ID, api::chatActionBarJoinRequest::ID, api::chatActionBarBotInvite::ID}, true)) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 38, {api::businessBotManageBar::ID}, true)) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 39, {api::videoChat::ID}, false)) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 40, {api::chatJoinRequestsInfo::ID}, true)) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 42, {api::draftMessage::ID}, true)) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 43, {api::textCompositionParameters::ID}, true)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 32, {api::chatNotificationSettings::ID}, false)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 33, {api::chatAvailableReactionsAll::ID, api::chatAvailableReactionsSome::ID}, false)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 35, {api::emojiStatus::ID}, true)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 36, {api::chatBackground::ID}, true)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 37, {api::chatThemeEmoji::ID, api::chatThemeGift::ID}, true)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 38, {api::chatActionBarReportSpam::ID, api::chatActionBarInviteMembers::ID, api::chatActionBarReportAddBlock::ID, api::chatActionBarAddContact::ID, api::chatActionBarSharePhoneNumber::ID, api::chatActionBarJoinRequest::ID, api::chatActionBarBotInvite::ID}, true)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 39, {api::businessBotManageBar::ID}, true)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 40, {api::videoChat::ID}, false)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 41, {api::chatJoinRequestsInfo::ID}, true)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 43, {api::draftMessage::ID}, true)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 44, {api::textCompositionParameters::ID}, true)) return nullptr;
       bool valid = true;
       auto result = api::make_object<api::chat>();
       result->id_ = NativeArgumentAccess::int64_at(arguments, 0);
@@ -23110,33 +23555,34 @@ api::object_ptr<api::Object> generated_make_schema_object(
       result->has_protected_content_ = NativeArgumentAccess::bool_at(arguments, 15);
       result->is_translatable_ = NativeArgumentAccess::bool_at(arguments, 16);
       result->is_marked_as_unread_ = NativeArgumentAccess::bool_at(arguments, 17);
-      result->view_as_topics_ = NativeArgumentAccess::bool_at(arguments, 18);
-      result->has_scheduled_messages_ = NativeArgumentAccess::bool_at(arguments, 19);
-      result->has_welcome_messages_ = NativeArgumentAccess::bool_at(arguments, 20);
-      result->can_be_deleted_only_for_self_ = NativeArgumentAccess::bool_at(arguments, 21);
-      result->can_be_deleted_for_all_users_ = NativeArgumentAccess::bool_at(arguments, 22);
-      result->can_be_reported_ = NativeArgumentAccess::bool_at(arguments, 23);
-      result->default_disable_notification_ = NativeArgumentAccess::bool_at(arguments, 24);
-      result->unread_count_ = NativeArgumentAccess::int32_at(arguments, 25);
-      result->last_read_inbox_message_id_ = NativeArgumentAccess::int64_at(arguments, 26);
-      result->last_read_outbox_message_id_ = NativeArgumentAccess::int64_at(arguments, 27);
-      result->unread_mention_count_ = NativeArgumentAccess::int32_at(arguments, 28);
-      result->unread_reaction_count_ = NativeArgumentAccess::int32_at(arguments, 29);
-      result->unread_poll_vote_count_ = NativeArgumentAccess::int32_at(arguments, 30);
-      result->notification_settings_ = NativeArgumentAccess::object_at<api::chatNotificationSettings>(arguments, 31, valid);
-      result->available_reactions_ = NativeArgumentAccess::object_at<api::ChatAvailableReactions>(arguments, 32, valid);
-      result->message_auto_delete_time_ = NativeArgumentAccess::int32_at(arguments, 33);
-      result->emoji_status_ = NativeArgumentAccess::object_at<api::emojiStatus>(arguments, 34, valid);
-      result->background_ = NativeArgumentAccess::object_at<api::chatBackground>(arguments, 35, valid);
-      result->theme_ = NativeArgumentAccess::object_at<api::ChatTheme>(arguments, 36, valid);
-      result->action_bar_ = NativeArgumentAccess::object_at<api::ChatActionBar>(arguments, 37, valid);
-      result->business_bot_manage_bar_ = NativeArgumentAccess::object_at<api::businessBotManageBar>(arguments, 38, valid);
-      result->video_chat_ = NativeArgumentAccess::object_at<api::videoChat>(arguments, 39, valid);
-      result->pending_join_requests_ = NativeArgumentAccess::object_at<api::chatJoinRequestsInfo>(arguments, 40, valid);
-      result->reply_markup_message_id_ = NativeArgumentAccess::int64_at(arguments, 41);
-      result->draft_message_ = NativeArgumentAccess::object_at<api::draftMessage>(arguments, 42, valid);
-      result->text_composition_parameters_ = NativeArgumentAccess::object_at<api::textCompositionParameters>(arguments, 43, valid);
-      result->client_data_ = NativeArgumentAccess::buffer_at(arguments, 44);
+      result->is_marked_as_spam_ = NativeArgumentAccess::bool_at(arguments, 18);
+      result->view_as_topics_ = NativeArgumentAccess::bool_at(arguments, 19);
+      result->has_scheduled_messages_ = NativeArgumentAccess::bool_at(arguments, 20);
+      result->has_welcome_messages_ = NativeArgumentAccess::bool_at(arguments, 21);
+      result->can_be_deleted_only_for_self_ = NativeArgumentAccess::bool_at(arguments, 22);
+      result->can_be_deleted_for_all_users_ = NativeArgumentAccess::bool_at(arguments, 23);
+      result->can_be_reported_ = NativeArgumentAccess::bool_at(arguments, 24);
+      result->default_disable_notification_ = NativeArgumentAccess::bool_at(arguments, 25);
+      result->unread_count_ = NativeArgumentAccess::int32_at(arguments, 26);
+      result->last_read_inbox_message_id_ = NativeArgumentAccess::int64_at(arguments, 27);
+      result->last_read_outbox_message_id_ = NativeArgumentAccess::int64_at(arguments, 28);
+      result->unread_mention_count_ = NativeArgumentAccess::int32_at(arguments, 29);
+      result->unread_reaction_count_ = NativeArgumentAccess::int32_at(arguments, 30);
+      result->unread_poll_vote_count_ = NativeArgumentAccess::int32_at(arguments, 31);
+      result->notification_settings_ = NativeArgumentAccess::object_at<api::chatNotificationSettings>(arguments, 32, valid);
+      result->available_reactions_ = NativeArgumentAccess::object_at<api::ChatAvailableReactions>(arguments, 33, valid);
+      result->message_auto_delete_time_ = NativeArgumentAccess::int32_at(arguments, 34);
+      result->emoji_status_ = NativeArgumentAccess::object_at<api::emojiStatus>(arguments, 35, valid);
+      result->background_ = NativeArgumentAccess::object_at<api::chatBackground>(arguments, 36, valid);
+      result->theme_ = NativeArgumentAccess::object_at<api::ChatTheme>(arguments, 37, valid);
+      result->action_bar_ = NativeArgumentAccess::object_at<api::ChatActionBar>(arguments, 38, valid);
+      result->business_bot_manage_bar_ = NativeArgumentAccess::object_at<api::businessBotManageBar>(arguments, 39, valid);
+      result->video_chat_ = NativeArgumentAccess::object_at<api::videoChat>(arguments, 40, valid);
+      result->pending_join_requests_ = NativeArgumentAccess::object_at<api::chatJoinRequestsInfo>(arguments, 41, valid);
+      result->reply_markup_message_id_ = NativeArgumentAccess::int64_at(arguments, 42);
+      result->draft_message_ = NativeArgumentAccess::object_at<api::draftMessage>(arguments, 43, valid);
+      result->text_composition_parameters_ = NativeArgumentAccess::object_at<api::textCompositionParameters>(arguments, 44, valid);
+      result->client_data_ = NativeArgumentAccess::buffer_at(arguments, 45);
       if (!valid) return nullptr;
       return api::object_ptr<api::Object>(std::move(result));
     }
@@ -29438,6 +29884,16 @@ api::object_ptr<api::Object> generated_make_schema_object(
       if (!valid) return nullptr;
       return api::object_ptr<api::Object>(std::move(result));
     }
+    case api::callPacketRecoveryModel::ID: {
+      if (arguments.values_.size() != 2) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 1, {api::document::ID}, false)) return nullptr;
+      bool valid = true;
+      auto result = api::make_object<api::callPacketRecoveryModel>();
+      result->version_ = NativeArgumentAccess::int32_at(arguments, 0);
+      result->model_ = NativeArgumentAccess::object_at<api::document>(arguments, 1, valid);
+      if (!valid) return nullptr;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
     case api::callId::ID: {
       if (arguments.values_.size() != 1) return nullptr;
       auto result = api::make_object<api::callId>();
@@ -35194,7 +35650,7 @@ api::object_ptr<api::Object> generated_make_schema_object(
     }
     case api::updateMessageFactCheck::ID: {
       if (arguments.values_.size() != 3) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 2, {api::factCheck::ID}, false)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 2, {api::factCheck::ID}, true)) return nullptr;
       bool valid = true;
       auto result = api::make_object<api::updateMessageFactCheck>();
       result->chat_id_ = NativeArgumentAccess::int64_at(arguments, 0);
@@ -35205,7 +35661,7 @@ api::object_ptr<api::Object> generated_make_schema_object(
     }
     case api::updateMessageSuggestedPostInfo::ID: {
       if (arguments.values_.size() != 3) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 2, {api::suggestedPostInfo::ID}, false)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 2, {api::suggestedPostInfo::ID}, true)) return nullptr;
       bool valid = true;
       auto result = api::make_object<api::updateMessageSuggestedPostInfo>();
       result->chat_id_ = NativeArgumentAccess::int64_at(arguments, 0);
@@ -35523,6 +35979,13 @@ api::object_ptr<api::Object> generated_make_schema_object(
       result->is_marked_as_unread_ = NativeArgumentAccess::bool_at(arguments, 1);
       return api::object_ptr<api::Object>(std::move(result));
     }
+    case api::updateChatIsMarkedAsSpam::ID: {
+      if (arguments.values_.size() != 2) return nullptr;
+      auto result = api::make_object<api::updateChatIsMarkedAsSpam>();
+      result->chat_id_ = NativeArgumentAccess::int64_at(arguments, 0);
+      result->is_marked_as_spam_ = NativeArgumentAccess::bool_at(arguments, 1);
+      return api::object_ptr<api::Object>(std::move(result));
+    }
     case api::updateChatViewAsTopics::ID: {
       if (arguments.values_.size() != 2) return nullptr;
       auto result = api::make_object<api::updateChatViewAsTopics>();
@@ -35562,6 +36025,16 @@ api::object_ptr<api::Object> generated_make_schema_object(
       result->chat_folders_ = NativeArgumentAccess::object_vector_at<api::chatFolderInfo>(arguments, 0, valid);
       result->main_chat_list_position_ = NativeArgumentAccess::int32_at(arguments, 1);
       result->are_tags_enabled_ = NativeArgumentAccess::bool_at(arguments, 2);
+      if (!valid) return nullptr;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
+    case api::updateNewsfeedReadPosition::ID: {
+      if (arguments.values_.size() != 2) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 1, {api::newsfeedPosition::ID}, false)) return nullptr;
+      bool valid = true;
+      auto result = api::make_object<api::updateNewsfeedReadPosition>();
+      result->chat_folder_id_ = NativeArgumentAccess::int32_at(arguments, 0);
+      result->read_position_ = NativeArgumentAccess::object_at<api::newsfeedPosition>(arguments, 1, valid);
       if (!valid) return nullptr;
       return api::object_ptr<api::Object>(std::move(result));
     }
@@ -36830,6 +37303,20 @@ api::object_ptr<api::Object> generated_make_schema_object(
       if (!valid) return nullptr;
       return api::object_ptr<api::Object>(std::move(result));
     }
+    case api::updateNewBotProfileWidgetQuery::ID: {
+      if (arguments.values_.size() != 5) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 2, {api::widgetQueryTypeData::ID, api::widgetQueryTypeSignData::ID, api::widgetQueryTypeSentTransaction::ID}, false)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 4, {api::tonWalletCard::ID}, true)) return nullptr;
+      bool valid = true;
+      auto result = api::make_object<api::updateNewBotProfileWidgetQuery>();
+      result->id_ = NativeArgumentAccess::int64_at(arguments, 0);
+      result->sender_user_id_ = NativeArgumentAccess::int64_at(arguments, 1);
+      result->query_type_ = NativeArgumentAccess::object_at<api::WidgetQueryType>(arguments, 2, valid);
+      result->data_ = NativeArgumentAccess::buffer_at(arguments, 3);
+      result->wallet_card_ = NativeArgumentAccess::object_at<api::tonWalletCard>(arguments, 4, valid);
+      if (!valid) return nullptr;
+      return api::object_ptr<api::Object>(std::move(result));
+    }
     case api::updateNewShippingQuery::ID: {
       if (arguments.values_.size() != 4) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 3, {api::address::ID}, false)) return nullptr;
@@ -36988,7 +37475,7 @@ api::object_ptr<api::Object> generated_make_schema_object(
     }
     case api::updates::ID: {
       if (arguments.values_.size() != 1) return nullptr;
-      if (!NativeArgumentAccess::object_vector_matches(arguments, 0, {api::updateAuthorizationState::ID, api::updateNewMessage::ID, api::updateMessageSendAcknowledged::ID, api::updateMessageSendSucceeded::ID, api::updateMessageSendFailed::ID, api::updateMessageContent::ID, api::updateMessageEphemeralContent::ID, api::updateMessageEdited::ID, api::updateMessageIsPinned::ID, api::updateMessageInteractionInfo::ID, api::updateMessageContentOpened::ID, api::updateMessageMentionRead::ID, api::updateMessageUnreadReactions::ID, api::updateMessageContainsUnreadPollVotes::ID, api::updateMessageFactCheck::ID, api::updateMessageSuggestedPostInfo::ID, api::updateMessageLiveLocationViewed::ID, api::updateVideoPublished::ID, api::updateNewChat::ID, api::updateChatTitle::ID, api::updateChatPhoto::ID, api::updateChatAccentColors::ID, api::updateChatPermissions::ID, api::updateChatLastMessage::ID, api::updateChatPosition::ID, api::updateChatAddedToList::ID, api::updateChatRemovedFromList::ID, api::updateChatReadInbox::ID, api::updateChatReadOutbox::ID, api::updateChatActionBar::ID, api::updateChatBusinessBotManageBar::ID, api::updateChatAvailableReactions::ID, api::updateChatDraftMessage::ID, api::updateChatTextCompositionParameters::ID, api::updateChatEmojiStatus::ID, api::updateChatMessageSender::ID, api::updateChatMessageAutoDeleteTime::ID, api::updateChatNotificationSettings::ID, api::updateChatPendingJoinRequests::ID, api::updateChatReplyMarkup::ID, api::updateChatBackground::ID, api::updateChatTheme::ID, api::updateChatUnreadMentionCount::ID, api::updateChatUnreadReactionCount::ID, api::updateChatUnreadPollVoteCount::ID, api::updateChatVideoChat::ID, api::updateChatDefaultDisableNotification::ID, api::updateChatHasProtectedContent::ID, api::updateChatIsTranslatable::ID, api::updateChatIsMarkedAsUnread::ID, api::updateChatViewAsTopics::ID, api::updateChatBlockList::ID, api::updateChatHasScheduledMessages::ID, api::updateChatHasWelcomeMessages::ID, api::updateChatFolders::ID, api::updateChatOnlineMemberCount::ID, api::updateSavedMessagesTopic::ID, api::updateSavedMessagesTopicCount::ID, api::updateDirectMessagesChatTopic::ID, api::updateTopicMessageCount::ID, api::updateQuickReplyShortcut::ID, api::updateQuickReplyShortcutDeleted::ID, api::updateQuickReplyShortcuts::ID, api::updateQuickReplyShortcutMessages::ID, api::updateChatWelcomeMessages::ID, api::updateForumTopicInfo::ID, api::updateForumTopic::ID, api::updateScopeNotificationSettings::ID, api::updateReactionNotificationSettings::ID, api::updateNotification::ID, api::updateNotificationGroup::ID, api::updateActiveNotifications::ID, api::updateHavePendingNotifications::ID, api::updateDeleteMessages::ID, api::updateChatAction::ID, api::updatePendingMessage::ID, api::updateStopMessageDraft::ID, api::updateCommunity::ID, api::updateUserStatus::ID, api::updateUser::ID, api::updateBasicGroup::ID, api::updateSupergroup::ID, api::updateSecretChat::ID, api::updateUserFullInfo::ID, api::updateBasicGroupFullInfo::ID, api::updateSupergroupFullInfo::ID, api::updateCommunityFullInfo::ID, api::updateServiceNotification::ID, api::updateNewOauthRequest::ID, api::updateFile::ID, api::updateFileGenerationStart::ID, api::updateFileGenerationStop::ID, api::updateFileDownloads::ID, api::updateFileAddedToDownloads::ID, api::updateFileDownload::ID, api::updateFileRemovedFromDownloads::ID, api::updateApplicationVerificationRequired::ID, api::updateApplicationRecaptchaVerificationRequired::ID, api::updateCall::ID, api::updateGroupCall::ID, api::updateGroupCallParticipant::ID, api::updateGroupCallParticipants::ID, api::updateGroupCallVerificationState::ID, api::updateNewGroupCallMessage::ID, api::updateNewGroupCallPaidReaction::ID, api::updateGroupCallMessageSendFailed::ID, api::updateGroupCallMessagesDeleted::ID, api::updateLiveStoryTopDonors::ID, api::updateNewCallSignalingData::ID, api::updateGiftAuctionState::ID, api::updateActiveGiftAuctions::ID, api::updateUserPrivacySettingRules::ID, api::updateUnreadMessageCount::ID, api::updateUnreadChatCount::ID, api::updateChatJoinResult::ID, api::updateStory::ID, api::updateStoryDeleted::ID, api::updateStoryPostSucceeded::ID, api::updateStoryPostFailed::ID, api::updateChatActiveStories::ID, api::updateStoryListChatCount::ID, api::updateStoryStealthMode::ID, api::updateAllowedBotUsernamePremiumSuffixes::ID, api::updateTrustedMiniAppBots::ID, api::updateOption::ID, api::updateStickerSet::ID, api::updateInstalledStickerSets::ID, api::updateTrendingStickerSets::ID, api::updateRecentStickers::ID, api::updateFavoriteStickers::ID, api::updateSavedAnimations::ID, api::updateSavedNotificationSounds::ID, api::updateDefaultBackground::ID, api::updateEmojiChatThemes::ID, api::updateAccentColors::ID, api::updateProfileAccentColors::ID, api::updateWebBrowserSettings::ID, api::updateLanguagePackStrings::ID, api::updateConnectionState::ID, api::updateWebProxyCarrierOpened::ID, api::updateWebProxyCarrierData::ID, api::updateWebProxyCarrierClosed::ID, api::updateFreezeState::ID, api::updateAgeVerificationParameters::ID, api::updateTermsOfService::ID, api::updateUnconfirmedSession::ID, api::updateAttachmentMenuBots::ID, api::updateWebAppMessageSent::ID, api::updateActiveEmojiReactions::ID, api::updateAvailableMessageEffects::ID, api::updateDefaultReactionType::ID, api::updateDefaultPaidReactionType::ID, api::updateSavedMessagesTags::ID, api::updateActiveLiveLocationMessages::ID, api::updateOwnedStarCount::ID, api::updateOwnedGramCount::ID, api::updateTonWalletState::ID, api::updateTonWalletGaslessTransfersInfo::ID, api::updateTonWalletTonConnectSession::ID, api::updateTonWalletTonConnectSessionDisconnectRequired::ID, api::updateChatRevenueAmount::ID, api::updateStarRevenueStatus::ID, api::updateGramRevenueStatus::ID, api::updateSpeechRecognitionTrial::ID, api::updateSpeechRecognitionInFile::ID, api::updateGroupCallMessageLevels::ID, api::updateDiceEmojis::ID, api::updateStakeDiceState::ID, api::updateAnimatedEmojiMessageClicked::ID, api::updateAnimationSearchParameters::ID, api::updateTextCompositionStyles::ID, api::updateSuggestedActions::ID, api::updateSpeedLimitNotification::ID, api::updateContactCloseBirthdays::ID, api::updateAutosaveSettings::ID, api::updateBusinessConnection::ID, api::updateNewBusinessMessage::ID, api::updateBusinessMessageEdited::ID, api::updateBusinessMessagesDeleted::ID, api::updateNewInlineQuery::ID, api::updateNewChosenInlineResult::ID, api::updateNewGuestQuery::ID, api::updateNewCallbackQuery::ID, api::updateNewInlineCallbackQuery::ID, api::updateNewBusinessCallbackQuery::ID, api::updateNewWidgetQuery::ID, api::updateNewInlineWidgetQuery::ID, api::updateNewWidgetCopyQuery::ID, api::updateNewShippingQuery::ID, api::updateNewPreCheckoutQuery::ID, api::updateNewCustomEvent::ID, api::updateNewCustomQuery::ID, api::updateUserSubscription::ID, api::updatePoll::ID, api::updatePollAnswer::ID, api::updateManagedBot::ID, api::updateChatMember::ID, api::updateNewChatJoinRequest::ID, api::updateChatBoost::ID, api::updateMessageReaction::ID, api::updateMessageReactions::ID, api::updatePaidMediaPurchased::ID})) return nullptr;
+      if (!NativeArgumentAccess::object_vector_matches(arguments, 0, {api::updateAuthorizationState::ID, api::updateNewMessage::ID, api::updateMessageSendAcknowledged::ID, api::updateMessageSendSucceeded::ID, api::updateMessageSendFailed::ID, api::updateMessageContent::ID, api::updateMessageEphemeralContent::ID, api::updateMessageEdited::ID, api::updateMessageIsPinned::ID, api::updateMessageInteractionInfo::ID, api::updateMessageContentOpened::ID, api::updateMessageMentionRead::ID, api::updateMessageUnreadReactions::ID, api::updateMessageContainsUnreadPollVotes::ID, api::updateMessageFactCheck::ID, api::updateMessageSuggestedPostInfo::ID, api::updateMessageLiveLocationViewed::ID, api::updateVideoPublished::ID, api::updateNewChat::ID, api::updateChatTitle::ID, api::updateChatPhoto::ID, api::updateChatAccentColors::ID, api::updateChatPermissions::ID, api::updateChatLastMessage::ID, api::updateChatPosition::ID, api::updateChatAddedToList::ID, api::updateChatRemovedFromList::ID, api::updateChatReadInbox::ID, api::updateChatReadOutbox::ID, api::updateChatActionBar::ID, api::updateChatBusinessBotManageBar::ID, api::updateChatAvailableReactions::ID, api::updateChatDraftMessage::ID, api::updateChatTextCompositionParameters::ID, api::updateChatEmojiStatus::ID, api::updateChatMessageSender::ID, api::updateChatMessageAutoDeleteTime::ID, api::updateChatNotificationSettings::ID, api::updateChatPendingJoinRequests::ID, api::updateChatReplyMarkup::ID, api::updateChatBackground::ID, api::updateChatTheme::ID, api::updateChatUnreadMentionCount::ID, api::updateChatUnreadReactionCount::ID, api::updateChatUnreadPollVoteCount::ID, api::updateChatVideoChat::ID, api::updateChatDefaultDisableNotification::ID, api::updateChatHasProtectedContent::ID, api::updateChatIsTranslatable::ID, api::updateChatIsMarkedAsUnread::ID, api::updateChatIsMarkedAsSpam::ID, api::updateChatViewAsTopics::ID, api::updateChatBlockList::ID, api::updateChatHasScheduledMessages::ID, api::updateChatHasWelcomeMessages::ID, api::updateChatFolders::ID, api::updateNewsfeedReadPosition::ID, api::updateChatOnlineMemberCount::ID, api::updateSavedMessagesTopic::ID, api::updateSavedMessagesTopicCount::ID, api::updateDirectMessagesChatTopic::ID, api::updateTopicMessageCount::ID, api::updateQuickReplyShortcut::ID, api::updateQuickReplyShortcutDeleted::ID, api::updateQuickReplyShortcuts::ID, api::updateQuickReplyShortcutMessages::ID, api::updateChatWelcomeMessages::ID, api::updateForumTopicInfo::ID, api::updateForumTopic::ID, api::updateScopeNotificationSettings::ID, api::updateReactionNotificationSettings::ID, api::updateNotification::ID, api::updateNotificationGroup::ID, api::updateActiveNotifications::ID, api::updateHavePendingNotifications::ID, api::updateDeleteMessages::ID, api::updateChatAction::ID, api::updatePendingMessage::ID, api::updateStopMessageDraft::ID, api::updateCommunity::ID, api::updateUserStatus::ID, api::updateUser::ID, api::updateBasicGroup::ID, api::updateSupergroup::ID, api::updateSecretChat::ID, api::updateUserFullInfo::ID, api::updateBasicGroupFullInfo::ID, api::updateSupergroupFullInfo::ID, api::updateCommunityFullInfo::ID, api::updateServiceNotification::ID, api::updateNewOauthRequest::ID, api::updateFile::ID, api::updateFileGenerationStart::ID, api::updateFileGenerationStop::ID, api::updateFileDownloads::ID, api::updateFileAddedToDownloads::ID, api::updateFileDownload::ID, api::updateFileRemovedFromDownloads::ID, api::updateApplicationVerificationRequired::ID, api::updateApplicationRecaptchaVerificationRequired::ID, api::updateCall::ID, api::updateGroupCall::ID, api::updateGroupCallParticipant::ID, api::updateGroupCallParticipants::ID, api::updateGroupCallVerificationState::ID, api::updateNewGroupCallMessage::ID, api::updateNewGroupCallPaidReaction::ID, api::updateGroupCallMessageSendFailed::ID, api::updateGroupCallMessagesDeleted::ID, api::updateLiveStoryTopDonors::ID, api::updateNewCallSignalingData::ID, api::updateGiftAuctionState::ID, api::updateActiveGiftAuctions::ID, api::updateUserPrivacySettingRules::ID, api::updateUnreadMessageCount::ID, api::updateUnreadChatCount::ID, api::updateChatJoinResult::ID, api::updateStory::ID, api::updateStoryDeleted::ID, api::updateStoryPostSucceeded::ID, api::updateStoryPostFailed::ID, api::updateChatActiveStories::ID, api::updateStoryListChatCount::ID, api::updateStoryStealthMode::ID, api::updateAllowedBotUsernamePremiumSuffixes::ID, api::updateTrustedMiniAppBots::ID, api::updateOption::ID, api::updateStickerSet::ID, api::updateInstalledStickerSets::ID, api::updateTrendingStickerSets::ID, api::updateRecentStickers::ID, api::updateFavoriteStickers::ID, api::updateSavedAnimations::ID, api::updateSavedNotificationSounds::ID, api::updateDefaultBackground::ID, api::updateEmojiChatThemes::ID, api::updateAccentColors::ID, api::updateProfileAccentColors::ID, api::updateWebBrowserSettings::ID, api::updateLanguagePackStrings::ID, api::updateConnectionState::ID, api::updateWebProxyCarrierOpened::ID, api::updateWebProxyCarrierData::ID, api::updateWebProxyCarrierClosed::ID, api::updateFreezeState::ID, api::updateAgeVerificationParameters::ID, api::updateTermsOfService::ID, api::updateUnconfirmedSession::ID, api::updateAttachmentMenuBots::ID, api::updateWebAppMessageSent::ID, api::updateActiveEmojiReactions::ID, api::updateAvailableMessageEffects::ID, api::updateDefaultReactionType::ID, api::updateDefaultPaidReactionType::ID, api::updateSavedMessagesTags::ID, api::updateActiveLiveLocationMessages::ID, api::updateOwnedStarCount::ID, api::updateOwnedGramCount::ID, api::updateTonWalletState::ID, api::updateTonWalletGaslessTransfersInfo::ID, api::updateTonWalletTonConnectSession::ID, api::updateTonWalletTonConnectSessionDisconnectRequired::ID, api::updateChatRevenueAmount::ID, api::updateStarRevenueStatus::ID, api::updateGramRevenueStatus::ID, api::updateSpeechRecognitionTrial::ID, api::updateSpeechRecognitionInFile::ID, api::updateGroupCallMessageLevels::ID, api::updateDiceEmojis::ID, api::updateStakeDiceState::ID, api::updateAnimatedEmojiMessageClicked::ID, api::updateAnimationSearchParameters::ID, api::updateTextCompositionStyles::ID, api::updateSuggestedActions::ID, api::updateSpeedLimitNotification::ID, api::updateContactCloseBirthdays::ID, api::updateAutosaveSettings::ID, api::updateBusinessConnection::ID, api::updateNewBusinessMessage::ID, api::updateBusinessMessageEdited::ID, api::updateBusinessMessagesDeleted::ID, api::updateNewInlineQuery::ID, api::updateNewChosenInlineResult::ID, api::updateNewGuestQuery::ID, api::updateNewCallbackQuery::ID, api::updateNewInlineCallbackQuery::ID, api::updateNewBusinessCallbackQuery::ID, api::updateNewWidgetQuery::ID, api::updateNewInlineWidgetQuery::ID, api::updateNewWidgetCopyQuery::ID, api::updateNewBotProfileWidgetQuery::ID, api::updateNewShippingQuery::ID, api::updateNewPreCheckoutQuery::ID, api::updateNewCustomEvent::ID, api::updateNewCustomQuery::ID, api::updateUserSubscription::ID, api::updatePoll::ID, api::updatePollAnswer::ID, api::updateManagedBot::ID, api::updateChatMember::ID, api::updateNewChatJoinRequest::ID, api::updateChatBoost::ID, api::updateMessageReaction::ID, api::updateMessageReactions::ID, api::updatePaidMediaPurchased::ID})) return nullptr;
       bool valid = true;
       auto result = api::make_object<api::updates>();
       result->updates_ = NativeArgumentAccess::object_vector_at<api::Update>(arguments, 0, valid);
@@ -38011,6 +38498,17 @@ api::object_ptr<api::Function> generated_make_schema_function(
       if (!valid) return nullptr;
       return api::object_ptr<api::Function>(std::move(result));
     }
+    case api::setCommunityMemberAdministratorRights::ID: {
+      if (arguments.values_.size() != 3) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 2, {api::communityAdministratorRights::ID}, true)) return nullptr;
+      bool valid = true;
+      auto result = api::make_object<api::setCommunityMemberAdministratorRights>();
+      result->community_id_ = NativeArgumentAccess::int64_at(arguments, 0);
+      result->user_id_ = NativeArgumentAccess::int64_at(arguments, 1);
+      result->rights_ = NativeArgumentAccess::object_at<api::communityAdministratorRights>(arguments, 2, valid);
+      if (!valid) return nullptr;
+      return api::object_ptr<api::Function>(std::move(result));
+    }
     case api::getCommunityMemberChats::ID: {
       if (arguments.values_.size() != 2) return nullptr;
       if (!NativeArgumentAccess::object_matches(arguments, 1, {api::messageSenderUser::ID, api::messageSenderChat::ID}, false)) return nullptr;
@@ -38019,6 +38517,21 @@ api::object_ptr<api::Function> generated_make_schema_function(
       result->community_id_ = NativeArgumentAccess::int64_at(arguments, 0);
       result->member_id_ = NativeArgumentAccess::object_at<api::MessageSender>(arguments, 1, valid);
       if (!valid) return nullptr;
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::getCommunityAdministrators::ID: {
+      if (arguments.values_.size() != 1) return nullptr;
+      auto result = api::make_object<api::getCommunityAdministrators>();
+      result->community_id_ = NativeArgumentAccess::int64_at(arguments, 0);
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::getCommunityBannedMembers::ID: {
+      if (arguments.values_.size() != 4) return nullptr;
+      auto result = api::make_object<api::getCommunityBannedMembers>();
+      result->community_id_ = NativeArgumentAccess::int64_at(arguments, 0);
+      result->query_ = NativeArgumentAccess::buffer_at(arguments, 1);
+      result->offset_ = NativeArgumentAccess::int32_at(arguments, 2);
+      result->limit_ = NativeArgumentAccess::int32_at(arguments, 3);
       return api::object_ptr<api::Function>(std::move(result));
     }
     case api::deleteCommunity::ID: {
@@ -38043,6 +38556,78 @@ api::object_ptr<api::Function> generated_make_schema_function(
       result->offset_ = NativeArgumentAccess::int32_at(arguments, 2);
       result->limit_ = NativeArgumentAccess::int32_at(arguments, 3);
       result->only_local_ = NativeArgumentAccess::bool_at(arguments, 4);
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::getNewsfeed::ID: {
+      if (arguments.values_.size() != 5) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 1, {api::newsfeedPosition::ID}, true)) return nullptr;
+      bool valid = true;
+      auto result = api::make_object<api::getNewsfeed>();
+      result->chat_folder_id_ = NativeArgumentAccess::int32_at(arguments, 0);
+      result->from_position_ = NativeArgumentAccess::object_at<api::newsfeedPosition>(arguments, 1, valid);
+      result->from_read_position_ = NativeArgumentAccess::bool_at(arguments, 2);
+      result->offset_ = NativeArgumentAccess::int32_at(arguments, 3);
+      result->limit_ = NativeArgumentAccess::int32_at(arguments, 4);
+      if (!valid) return nullptr;
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::readNewsfeed::ID: {
+      if (arguments.values_.size() != 2) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 1, {api::newsfeedPosition::ID}, false)) return nullptr;
+      bool valid = true;
+      auto result = api::make_object<api::readNewsfeed>();
+      result->chat_folder_id_ = NativeArgumentAccess::int32_at(arguments, 0);
+      result->position_ = NativeArgumentAccess::object_at<api::newsfeedPosition>(arguments, 1, valid);
+      if (!valid) return nullptr;
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::getRecommendedNewsfeed::ID: {
+      if (arguments.values_.size() != 2) return nullptr;
+      auto result = api::make_object<api::getRecommendedNewsfeed>();
+      result->limit_ = NativeArgumentAccess::int32_at(arguments, 0);
+      result->refresh_ = NativeArgumentAccess::bool_at(arguments, 1);
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::searchRecommendedNewsfeed::ID: {
+      if (arguments.values_.size() != 2) return nullptr;
+      auto result = api::make_object<api::searchRecommendedNewsfeed>();
+      result->query_ = NativeArgumentAccess::buffer_at(arguments, 0);
+      result->limit_ = NativeArgumentAccess::int32_at(arguments, 1);
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::getNewsfeedInterestCategories::ID: {
+      if (arguments.values_.size() != 0) return nullptr;
+      auto result = api::make_object<api::getNewsfeedInterestCategories>();
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::setNewsfeedInterestCategories::ID: {
+      if (arguments.values_.size() != 1) return nullptr;
+      auto result = api::make_object<api::setNewsfeedInterestCategories>();
+      result->category_ids_ = NativeArgumentAccess::int32_vector_at(arguments, 0);
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::setNewsfeedMessageInterest::ID: {
+      if (arguments.values_.size() != 3) return nullptr;
+      auto result = api::make_object<api::setNewsfeedMessageInterest>();
+      result->chat_id_ = NativeArgumentAccess::int64_at(arguments, 0);
+      result->message_id_ = NativeArgumentAccess::int64_at(arguments, 1);
+      result->is_interesting_ = NativeArgumentAccess::bool_at(arguments, 2);
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::sendNewsfeedEvent::ID: {
+      if (arguments.values_.size() != 6) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 2, {api::newsfeedActionShareMessage::ID, api::newsfeedActionCopyMessageLink::ID, api::newsfeedActionOpenLink::ID, api::newsfeedActionOpenMedia::ID, api::newsfeedActionHideChat::ID, api::newsfeedActionOpenChat::ID, api::newsfeedActionOpenMessage::ID, api::newsfeedActionOpenInstantView::ID}, false)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 4, {api::messageSourceChatHistory::ID, api::messageSourceMessageThreadHistory::ID, api::messageSourceForumTopicHistory::ID, api::messageSourceDirectMessagesChatTopicHistory::ID, api::messageSourceHistoryPreview::ID, api::messageSourceChatList::ID, api::messageSourceSearch::ID, api::messageSourceChatEventLog::ID, api::messageSourceNotification::ID, api::messageSourceScreenshot::ID, api::messageSourceNewsfeed::ID, api::messageSourceStory::ID, api::messageSourceOther::ID}, true)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 5, {api::newsfeedRecommendation::ID}, true)) return nullptr;
+      bool valid = true;
+      auto result = api::make_object<api::sendNewsfeedEvent>();
+      result->chat_id_ = NativeArgumentAccess::int64_at(arguments, 0);
+      result->message_id_ = NativeArgumentAccess::int64_at(arguments, 1);
+      result->action_ = NativeArgumentAccess::object_at<api::NewsfeedAction>(arguments, 2, valid);
+      result->duration_ms_ = NativeArgumentAccess::int32_at(arguments, 3);
+      result->source_ = NativeArgumentAccess::object_at<api::MessageSource>(arguments, 4, valid);
+      result->recommendation_ = NativeArgumentAccess::object_at<api::newsfeedRecommendation>(arguments, 5, valid);
+      if (!valid) return nullptr;
       return api::object_ptr<api::Function>(std::move(result));
     }
     case api::getMessageThreadHistory::ID: {
@@ -38380,6 +38965,33 @@ api::object_ptr<api::Function> generated_make_schema_function(
       if (arguments.values_.size() != 2) return nullptr;
       auto result = api::make_object<api::reportVideoMessageAdvertisement>();
       result->advertisement_unique_id_ = NativeArgumentAccess::int64_at(arguments, 0);
+      result->option_id_ = NativeArgumentAccess::buffer_at(arguments, 1);
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::getNewsfeedSponsoredMessages::ID: {
+      if (arguments.values_.size() != 1) return nullptr;
+      auto result = api::make_object<api::getNewsfeedSponsoredMessages>();
+      result->for_recommendations_ = NativeArgumentAccess::bool_at(arguments, 0);
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::viewNewsfeedSponsoredMessage::ID: {
+      if (arguments.values_.size() != 1) return nullptr;
+      auto result = api::make_object<api::viewNewsfeedSponsoredMessage>();
+      result->message_id_ = NativeArgumentAccess::int64_at(arguments, 0);
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::clickNewsfeedSponsoredMessage::ID: {
+      if (arguments.values_.size() != 3) return nullptr;
+      auto result = api::make_object<api::clickNewsfeedSponsoredMessage>();
+      result->message_id_ = NativeArgumentAccess::int64_at(arguments, 0);
+      result->is_media_click_ = NativeArgumentAccess::bool_at(arguments, 1);
+      result->from_fullscreen_ = NativeArgumentAccess::bool_at(arguments, 2);
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::reportNewsfeedSponsoredMessage::ID: {
+      if (arguments.values_.size() != 2) return nullptr;
+      auto result = api::make_object<api::reportNewsfeedSponsoredMessage>();
+      result->message_id_ = NativeArgumentAccess::int64_at(arguments, 0);
       result->option_id_ = NativeArgumentAccess::buffer_at(arguments, 1);
       return api::object_ptr<api::Function>(std::move(result));
     }
@@ -38974,6 +39586,20 @@ api::object_ptr<api::Function> generated_make_schema_function(
       result->widget_id_ = NativeArgumentAccess::int64_at(arguments, 0);
       result->public_data_ = NativeArgumentAccess::buffer_at(arguments, 1);
       result->cache_time_ = NativeArgumentAccess::int32_at(arguments, 2);
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::editBotProfileWidgetData::ID: {
+      if (arguments.values_.size() != 2) return nullptr;
+      auto result = api::make_object<api::editBotProfileWidgetData>();
+      result->public_data_ = NativeArgumentAccess::buffer_at(arguments, 0);
+      result->cache_time_ = NativeArgumentAccess::int32_at(arguments, 1);
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::editBotProfileWidgetChatData::ID: {
+      if (arguments.values_.size() != 2) return nullptr;
+      auto result = api::make_object<api::editBotProfileWidgetChatData>();
+      result->user_id_ = NativeArgumentAccess::int64_at(arguments, 0);
+      result->chat_data_ = NativeArgumentAccess::buffer_at(arguments, 1);
       return api::object_ptr<api::Function>(std::move(result));
     }
     case api::editEphemeralMessage::ID: {
@@ -40245,6 +40871,23 @@ api::object_ptr<api::Function> generated_make_schema_function(
       result->message_id_ = NativeArgumentAccess::int64_at(arguments, 1);
       return api::object_ptr<api::Function>(std::move(result));
     }
+    case api::getBotProfileWidgetQueryAnswer::ID: {
+      if (arguments.values_.size() != 3) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 1, {api::widgetQueryTypeData::ID, api::widgetQueryTypeSignData::ID, api::widgetQueryTypeSentTransaction::ID}, false)) return nullptr;
+      bool valid = true;
+      auto result = api::make_object<api::getBotProfileWidgetQueryAnswer>();
+      result->bot_user_id_ = NativeArgumentAccess::int64_at(arguments, 0);
+      result->query_type_ = NativeArgumentAccess::object_at<api::WidgetQueryType>(arguments, 1, valid);
+      result->data_ = NativeArgumentAccess::buffer_at(arguments, 2);
+      if (!valid) return nullptr;
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::getBotProfileWidgetPublicData::ID: {
+      if (arguments.values_.size() != 1) return nullptr;
+      auto result = api::make_object<api::getBotProfileWidgetPublicData>();
+      result->bot_user_id_ = NativeArgumentAccess::int64_at(arguments, 0);
+      return api::object_ptr<api::Function>(std::move(result));
+    }
     case api::answerShippingQuery::ID: {
       if (arguments.values_.size() != 3) return nullptr;
       if (!NativeArgumentAccess::object_vector_matches(arguments, 1, {api::shippingOption::ID})) return nullptr;
@@ -40372,7 +41015,7 @@ api::object_ptr<api::Function> generated_make_schema_function(
     }
     case api::viewMessages::ID: {
       if (arguments.values_.size() != 4) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 2, {api::messageSourceChatHistory::ID, api::messageSourceMessageThreadHistory::ID, api::messageSourceForumTopicHistory::ID, api::messageSourceDirectMessagesChatTopicHistory::ID, api::messageSourceHistoryPreview::ID, api::messageSourceChatList::ID, api::messageSourceSearch::ID, api::messageSourceChatEventLog::ID, api::messageSourceNotification::ID, api::messageSourceScreenshot::ID, api::messageSourceOther::ID}, true)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 2, {api::messageSourceChatHistory::ID, api::messageSourceMessageThreadHistory::ID, api::messageSourceForumTopicHistory::ID, api::messageSourceDirectMessagesChatTopicHistory::ID, api::messageSourceHistoryPreview::ID, api::messageSourceChatList::ID, api::messageSourceSearch::ID, api::messageSourceChatEventLog::ID, api::messageSourceNotification::ID, api::messageSourceScreenshot::ID, api::messageSourceNewsfeed::ID, api::messageSourceStory::ID, api::messageSourceOther::ID}, true)) return nullptr;
       bool valid = true;
       auto result = api::make_object<api::viewMessages>();
       result->chat_id_ = NativeArgumentAccess::int64_at(arguments, 0);
@@ -40404,7 +41047,10 @@ api::object_ptr<api::Function> generated_make_schema_function(
       return api::object_ptr<api::Function>(std::move(result));
     }
     case api::sendMessageViewMetrics::ID: {
-      if (arguments.values_.size() != 6) return nullptr;
+      if (arguments.values_.size() != 8) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 6, {api::messageSourceChatHistory::ID, api::messageSourceMessageThreadHistory::ID, api::messageSourceForumTopicHistory::ID, api::messageSourceDirectMessagesChatTopicHistory::ID, api::messageSourceHistoryPreview::ID, api::messageSourceChatList::ID, api::messageSourceSearch::ID, api::messageSourceChatEventLog::ID, api::messageSourceNotification::ID, api::messageSourceScreenshot::ID, api::messageSourceNewsfeed::ID, api::messageSourceStory::ID, api::messageSourceOther::ID}, true)) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 7, {api::newsfeedRecommendation::ID}, true)) return nullptr;
+      bool valid = true;
       auto result = api::make_object<api::sendMessageViewMetrics>();
       result->chat_id_ = NativeArgumentAccess::int64_at(arguments, 0);
       result->message_id_ = NativeArgumentAccess::int64_at(arguments, 1);
@@ -40412,6 +41058,9 @@ api::object_ptr<api::Function> generated_make_schema_function(
       result->active_time_in_view_ms_ = NativeArgumentAccess::int32_at(arguments, 3);
       result->height_to_viewport_ratio_per_mille_ = NativeArgumentAccess::int32_at(arguments, 4);
       result->seen_range_ratio_per_mille_ = NativeArgumentAccess::int32_at(arguments, 5);
+      result->source_ = NativeArgumentAccess::object_at<api::MessageSource>(arguments, 6, valid);
+      result->recommendation_ = NativeArgumentAccess::object_at<api::newsfeedRecommendation>(arguments, 7, valid);
+      if (!valid) return nullptr;
       return api::object_ptr<api::Function>(std::move(result));
     }
     case api::getInternalLink::ID: {
@@ -40989,6 +41638,13 @@ api::object_ptr<api::Function> generated_make_schema_function(
       if (arguments.values_.size() != 1) return nullptr;
       auto result = api::make_object<api::leaveChat>();
       result->chat_id_ = NativeArgumentAccess::int64_at(arguments, 0);
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::toggleChatIsHiddenFromChatLists::ID: {
+      if (arguments.values_.size() != 2) return nullptr;
+      auto result = api::make_object<api::toggleChatIsHiddenFromChatLists>();
+      result->chat_id_ = NativeArgumentAccess::int64_at(arguments, 0);
+      result->is_hidden_from_chat_lists_ = NativeArgumentAccess::bool_at(arguments, 1);
       return api::object_ptr<api::Function>(std::move(result));
     }
     case api::addChatMember::ID: {
@@ -42047,6 +42703,12 @@ api::object_ptr<api::Function> generated_make_schema_function(
       result->call_id_ = NativeArgumentAccess::object_at<api::InputCall>(arguments, 0, valid);
       result->log_file_ = NativeArgumentAccess::object_at<api::InputFile>(arguments, 1, valid);
       if (!valid) return nullptr;
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::getCallPacketRecoveryModel::ID: {
+      if (arguments.values_.size() != 1) return nullptr;
+      auto result = api::make_object<api::getCallPacketRecoveryModel>();
+      result->version_ = NativeArgumentAccess::int32_at(arguments, 0);
       return api::object_ptr<api::Function>(std::move(result));
     }
     case api::getVideoChatAvailableParticipants::ID: {
@@ -44291,20 +44953,22 @@ api::object_ptr<api::Function> generated_make_schema_function(
       return api::object_ptr<api::Function>(std::move(result));
     }
     case api::searchGiftsForResale::ID: {
-      if (arguments.values_.size() != 9) return nullptr;
-      if (!NativeArgumentAccess::object_matches(arguments, 1, {api::giftForResaleOrderPrice::ID, api::giftForResaleOrderPriceChangeDate::ID, api::giftForResaleOrderNumber::ID}, false)) return nullptr;
-      if (!NativeArgumentAccess::object_vector_matches(arguments, 6, {api::upgradedGiftAttributeIdModel::ID, api::upgradedGiftAttributeIdSymbol::ID, api::upgradedGiftAttributeIdBackdrop::ID})) return nullptr;
+      if (arguments.values_.size() != 11) return nullptr;
+      if (!NativeArgumentAccess::object_matches(arguments, 2, {api::giftForResaleOrderPrice::ID, api::giftForResaleOrderPriceChangeDate::ID, api::giftForResaleOrderNumber::ID}, false)) return nullptr;
+      if (!NativeArgumentAccess::object_vector_matches(arguments, 8, {api::upgradedGiftAttributeIdModel::ID, api::upgradedGiftAttributeIdSymbol::ID, api::upgradedGiftAttributeIdBackdrop::ID})) return nullptr;
       bool valid = true;
       auto result = api::make_object<api::searchGiftsForResale>();
-      result->gift_id_ = NativeArgumentAccess::int64_at(arguments, 0);
-      result->order_ = NativeArgumentAccess::object_at<api::GiftForResaleOrder>(arguments, 1, valid);
-      result->for_crafting_ = NativeArgumentAccess::bool_at(arguments, 2);
-      result->for_stars_ = NativeArgumentAccess::bool_at(arguments, 3);
-      result->for_grams_ = NativeArgumentAccess::bool_at(arguments, 4);
-      result->for_fragment_ = NativeArgumentAccess::bool_at(arguments, 5);
-      result->attributes_ = NativeArgumentAccess::object_vector_at<api::UpgradedGiftAttributeId>(arguments, 6, valid);
-      result->offset_ = NativeArgumentAccess::buffer_at(arguments, 7);
-      result->limit_ = NativeArgumentAccess::int32_at(arguments, 8);
+      result->gift_ids_ = NativeArgumentAccess::int64_vector_at(arguments, 0);
+      result->query_ = NativeArgumentAccess::buffer_at(arguments, 1);
+      result->order_ = NativeArgumentAccess::object_at<api::GiftForResaleOrder>(arguments, 2, valid);
+      result->reverse_order_ = NativeArgumentAccess::bool_at(arguments, 3);
+      result->for_crafting_ = NativeArgumentAccess::bool_at(arguments, 4);
+      result->for_stars_ = NativeArgumentAccess::bool_at(arguments, 5);
+      result->for_grams_ = NativeArgumentAccess::bool_at(arguments, 6);
+      result->for_fragment_ = NativeArgumentAccess::bool_at(arguments, 7);
+      result->attributes_ = NativeArgumentAccess::object_vector_at<api::UpgradedGiftAttributeId>(arguments, 8, valid);
+      result->offset_ = NativeArgumentAccess::buffer_at(arguments, 9);
+      result->limit_ = NativeArgumentAccess::int32_at(arguments, 10);
       if (!valid) return nullptr;
       return api::object_ptr<api::Function>(std::move(result));
     }
@@ -44707,6 +45371,12 @@ api::object_ptr<api::Function> generated_make_schema_function(
       result->chat_id_ = NativeArgumentAccess::int64_at(arguments, 0);
       return api::object_ptr<api::Function>(std::move(result));
     }
+    case api::markChatAsNotSpam::ID: {
+      if (arguments.values_.size() != 1) return nullptr;
+      auto result = api::make_object<api::markChatAsNotSpam>();
+      result->chat_id_ = NativeArgumentAccess::int64_at(arguments, 0);
+      return api::object_ptr<api::Function>(std::move(result));
+    }
     case api::reportChat::ID: {
       if (arguments.values_.size() != 4) return nullptr;
       auto result = api::make_object<api::reportChat>();
@@ -44926,6 +45596,25 @@ api::object_ptr<api::Function> generated_make_schema_function(
       result->stickers_ = NativeArgumentAccess::object_vector_at<api::inputTonWalletCardSticker>(arguments, 0, valid);
       result->background_nft_address_ = NativeArgumentAccess::buffer_at(arguments, 1);
       if (!valid) return nullptr;
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::getTonWalletStakingInfo::ID: {
+      if (arguments.values_.size() != 0) return nullptr;
+      auto result = api::make_object<api::getTonWalletStakingInfo>();
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::getTonWalletStakeTransaction::ID: {
+      if (arguments.values_.size() != 2) return nullptr;
+      auto result = api::make_object<api::getTonWalletStakeTransaction>();
+      result->amount_ = NativeArgumentAccess::int64_at(arguments, 0);
+      result->stake_all_ = NativeArgumentAccess::bool_at(arguments, 1);
+      return api::object_ptr<api::Function>(std::move(result));
+    }
+    case api::getTonWalletUnstakeTransaction::ID: {
+      if (arguments.values_.size() != 2) return nullptr;
+      auto result = api::make_object<api::getTonWalletUnstakeTransaction>();
+      result->amount_ = NativeArgumentAccess::int64_at(arguments, 0);
+      result->withdraw_all_ = NativeArgumentAccess::bool_at(arguments, 1);
       return api::object_ptr<api::Function>(std::move(result));
     }
     case api::getTonConnectSessions::ID: {

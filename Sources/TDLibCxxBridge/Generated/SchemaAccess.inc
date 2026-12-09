@@ -1,5 +1,5 @@
 // Generated from Vendor/td/td/generate/scheme/td_api.tl. Do not edit.
-// TDLib commit: d18edaa2992e9caf2968d44b5fb8bec52ebd1e66
+// TDLib commit: 13dc0eb1222c037858df722cb0141ec436bb23b2
 
 bool generated_bool_field(const api::Object *object, std::int32_t index) noexcept {
   if (object == nullptr) return false;
@@ -618,6 +618,7 @@ bool generated_bool_field(const api::Object *object, std::int32_t index) noexcep
         case 7: return value->has_colors_;
         case 8: return value->is_for_birthday_;
         case 9: return value->is_premium_;
+        case 10: return value->is_new_;
         default: return false;
       }
     }
@@ -783,6 +784,15 @@ bool generated_bool_field(const api::Object *object, std::int32_t index) noexcep
         case 4: return value->is_backup_enabled_;
         case 5: return value->can_enable_backup_;
         case 6: return value->can_export_phrase_;
+        default: return false;
+      }
+    }
+    case api::tonWalletStakingInfo::ID: {
+      const auto *value = checked<api::tonWalletStakingInfo>(object);
+      if (value == nullptr) return false;
+      switch (index) {
+        case 0: return value->is_halted_;
+        case 1: return value->are_deposits_closed_;
         default: return false;
       }
     }
@@ -991,6 +1001,16 @@ bool generated_bool_field(const api::Object *object, std::int32_t index) noexcep
         default: return false;
       }
     }
+    case api::botProfileWidget::ID: {
+      const auto *value = checked<api::botProfileWidget>(object);
+      if (value == nullptr) return false;
+      switch (index) {
+        case 3: return value->is_bot_started_;
+        case 4: return value->can_send_queries_;
+        case 5: return value->can_send_background_queries_;
+        default: return false;
+      }
+    }
     case api::botInfo::ID: {
       const auto *value = checked<api::botInfo>(object);
       if (value == nullptr) return false;
@@ -1113,17 +1133,18 @@ bool generated_bool_field(const api::Object *object, std::int32_t index) noexcep
         case 8: return value->has_location_;
         case 9: return value->sign_messages_;
         case 10: return value->show_message_sender_;
-        case 11: return value->join_to_send_messages_;
-        case 12: return value->join_by_request_;
-        case 13: return value->is_slow_mode_enabled_;
-        case 14: return value->is_channel_;
-        case 15: return value->is_broadcast_group_;
-        case 16: return value->is_forum_;
-        case 17: return value->is_direct_messages_group_;
-        case 18: return value->is_administered_direct_messages_group_;
-        case 20: return value->has_direct_messages_group_;
-        case 21: return value->has_forum_tabs_;
-        case 22: return value->has_forum_sidebar_;
+        case 11: return value->is_hidden_from_chat_lists_;
+        case 12: return value->join_to_send_messages_;
+        case 13: return value->join_by_request_;
+        case 14: return value->is_slow_mode_enabled_;
+        case 15: return value->is_channel_;
+        case 16: return value->is_broadcast_group_;
+        case 17: return value->is_forum_;
+        case 18: return value->is_direct_messages_group_;
+        case 19: return value->is_administered_direct_messages_group_;
+        case 21: return value->has_direct_messages_group_;
+        case 22: return value->has_forum_tabs_;
+        case 23: return value->has_forum_sidebar_;
         default: return false;
       }
     }
@@ -1279,6 +1300,14 @@ bool generated_bool_field(const api::Object *object, std::int32_t index) noexcep
         default: return false;
       }
     }
+    case api::newsfeedActionOpenLink::ID: {
+      const auto *value = checked<api::newsfeedActionOpenLink>(object);
+      if (value == nullptr) return false;
+      switch (index) {
+        case 0: return value->is_in_app_;
+        default: return false;
+      }
+    }
     case api::sponsoredMessage::ID: {
       const auto *value = checked<api::sponsoredMessage>(object);
       if (value == nullptr) return false;
@@ -1387,13 +1416,14 @@ bool generated_bool_field(const api::Object *object, std::int32_t index) noexcep
         case 15: return value->has_protected_content_;
         case 16: return value->is_translatable_;
         case 17: return value->is_marked_as_unread_;
-        case 18: return value->view_as_topics_;
-        case 19: return value->has_scheduled_messages_;
-        case 20: return value->has_welcome_messages_;
-        case 21: return value->can_be_deleted_only_for_self_;
-        case 22: return value->can_be_deleted_for_all_users_;
-        case 23: return value->can_be_reported_;
-        case 24: return value->default_disable_notification_;
+        case 18: return value->is_marked_as_spam_;
+        case 19: return value->view_as_topics_;
+        case 20: return value->has_scheduled_messages_;
+        case 21: return value->has_welcome_messages_;
+        case 22: return value->can_be_deleted_only_for_self_;
+        case 23: return value->can_be_deleted_for_all_users_;
+        case 24: return value->can_be_reported_;
+        case 25: return value->default_disable_notification_;
         default: return false;
       }
     }
@@ -3547,6 +3577,14 @@ bool generated_bool_field(const api::Object *object, std::int32_t index) noexcep
         default: return false;
       }
     }
+    case api::updateChatIsMarkedAsSpam::ID: {
+      const auto *value = checked<api::updateChatIsMarkedAsSpam>(object);
+      if (value == nullptr) return false;
+      switch (index) {
+        case 1: return value->is_marked_as_spam_;
+        default: return false;
+      }
+    }
     case api::updateChatViewAsTopics::ID: {
       const auto *value = checked<api::updateChatViewAsTopics>(object);
       if (value == nullptr) return false;
@@ -4420,9 +4458,9 @@ std::int32_t generated_int32_field(const api::Object *object, std::int32_t index
       if (value == nullptr) return 0;
       switch (index) {
         case 6: return value->upgrade_variant_count_;
-        case 11: return value->next_send_date_;
-        case 15: return value->first_send_date_;
-        case 16: return value->last_send_date_;
+        case 12: return value->next_send_date_;
+        case 16: return value->first_send_date_;
+        case 17: return value->last_send_date_;
         default: return 0;
       }
     }
@@ -4796,6 +4834,14 @@ std::int32_t generated_int32_field(const api::Object *object, std::int32_t index
         default: return 0;
       }
     }
+    case api::tonWalletStakingInfo::ID: {
+      const auto *value = checked<api::tonWalletStakingInfo>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 6: return value->round_close_date_;
+        default: return 0;
+      }
+    }
     case api::tonWalletTransactionTypeTelegramGiftOfferCreation::ID: {
       const auto *value = checked<api::tonWalletTransactionTypeTelegramGiftOfferCreation>(object);
       if (value == nullptr) return 0;
@@ -4943,6 +4989,22 @@ std::int32_t generated_int32_field(const api::Object *object, std::int32_t index
     }
     case api::communityAddChatRequests::ID: {
       const auto *value = checked<api::communityAddChatRequests>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->total_count_;
+        default: return 0;
+      }
+    }
+    case api::communityBannedMember::ID: {
+      const auto *value = checked<api::communityBannedMember>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 2: return value->ban_date_;
+        default: return 0;
+      }
+    }
+    case api::communityBannedMembers::ID: {
+      const auto *value = checked<api::communityBannedMembers>(object);
       if (value == nullptr) return 0;
       switch (index) {
         case 0: return value->total_count_;
@@ -5414,6 +5476,46 @@ std::int32_t generated_int32_field(const api::Object *object, std::int32_t index
         default: return 0;
       }
     }
+    case api::newsfeedPosition::ID: {
+      const auto *value = checked<api::newsfeedPosition>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->date_;
+        default: return 0;
+      }
+    }
+    case api::newsfeedItemMessage::ID: {
+      const auto *value = checked<api::newsfeedItemMessage>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 1: return value->recommendation_rank_;
+        default: return 0;
+      }
+    }
+    case api::newsfeedItemMessageAlbum::ID: {
+      const auto *value = checked<api::newsfeedItemMessageAlbum>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 1: return value->first_recommendation_rank_;
+        default: return 0;
+      }
+    }
+    case api::newsfeedRecommendation::ID: {
+      const auto *value = checked<api::newsfeedRecommendation>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 1: return value->rank_;
+        default: return 0;
+      }
+    }
+    case api::newsfeedInterestCategory::ID: {
+      const auto *value = checked<api::newsfeedInterestCategory>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->id_;
+        default: return 0;
+      }
+    }
     case api::sponsoredMessage::ID: {
       const auto *value = checked<api::sponsoredMessage>(object);
       if (value == nullptr) return 0;
@@ -5427,6 +5529,15 @@ std::int32_t generated_int32_field(const api::Object *object, std::int32_t index
       if (value == nullptr) return 0;
       switch (index) {
         case 1: return value->messages_between_;
+        default: return 0;
+      }
+    }
+    case api::newsfeedSponsoredMessages::ID: {
+      const auto *value = checked<api::newsfeedSponsoredMessages>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 1: return value->messages_before_first_;
+        case 2: return value->messages_between_;
         default: return 0;
       }
     }
@@ -5564,11 +5675,11 @@ std::int32_t generated_int32_field(const api::Object *object, std::int32_t index
       switch (index) {
         case 4: return value->accent_color_id_;
         case 7: return value->profile_accent_color_id_;
-        case 25: return value->unread_count_;
-        case 28: return value->unread_mention_count_;
-        case 29: return value->unread_reaction_count_;
-        case 30: return value->unread_poll_vote_count_;
-        case 33: return value->message_auto_delete_time_;
+        case 26: return value->unread_count_;
+        case 29: return value->unread_mention_count_;
+        case 30: return value->unread_reaction_count_;
+        case 31: return value->unread_poll_vote_count_;
+        case 34: return value->message_auto_delete_time_;
         default: return 0;
       }
     }
@@ -6812,6 +6923,14 @@ std::int32_t generated_int32_field(const api::Object *object, std::int32_t index
         default: return 0;
       }
     }
+    case api::callPacketRecoveryModel::ID: {
+      const auto *value = checked<api::callPacketRecoveryModel>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->version_;
+        default: return 0;
+      }
+    }
     case api::callId::ID: {
       const auto *value = checked<api::callId>(object);
       if (value == nullptr) return 0;
@@ -7816,6 +7935,14 @@ std::int32_t generated_int32_field(const api::Object *object, std::int32_t index
       if (value == nullptr) return 0;
       switch (index) {
         case 1: return value->main_chat_list_position_;
+        default: return 0;
+      }
+    }
+    case api::updateNewsfeedReadPosition::ID: {
+      const auto *value = checked<api::updateNewsfeedReadPosition>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->chat_folder_id_;
         default: return 0;
       }
     }
@@ -9090,6 +9217,24 @@ std::int64_t generated_int64_field(const api::Object *object, std::int32_t index
         default: return 0;
       }
     }
+    case api::tonWalletStakingInfo::ID: {
+      const auto *value = checked<api::tonWalletStakingInfo>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 3: return value->staked_amount_;
+        case 4: return value->available_amount_;
+        case 5: return value->pending_amount_;
+        default: return 0;
+      }
+    }
+    case api::tonWalletStakingTransaction::ID: {
+      const auto *value = checked<api::tonWalletStakingTransaction>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 1: return value->gram_amount_;
+        default: return 0;
+      }
+    }
     case api::tonWalletTransactionTypeOnRampDeposit::ID: {
       const auto *value = checked<api::tonWalletTransactionTypeOnRampDeposit>(object);
       if (value == nullptr) return 0;
@@ -9184,6 +9329,22 @@ std::int64_t generated_int64_field(const api::Object *object, std::int32_t index
       switch (index) {
         case 3: return value->price_;
         case 4: return value->refund_amount_;
+        default: return 0;
+      }
+    }
+    case api::tonWalletTransactionTypeStakingDeposit::ID: {
+      const auto *value = checked<api::tonWalletTransactionTypeStakingDeposit>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->amount_;
+        default: return 0;
+      }
+    }
+    case api::tonWalletTransactionTypeStakingWithdrawal::ID: {
+      const auto *value = checked<api::tonWalletTransactionTypeStakingWithdrawal>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->amount_;
         default: return 0;
       }
     }
@@ -9325,6 +9486,22 @@ std::int64_t generated_int64_field(const api::Object *object, std::int32_t index
       switch (index) {
         case 0: return value->chat_id_;
         case 2: return value->sender_user_id_;
+        default: return 0;
+      }
+    }
+    case api::communityAdministrator::ID: {
+      const auto *value = checked<api::communityAdministrator>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->user_id_;
+        default: return 0;
+      }
+    }
+    case api::communityBannedMember::ID: {
+      const auto *value = checked<api::communityBannedMember>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 1: return value->banned_by_user_id_;
         default: return 0;
       }
     }
@@ -9490,7 +9667,7 @@ std::int64_t generated_int64_field(const api::Object *object, std::int32_t index
       if (value == nullptr) return 0;
       switch (index) {
         case 0: return value->id_;
-        case 24: return value->paid_message_star_count_;
+        case 25: return value->paid_message_star_count_;
         default: return 0;
       }
     }
@@ -9739,6 +9916,39 @@ std::int64_t generated_int64_field(const api::Object *object, std::int32_t index
         default: return 0;
       }
     }
+    case api::newsfeedPosition::ID: {
+      const auto *value = checked<api::newsfeedPosition>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 1: return value->chat_id_;
+        case 2: return value->message_id_;
+        default: return 0;
+      }
+    }
+    case api::newsfeedRecommendations::ID: {
+      const auto *value = checked<api::newsfeedRecommendations>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->recommendation_id_;
+        default: return 0;
+      }
+    }
+    case api::newsfeedRecommendation::ID: {
+      const auto *value = checked<api::newsfeedRecommendation>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->recommendation_id_;
+        default: return 0;
+      }
+    }
+    case api::newsfeedInterestCategory::ID: {
+      const auto *value = checked<api::newsfeedInterestCategory>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 3: return value->custom_emoji_id_;
+        default: return 0;
+      }
+    }
     case api::sponsoredMessage::ID: {
       const auto *value = checked<api::sponsoredMessage>(object);
       if (value == nullptr) return 0;
@@ -9828,9 +10038,9 @@ std::int64_t generated_int64_field(const api::Object *object, std::int32_t index
         case 0: return value->id_;
         case 5: return value->background_custom_emoji_id_;
         case 8: return value->profile_background_custom_emoji_id_;
-        case 26: return value->last_read_inbox_message_id_;
-        case 27: return value->last_read_outbox_message_id_;
-        case 41: return value->reply_markup_message_id_;
+        case 27: return value->last_read_inbox_message_id_;
+        case 28: return value->last_read_outbox_message_id_;
+        case 42: return value->reply_markup_message_id_;
         default: return 0;
       }
     }
@@ -11925,6 +12135,14 @@ std::int64_t generated_int64_field(const api::Object *object, std::int32_t index
         default: return 0;
       }
     }
+    case api::updateChatIsMarkedAsSpam::ID: {
+      const auto *value = checked<api::updateChatIsMarkedAsSpam>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->chat_id_;
+        default: return 0;
+      }
+    }
     case api::updateChatViewAsTopics::ID: {
       const auto *value = checked<api::updateChatViewAsTopics>(object);
       if (value == nullptr) return 0;
@@ -12290,6 +12508,15 @@ std::int64_t generated_int64_field(const api::Object *object, std::int32_t index
         default: return 0;
       }
     }
+    case api::updateNewBotProfileWidgetQuery::ID: {
+      const auto *value = checked<api::updateNewBotProfileWidgetQuery>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->id_;
+        case 1: return value->sender_user_id_;
+        default: return 0;
+      }
+    }
     case api::updateNewShippingQuery::ID: {
       const auto *value = checked<api::updateNewShippingQuery>(object);
       if (value == nullptr) return 0;
@@ -12464,6 +12691,14 @@ double generated_double_field(const api::Object *object, std::int32_t index) noe
       if (value == nullptr) return 0.0;
       switch (index) {
         case 1: return value->rate_;
+        default: return 0.0;
+      }
+    }
+    case api::tonWalletStakingInfo::ID: {
+      const auto *value = checked<api::tonWalletStakingInfo>(object);
+      if (value == nullptr) return 0.0;
+      switch (index) {
+        case 2: return value->annual_rate_;
         default: return 0.0;
       }
     }
@@ -13756,6 +13991,15 @@ const std::string * generated_buffer_field(const api::Object *object, std::int32
         default: return nullptr;
       }
     }
+    case api::tonWalletStakingTransaction::ID: {
+      const auto *value = checked<api::tonWalletStakingTransaction>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 0: return &value->destination_address_;
+        case 2: return &value->body_;
+        default: return nullptr;
+      }
+    }
     case api::inputTonWalletCardSticker::ID: {
       const auto *value = checked<api::inputTonWalletCardSticker>(object);
       if (value == nullptr) return nullptr;
@@ -14014,6 +14258,16 @@ const std::string * generated_buffer_field(const api::Object *object, std::int32
         default: return nullptr;
       }
     }
+    case api::botProfileWidget::ID: {
+      const auto *value = checked<api::botProfileWidget>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 0: return &value->html_;
+        case 1: return &value->public_data_;
+        case 2: return &value->chat_data_;
+        default: return nullptr;
+      }
+    }
     case api::botInfo::ID: {
       const auto *value = checked<api::botInfo>(object);
       if (value == nullptr) return nullptr;
@@ -14260,6 +14514,15 @@ const std::string * generated_buffer_field(const api::Object *object, std::int32
         default: return nullptr;
       }
     }
+    case api::newsfeedInterestCategory::ID: {
+      const auto *value = checked<api::newsfeedInterestCategory>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 1: return &value->title_;
+        case 2: return &value->emoji_;
+        default: return nullptr;
+      }
+    }
     case api::advertisementSponsor::ID: {
       const auto *value = checked<api::advertisementSponsor>(object);
       if (value == nullptr) return nullptr;
@@ -14395,7 +14658,7 @@ const std::string * generated_buffer_field(const api::Object *object, std::int32
       if (value == nullptr) return nullptr;
       switch (index) {
         case 2: return &value->title_;
-        case 44: return &value->client_data_;
+        case 45: return &value->client_data_;
         default: return nullptr;
       }
     }
@@ -18114,6 +18377,14 @@ const std::string * generated_buffer_field(const api::Object *object, std::int32
         default: return nullptr;
       }
     }
+    case api::updateNewBotProfileWidgetQuery::ID: {
+      const auto *value = checked<api::updateNewBotProfileWidgetQuery>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 3: return &value->data_;
+        default: return nullptr;
+      }
+    }
     case api::updateNewShippingQuery::ID: {
       const auto *value = checked<api::updateNewShippingQuery>(object);
       if (value == nullptr) return nullptr;
@@ -19046,10 +19317,10 @@ const api::Object * generated_object_field(const api::Object *object, std::int32
       if (value == nullptr) return nullptr;
       switch (index) {
         case 2: return value->sticker_.get();
-        case 10: return value->auction_info_.get();
-        case 12: return value->user_limits_.get();
-        case 13: return value->overall_limits_.get();
-        case 14: return value->background_.get();
+        case 11: return value->auction_info_.get();
+        case 13: return value->user_limits_.get();
+        case 14: return value->overall_limits_.get();
+        case 15: return value->background_.get();
         default: return nullptr;
       }
     }
@@ -19675,6 +19946,22 @@ const api::Object * generated_object_field(const api::Object *object, std::int32
         default: return nullptr;
       }
     }
+    case api::communityAdministrator::ID: {
+      const auto *value = checked<api::communityAdministrator>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 1: return value->status_.get();
+        default: return nullptr;
+      }
+    }
+    case api::communityBannedMember::ID: {
+      const auto *value = checked<api::communityBannedMember>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 0: return value->member_id_.get();
+        default: return nullptr;
+      }
+    }
     case api::emojiStatusTypeUpgradedGift::ID: {
       const auto *value = checked<api::emojiStatusTypeUpgradedGift>(object);
       if (value == nullptr) return nullptr;
@@ -19718,10 +20005,11 @@ const api::Object * generated_object_field(const api::Object *object, std::int32
         case 9: return value->default_channel_administrator_rights_.get();
         case 10: return value->affiliate_program_.get();
         case 15: return value->verification_parameters_.get();
-        case 19: return value->edit_commands_link_.get();
-        case 20: return value->edit_description_link_.get();
-        case 21: return value->edit_description_media_link_.get();
-        case 22: return value->edit_settings_link_.get();
+        case 19: return value->profile_widget_.get();
+        case 20: return value->edit_commands_link_.get();
+        case 21: return value->edit_description_link_.get();
+        case 22: return value->edit_description_media_link_.get();
+        case 23: return value->edit_settings_link_.get();
         default: return nullptr;
       }
     }
@@ -19840,9 +20128,9 @@ const api::Object * generated_object_field(const api::Object *object, std::int32
       switch (index) {
         case 1: return value->usernames_.get();
         case 3: return value->status_.get();
-        case 19: return value->verification_status_.get();
-        case 23: return value->restriction_info_.get();
-        case 25: return value->active_story_state_.get();
+        case 20: return value->verification_status_.get();
+        case 24: return value->restriction_info_.get();
+        case 26: return value->active_story_state_.get();
         default: return nullptr;
       }
     }
@@ -20068,6 +20356,22 @@ const api::Object * generated_object_field(const api::Object *object, std::int32
         default: return nullptr;
       }
     }
+    case api::newsfeedItemMessage::ID: {
+      const auto *value = checked<api::newsfeedItemMessage>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 0: return value->message_.get();
+        default: return nullptr;
+      }
+    }
+    case api::newsfeedActionOpenMedia::ID: {
+      const auto *value = checked<api::newsfeedActionOpenMedia>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 0: return value->file_type_.get();
+        default: return nullptr;
+      }
+    }
     case api::businessMessage::ID: {
       const auto *value = checked<api::businessMessage>(object);
       if (value == nullptr) return nullptr;
@@ -20247,17 +20551,17 @@ const api::Object * generated_object_field(const api::Object *object, std::int32
         case 10: return value->last_message_.get();
         case 13: return value->message_sender_id_.get();
         case 14: return value->block_list_.get();
-        case 31: return value->notification_settings_.get();
-        case 32: return value->available_reactions_.get();
-        case 34: return value->emoji_status_.get();
-        case 35: return value->background_.get();
-        case 36: return value->theme_.get();
-        case 37: return value->action_bar_.get();
-        case 38: return value->business_bot_manage_bar_.get();
-        case 39: return value->video_chat_.get();
-        case 40: return value->pending_join_requests_.get();
-        case 42: return value->draft_message_.get();
-        case 43: return value->text_composition_parameters_.get();
+        case 32: return value->notification_settings_.get();
+        case 33: return value->available_reactions_.get();
+        case 35: return value->emoji_status_.get();
+        case 36: return value->background_.get();
+        case 37: return value->theme_.get();
+        case 38: return value->action_bar_.get();
+        case 39: return value->business_bot_manage_bar_.get();
+        case 40: return value->video_chat_.get();
+        case 41: return value->pending_join_requests_.get();
+        case 43: return value->draft_message_.get();
+        case 44: return value->text_composition_parameters_.get();
         default: return nullptr;
       }
     }
@@ -22890,6 +23194,14 @@ const api::Object * generated_object_field(const api::Object *object, std::int32
         default: return nullptr;
       }
     }
+    case api::callPacketRecoveryModel::ID: {
+      const auto *value = checked<api::callPacketRecoveryModel>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 1: return value->model_.get();
+        default: return nullptr;
+      }
+    }
     case api::callStateReady::ID: {
       const auto *value = checked<api::callStateReady>(object);
       if (value == nullptr) return nullptr;
@@ -24573,6 +24885,14 @@ const api::Object * generated_object_field(const api::Object *object, std::int32
         default: return nullptr;
       }
     }
+    case api::updateNewsfeedReadPosition::ID: {
+      const auto *value = checked<api::updateNewsfeedReadPosition>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 1: return value->read_position_.get();
+        default: return nullptr;
+      }
+    }
     case api::updateSavedMessagesTopic::ID: {
       const auto *value = checked<api::updateSavedMessagesTopic>(object);
       if (value == nullptr) return nullptr;
@@ -25226,6 +25546,15 @@ const api::Object * generated_object_field(const api::Object *object, std::int32
       switch (index) {
         case 2: return value->query_type_.get();
         case 5: return value->wallet_card_.get();
+        default: return nullptr;
+      }
+    }
+    case api::updateNewBotProfileWidgetQuery::ID: {
+      const auto *value = checked<api::updateNewBotProfileWidgetQuery>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 2: return value->query_type_.get();
+        case 4: return value->wallet_card_.get();
         default: return nullptr;
       }
     }
@@ -25950,6 +26279,22 @@ std::size_t generated_vector_count(const api::Object *object, std::int32_t index
         default: return 0;
       }
     }
+    case api::communityAdministrators::ID: {
+      const auto *value = checked<api::communityAdministrators>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->administrators_.size();
+        default: return 0;
+      }
+    }
+    case api::communityBannedMembers::ID: {
+      const auto *value = checked<api::communityBannedMembers>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 1: return value->members_.size();
+        default: return 0;
+      }
+    }
     case api::emojiStatuses::ID: {
       const auto *value = checked<api::emojiStatuses>(object);
       if (value == nullptr) return 0;
@@ -26226,6 +26571,31 @@ std::size_t generated_vector_count(const api::Object *object, std::int32_t index
         default: return 0;
       }
     }
+    case api::newsfeedItemMessageAlbum::ID: {
+      const auto *value = checked<api::newsfeedItemMessageAlbum>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->messages_.size();
+        default: return 0;
+      }
+    }
+    case api::newsfeedRecommendations::ID: {
+      const auto *value = checked<api::newsfeedRecommendations>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 1: return value->items_.size();
+        default: return 0;
+      }
+    }
+    case api::newsfeedInterestCategories::ID: {
+      const auto *value = checked<api::newsfeedInterestCategories>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->categories_.size();
+        case 1: return value->selected_category_ids_.size();
+        default: return 0;
+      }
+    }
     case api::businessMessages::ID: {
       const auto *value = checked<api::businessMessages>(object);
       if (value == nullptr) return 0;
@@ -26236,6 +26606,14 @@ std::size_t generated_vector_count(const api::Object *object, std::int32_t index
     }
     case api::sponsoredMessages::ID: {
       const auto *value = checked<api::sponsoredMessages>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->messages_.size();
+        default: return 0;
+      }
+    }
+    case api::newsfeedSponsoredMessages::ID: {
+      const auto *value = checked<api::newsfeedSponsoredMessages>(object);
       if (value == nullptr) return 0;
       switch (index) {
         case 0: return value->messages_.size();
@@ -28169,6 +28547,16 @@ std::int32_t generated_vector_int32_at(const api::Object *object, std::int32_t i
         default: return 0;
       }
     }
+    case api::newsfeedInterestCategories::ID: {
+      const auto *value = checked<api::newsfeedInterestCategories>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 1:
+          if (element >= value->selected_category_ids_.size()) return 0;
+          return value->selected_category_ids_[element];
+        default: return 0;
+      }
+    }
     case api::messageChecklistTasksDone::ID: {
       const auto *value = checked<api::messageChecklistTasksDone>(object);
       if (value == nullptr) return 0;
@@ -29819,6 +30207,26 @@ const api::Object * generated_vector_object_at(const api::Object *object, std::i
         default: return nullptr;
       }
     }
+    case api::communityAdministrators::ID: {
+      const auto *value = checked<api::communityAdministrators>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 0:
+          if (element >= value->administrators_.size()) return nullptr;
+          return value->administrators_[element].get();
+        default: return nullptr;
+      }
+    }
+    case api::communityBannedMembers::ID: {
+      const auto *value = checked<api::communityBannedMembers>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 1:
+          if (element >= value->members_.size()) return nullptr;
+          return value->members_[element].get();
+        default: return nullptr;
+      }
+    }
     case api::emojiStatuses::ID: {
       const auto *value = checked<api::emojiStatuses>(object);
       if (value == nullptr) return nullptr;
@@ -30095,6 +30503,36 @@ const api::Object * generated_vector_object_at(const api::Object *object, std::i
         default: return nullptr;
       }
     }
+    case api::newsfeedItemMessageAlbum::ID: {
+      const auto *value = checked<api::newsfeedItemMessageAlbum>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 0:
+          if (element >= value->messages_.size()) return nullptr;
+          return value->messages_[element].get();
+        default: return nullptr;
+      }
+    }
+    case api::newsfeedRecommendations::ID: {
+      const auto *value = checked<api::newsfeedRecommendations>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 1:
+          if (element >= value->items_.size()) return nullptr;
+          return value->items_[element].get();
+        default: return nullptr;
+      }
+    }
+    case api::newsfeedInterestCategories::ID: {
+      const auto *value = checked<api::newsfeedInterestCategories>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 0:
+          if (element >= value->categories_.size()) return nullptr;
+          return value->categories_[element].get();
+        default: return nullptr;
+      }
+    }
     case api::businessMessages::ID: {
       const auto *value = checked<api::businessMessages>(object);
       if (value == nullptr) return nullptr;
@@ -30107,6 +30545,16 @@ const api::Object * generated_vector_object_at(const api::Object *object, std::i
     }
     case api::sponsoredMessages::ID: {
       const auto *value = checked<api::sponsoredMessages>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 0:
+          if (element >= value->messages_.size()) return nullptr;
+          return value->messages_[element].get();
+        default: return nullptr;
+      }
+    }
+    case api::newsfeedSponsoredMessages::ID: {
+      const auto *value = checked<api::newsfeedSponsoredMessages>(object);
       if (value == nullptr) return nullptr;
       switch (index) {
         case 0:
