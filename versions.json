@@ -1,8 +1,8 @@
 {
     "package": "2.0.2",
     "tdlib_version": "1.8.72",
-    "tdlib_commit": "13dc0eb1222c037858df722cb0141ec436bb23b2",
-    "tdlib_artifact_commit": "13dc0eb1222c037858df722cb0141ec436bb23b2",
+    "tdlib_commit": "ba53e6aefe05047ca11c476bfad519c5d580e7d5",
+    "tdlib_artifact_commit": "ba53e6aefe05047ca11c476bfad519c5d580e7d5",
     "openssl_version": "3.1.5",
     "python_apple_support_commit": "6f43aba0ddd5a9f52f39775d0141bd4363614020"
 }

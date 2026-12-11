@@ -1,7 +1,7 @@
 {
   "format_version": 2,
-  "tdlib_commit": "13dc0eb1222c037858df722cb0141ec436bb23b2",
-  "td_api_tl_sha256": "501957e20ef55681d9eee475d531fab05d4ad54b974d5e6187f26aa82e02e06c",
+  "tdlib_commit": "ba53e6aefe05047ca11c476bfad519c5d580e7d5",
+  "td_api_tl_sha256": "c162f299bafd9e1ef43e33894b7be641e00d4a5c850aa839d4f9feb7c4d00a6d",
   "counts": {
     "declarations": 3522,
     "objects": 2383,
