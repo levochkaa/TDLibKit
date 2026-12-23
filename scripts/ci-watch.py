@@ -14,11 +14,14 @@ the thread from the previous failure while it is not archived, else a new one.
 """
 
 import datetime as dt
+import fcntl
 import json
 import os
 import plistlib
+import resource
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -85,7 +88,14 @@ def load_state():
 
 def stream(*args):
     log("+ " + " ".join(map(str, args)))
-    subprocess.run([str(arg) for arg in args], cwd=ROOT, check=True)
+    started, before = time.monotonic(), resource.getrusage(resource.RUSAGE_CHILDREN)
+    try:
+        subprocess.run([str(arg) for arg in args], cwd=ROOT, check=True)
+    finally:
+        after = resource.getrusage(resource.RUSAGE_CHILDREN)
+        elapsed = time.monotonic() - started
+        cpu = after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime
+        log(f"took {elapsed / 60:.1f} min, {cpu / 60:.0f} CPU min, {cpu / elapsed:.1f} cores on average")
 
 
 def git(*args):
@@ -127,6 +137,16 @@ def no_runner(failure):
 
 def build():
     """The update job of the workflow, run in this checkout."""
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    with (STATE_DIR / "build.lock").open("w") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise RuntimeError("another local build is running") from None
+        build_locked()
+
+
+def build_locked():
     if git("branch", "--show-current") != "main":
         raise RuntimeError("the checkout is not on main")
     # update.py checks and moves Vendor/td itself.
