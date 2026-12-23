@@ -173,6 +173,12 @@ failed runs of that workflow every 10 minutes and hands each one to a T3 thread
 in this repository (the previous one while it is not archived). Log:
 `~/.local/state/tdlibkit-ci-watch/log.txt`.
 
+GitHub sometimes has no macOS runner for the job. `./scripts/ci-watch.py build`
+runs the same update from this checkout: build with Xcode 26.6, commit, release
+and push. It needs a clean `main` without unpushed commits and no active run on
+GitHub. `./scripts/ci-watch.py local-on` starts it automatically after the third
+attempt without a runner; `local-off` is the default.
+
 ## Building TDLib
 
 Initialize the pinned submodule, then build the pinned OpenSSL 3.1.5 matrix from

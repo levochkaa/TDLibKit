@@ -8,6 +8,9 @@ the thread from the previous failure while it is not archived, else a new one.
   ./scripts/ci-watch.py tick        # one poll (what the LaunchAgent runs)
   ./scripts/ci-watch.py install     # install and start the LaunchAgent
   ./scripts/ci-watch.py uninstall
+  ./scripts/ci-watch.py build       # build and publish the update from this checkout now
+  ./scripts/ci-watch.py local-on    # let tick do that when GitHub has no macOS runner
+  ./scripts/ci-watch.py local-off   # default
 """
 
 import datetime as dt
@@ -26,6 +29,12 @@ STATE_DIR = Path.home() / ".local/state/tdlibkit-ci-watch"
 STATE = STATE_DIR / "state.json"
 PLIST = Path.home() / f"Library/LaunchAgents/{LABEL}.plist"
 LOOKBACK = dt.timedelta(days=2)
+NOT_ACQUIRED = "The job was not acquired by Runner"
+# The thread reruns attempts 1 and 2, so attempt 3 is the last one on GitHub.
+LAST_ATTEMPT = 3
+# The Xcode of the hosted macos-26 runner, so both ways publish the same kind of binary.
+XCODE = Path("/Applications/Xcode-26.6.0.app")
+JOBS = 6
 
 PROMPT = """\
 TDLib update CI failed: {url}
@@ -46,6 +55,18 @@ Fix it so the next scheduled run publishes the update:
 5. If a tag or release was already published by the failed run, never move or replace it.
 """
 
+LOCAL_PROMPT = """\
+GitHub had no macOS runner for {url}, so scripts/ci-watch.py tried to build and publish the
+TDLib update in {root}. It stopped: {error}
+{detail}
+
+Read the end of {log} and `git status`. Do not discard changes you did not make.
+- The checkout was not ready (other branch, uncommitted or unpushed work): report to Lev.
+- The build or tests failed: fix the cause, commit the fix on main without the update itself.
+  Do not push and do not publish; report and wait for Lev.
+- If a tag or release was already published, never move or replace it; say what is left to do.
+"""
+
 
 def log(message):
     print(f"{dt.datetime.now().isoformat(timespec='seconds')} {message}", flush=True)
@@ -62,6 +83,15 @@ def load_state():
         return {"seen": {}, "thread_id": None}
 
 
+def stream(*args):
+    log("+ " + " ".join(map(str, args)))
+    subprocess.run([str(arg) for arg in args], cwd=ROOT, check=True)
+
+
+def git(*args):
+    return run("git", "-C", str(ROOT), *args).strip()
+
+
 def save_state(state):
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps(state, indent=2) + "\n")
@@ -74,10 +104,10 @@ def live_thread(thread_id):
     return any(thread["threadId"] == thread_id for thread in threads)
 
 
-def deliver(state, failure):
-    message = PROMPT.format(repo=REPO, workflow=WORKFLOW, run_id=failure["databaseId"],
-                            attempt=failure["attempt"], sha=failure["headSha"],
-                            created=failure["createdAt"], url=failure["url"])
+def deliver(state, failure, message=None):
+    message = message or PROMPT.format(
+        repo=REPO, workflow=WORKFLOW, run_id=failure["databaseId"], attempt=failure["attempt"],
+        sha=failure["headSha"], created=failure["createdAt"], url=failure["url"])
     if live_thread(state["thread_id"]):
         run("t3", "thread", "send", state["thread_id"], "-", stdin=message)
         log(f"sent run {failure['databaseId']} to thread {state['thread_id']}")
@@ -86,6 +116,63 @@ def deliver(state, failure):
                  str(ROOT), "-", stdin=message)
     state["thread_id"] = output.strip().splitlines()[-1].strip()
     log(f"started thread {state['thread_id']} for run {failure['databaseId']}")
+
+
+def no_runner(failure):
+    jobs = json.loads(run("gh", "api", f"repos/{REPO}/actions/runs/{failure['databaseId']}/jobs"))["jobs"]
+    return any(NOT_ACQUIRED in note["message"]
+               for job in jobs if job["conclusion"] in ("cancelled", "failure")
+               for note in json.loads(run("gh", "api", f"repos/{REPO}/check-runs/{job['id']}/annotations")))
+
+
+def build():
+    """The update job of the workflow, run in this checkout."""
+    if git("branch", "--show-current") != "main":
+        raise RuntimeError("the checkout is not on main")
+    # update.py checks and moves Vendor/td itself.
+    if dirty := git("status", "--porcelain", "--untracked-files=no", "--ignore-submodules=all"):
+        raise RuntimeError(f"the checkout has uncommitted changes:\n{dirty}")
+    active = [item["databaseId"] for item in json.loads(run(
+        "gh", "run", "list", "--repo", REPO, "--workflow", WORKFLOW, "--limit", "20",
+        "--json", "databaseId,status")) if item["status"] != "completed"]
+    if active:
+        raise RuntimeError(f"{WORKFLOW} is still active on GitHub: {active}")
+    git("fetch", "--quiet", "origin", "main")
+    git("merge", "--quiet", "--ff-only", "origin/main")
+    base = git("rev-parse", "HEAD")
+    if base != git("rev-parse", "origin/main"):
+        raise RuntimeError("main has unpushed commits, publishing would push them too")
+
+    from native_versions import read_versions
+    from update import resolve_ref
+    commit = resolve_ref("master")
+    if commit == read_versions()["tdlib_commit"]:
+        log("already up to date")
+        return
+    stream("nice", "-n", "15", ROOT / "scripts/update.py", "--ref", commit, "--jobs", JOBS, "--xcode", XCODE)
+    git("fetch", "--quiet", "origin", "main")
+    if git("rev-parse", "origin/main") != base or git("rev-parse", "HEAD") != base:
+        raise RuntimeError("main moved during the build, the prepared update is not committed")
+    git("add", "-A", "versions.json", "Package.swift", "Native", "Sources", "Documentation", "Vendor/td")
+    git("commit", "--quiet", "-m",
+        f"feature(tdlib): update to tdlib {read_versions()['tdlib_version']}-{commit[:8]}")
+    stream(ROOT / "scripts/release.py", ROOT / f".build/tdlib-update/{commit}/release.json")
+    git("push", "--quiet", "origin", "HEAD:main")
+    log(f"published {commit}")
+
+
+def handle(state, failure):
+    if not (state.get("local_builds") and failure["attempt"] >= LAST_ATTEMPT and no_runner(failure)):
+        deliver(state, failure)
+        return
+    log(f"no GitHub runner for run {failure['databaseId']}, building here")
+    try:
+        build()
+    except (RuntimeError, ValueError, OSError, subprocess.CalledProcessError) as error:
+        detail = (getattr(error, "stderr", None) or "").strip()
+        log(f"local build stopped: {error} {detail}")
+        deliver(state, failure, LOCAL_PROMPT.format(url=failure["url"], root=ROOT, error=error, detail=detail,
+                                                    log=STATE_DIR / "log.txt"))
 
 
 def tick():
@@ -99,12 +186,19 @@ def tick():
         created = dt.datetime.fromisoformat(failure["createdAt"].replace("Z", "+00:00"))
         if key in state["seen"] or created < since:
             continue
-        deliver(state, failure)
+        handle(state, failure)
         state["seen"][key] = failure["createdAt"]
         save_state(state)
     cutoff = (since - LOOKBACK).isoformat()
     state["seen"] = {key: at for key, at in state["seen"].items() if at >= cutoff}
     save_state(state)
+
+
+def local_builds(enabled):
+    state = load_state()
+    state["local_builds"] = enabled
+    save_state(state)
+    print(f"Local builds {'on' if enabled else 'off'}")
 
 
 def install():
@@ -136,10 +230,13 @@ def uninstall(quiet=False):
 
 if __name__ == "__main__":
     command = sys.argv[1] if len(sys.argv) == 2 else ""
-    actions = {"tick": tick, "install": install, "uninstall": uninstall}
+    actions = {"tick": tick, "install": install, "uninstall": uninstall, "build": build,
+               "local-on": lambda: local_builds(True), "local-off": lambda: local_builds(False)}
     if command not in actions:
         sys.exit(__doc__)
     try:
         actions[command]()
     except subprocess.CalledProcessError as error:
-        sys.exit(f"{' '.join(error.cmd)} failed ({error.returncode}): {error.stderr.strip()}")
+        sys.exit(f"{' '.join(error.cmd)} failed ({error.returncode}): {(error.stderr or '').strip()}")
+    except (RuntimeError, ValueError) as error:
+        sys.exit(f"Stopped: {error}")
