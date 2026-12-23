@@ -140,12 +140,16 @@ final class OwnershipTests: XCTestCase {
         try await client.executeSetLogVerbosityLevel(0)
         let value = TDNativeTestString(value: "native \u{0} text 🐈")
         let first = try await client.send(TDNativeRequests.testCallVectorStringObject(x: [value, value]))
-        XCTAssertEqual(first.value.map(\.value), [value.value, value.value])
+        // Since tdlib/td 7e888390 TDLib cleans test request strings and the NUL comes back as a
+        // space; older builds echo it. Either way the text after the NUL must cross the bridge.
+        let echoed = try XCTUnwrap(first.value.first?.value)
+        XCTAssertTrue(["native \u{0} text 🐈", "native   text 🐈"].contains(echoed), echoed.debugDescription)
+        XCTAssertEqual(first.value.map(\.value), [echoed, echoed])
         XCTAssertEqual(value.value, "native \u{0} text 🐈")
 
         let received = try XCTUnwrap(first.value.first)
         let second = try await client.send(TDNativeRequests.testCallVectorStringObject(x: [received, received]))
-        XCTAssertEqual(second.value.map(\.value), ["native \u{0} text 🐈", "native \u{0} text 🐈"])
+        XCTAssertEqual(second.value.map(\.value), [echoed, echoed])
         XCTAssertEqual(first.value.map(\.value), second.value.map(\.value))
 
         try await client.close()
