@@ -9,8 +9,8 @@ let tdStatic: Target = useLocalTDStatic
     ? .binaryTarget(name: "TdStatic", path: "Artifacts/TdStatic.xcframework")
     : .binaryTarget(
         name: "TdStatic",
-        url: "https://github.com/levochkaa/TDLibKit/releases/download/2.0.2-tdlib-1.8.72-ba53e6ae/TdStatic.xcframework.zip",
-        checksum: "5f88eb4187897044ae3cb3f31ccf733bf1f17891bd663dd13d3bbdeecd834e5f"
+        url: "https://github.com/levochkaa/TDLibKit/releases/download/2.0.2-tdlib-1.8.72-efc8bd09/TdStatic.xcframework.zip",
+        checksum: "239e00f80b848d3372c35569aad585c348bd8fabc9e6a7d63c4ced2c6f8cb9fa"
     )
 
 let package = Package(

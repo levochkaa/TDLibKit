@@ -1,5 +1,5 @@
 // Generated from Vendor/td/td/generate/scheme/td_api.tl. Do not edit.
-// TDLib commit: ba53e6aefe05047ca11c476bfad519c5d580e7d5
+// TDLib commit: efc8bd090f5e26358dab9019714202c79ce5723e
 
 import Foundation
 import TDLibCxxBridge
