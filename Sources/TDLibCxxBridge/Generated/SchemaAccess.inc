@@ -1,5 +1,5 @@
 // Generated from Vendor/td/td/generate/scheme/td_api.tl. Do not edit.
-// TDLib commit: efc8bd090f5e26358dab9019714202c79ce5723e
+// TDLib commit: 61f2c63ee8aa0020f00d1d937b3eefb47a466767
 
 bool generated_bool_field(const api::Object *object, std::int32_t index) noexcept {
   if (object == nullptr) return false;
@@ -1297,6 +1297,16 @@ bool generated_bool_field(const api::Object *object, std::int32_t index) noexcep
       if (value == nullptr) return false;
       switch (index) {
         case 3: return value->are_limits_exceeded_;
+        default: return false;
+      }
+    }
+    case api::newsfeedSettings::ID: {
+      const auto *value = checked<api::newsfeedSettings>(object);
+      if (value == nullptr) return false;
+      switch (index) {
+        case 0: return value->exclude_archived_chats_;
+        case 2: return value->is_recommended_newsfeed_selected_;
+        case 3: return value->use_expanded_view_;
         default: return false;
       }
     }
@@ -3335,6 +3345,35 @@ bool generated_bool_field(const api::Object *object, std::int32_t index) noexcep
         case 4: return value->can_accept_secret_chats_;
         case 5: return value->can_accept_calls_;
         case 10: return value->is_official_application_;
+        default: return false;
+      }
+    }
+    case api::simBindingState::ID: {
+      const auto *value = checked<api::simBindingState>(object);
+      if (value == nullptr) return false;
+      switch (index) {
+        case 0: return value->is_required_;
+        case 1: return value->is_bound_;
+        case 2: return value->is_current_session_primary_;
+        case 3: return value->is_weak_;
+        case 5: return value->is_restricted_;
+        default: return false;
+      }
+    }
+    case api::simInfo::ID: {
+      const auto *value = checked<api::simInfo>(object);
+      if (value == nullptr) return false;
+      switch (index) {
+        case 1: return value->is_ambiguous_;
+        default: return false;
+      }
+    }
+    case api::simBindingDiagnosticEvent::ID: {
+      const auto *value = checked<api::simBindingDiagnosticEvent>(object);
+      if (value == nullptr) return false;
+      switch (index) {
+        case 17: return value->is_sim_present_;
+        case 18: return value->is_sim_changed_;
         default: return false;
       }
     }
@@ -5516,6 +5555,22 @@ std::int32_t generated_int32_field(const api::Object *object, std::int32_t index
         default: return 0;
       }
     }
+    case api::newsfeedHiddenChat::ID: {
+      const auto *value = checked<api::newsfeedHiddenChat>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 1: return value->hide_date_;
+        default: return 0;
+      }
+    }
+    case api::newsfeedHiddenChats::ID: {
+      const auto *value = checked<api::newsfeedHiddenChats>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->total_count_;
+        default: return 0;
+      }
+    }
     case api::sponsoredMessage::ID: {
       const auto *value = checked<api::sponsoredMessage>(object);
       if (value == nullptr) return 0;
@@ -7581,6 +7636,45 @@ std::int32_t generated_int32_field(const api::Object *object, std::int32_t index
         default: return 0;
       }
     }
+    case api::simBindingState::ID: {
+      const auto *value = checked<api::simBindingState>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 4: return value->expiration_date_;
+        default: return 0;
+      }
+    }
+    case api::simInfo::ID: {
+      const auto *value = checked<api::simInfo>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->subscription_id_;
+        default: return 0;
+      }
+    }
+    case api::simBindingDiagnosticSubscription::ID: {
+      const auto *value = checked<api::simBindingDiagnosticSubscription>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->subscription_id_;
+        case 1: return value->slot_index_;
+        case 2: return value->sim_state_;
+        default: return 0;
+      }
+    }
+    case api::simBindingDiagnosticEvent::ID: {
+      const auto *value = checked<api::simBindingDiagnosticEvent>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 4: return value->date_;
+        case 6: return value->active_subscription_count_;
+        case 7: return value->background_duration_;
+        case 8: return value->check_duration_;
+        case 11: return value->local_bound_subscription_id_;
+        case 15: return value->cached_state_age_;
+        default: return 0;
+      }
+    }
     case api::unconfirmedSession::ID: {
       const auto *value = checked<api::unconfirmedSession>(object);
       if (value == nullptr) return 0;
@@ -7935,14 +8029,6 @@ std::int32_t generated_int32_field(const api::Object *object, std::int32_t index
       if (value == nullptr) return 0;
       switch (index) {
         case 1: return value->main_chat_list_position_;
-        default: return 0;
-      }
-    }
-    case api::updateNewsfeedReadPosition::ID: {
-      const auto *value = checked<api::updateNewsfeedReadPosition>(object);
-      if (value == nullptr) return 0;
-      switch (index) {
-        case 0: return value->chat_folder_id_;
         default: return 0;
       }
     }
@@ -9224,6 +9310,9 @@ std::int64_t generated_int64_field(const api::Object *object, std::int32_t index
         case 3: return value->staked_amount_;
         case 4: return value->available_amount_;
         case 5: return value->pending_amount_;
+        case 7: return value->expected_daily_profit_amount_;
+        case 8: return value->expected_monthly_profit_amount_;
+        case 9: return value->total_profit_amount_;
         default: return 0;
       }
     }
@@ -9900,6 +9989,15 @@ std::int64_t generated_int64_field(const api::Object *object, std::int32_t index
         default: return 0;
       }
     }
+    case api::messageFullId::ID: {
+      const auto *value = checked<api::messageFullId>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->chat_id_;
+        case 1: return value->message_id_;
+        default: return 0;
+      }
+    }
     case api::foundChatMessages::ID: {
       const auto *value = checked<api::foundChatMessages>(object);
       if (value == nullptr) return 0;
@@ -9946,6 +10044,14 @@ std::int64_t generated_int64_field(const api::Object *object, std::int32_t index
       if (value == nullptr) return 0;
       switch (index) {
         case 3: return value->custom_emoji_id_;
+        default: return 0;
+      }
+    }
+    case api::newsfeedHiddenChat::ID: {
+      const auto *value = checked<api::newsfeedHiddenChat>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->chat_id_;
         default: return 0;
       }
     }
@@ -14523,6 +14629,22 @@ const std::string * generated_buffer_field(const api::Object *object, std::int32
         default: return nullptr;
       }
     }
+    case api::newsfeedSettings::ID: {
+      const auto *value = checked<api::newsfeedSettings>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 4: return &value->recommended_newsfeed_translation_language_code_;
+        default: return nullptr;
+      }
+    }
+    case api::newsfeedHiddenChats::ID: {
+      const auto *value = checked<api::newsfeedHiddenChats>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 2: return &value->next_offset_;
+        default: return nullptr;
+      }
+    }
     case api::advertisementSponsor::ID: {
       const auto *value = checked<api::advertisementSponsor>(object);
       if (value == nullptr) return nullptr;
@@ -17362,6 +17484,40 @@ const std::string * generated_buffer_field(const api::Object *object, std::int32
         case 13: return &value->system_version_;
         case 16: return &value->ip_address_;
         case 17: return &value->location_;
+        default: return nullptr;
+      }
+    }
+    case api::simInfo::ID: {
+      const auto *value = checked<api::simInfo>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 2: return &value->carrier_;
+        case 3: return &value->ios_token_;
+        default: return nullptr;
+      }
+    }
+    case api::simBindingDiagnosticSubscription::ID: {
+      const auto *value = checked<api::simBindingDiagnosticSubscription>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 3: return &value->home_mobile_network_code_;
+        default: return nullptr;
+      }
+    }
+    case api::simBindingDiagnosticEvent::ID: {
+      const auto *value = checked<api::simBindingDiagnosticEvent>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 0: return &value->id_;
+        case 1: return &value->correlation_id_;
+        case 2: return &value->trigger_;
+        case 3: return &value->network_type_;
+        case 9: return &value->reason_;
+        case 10: return &value->interface_event_;
+        case 12: return &value->code_entry_type_;
+        case 13: return &value->sms_retriever_result_;
+        case 14: return &value->sms_retriever_error_;
+        case 16: return &value->last_server_outcome_;
         default: return nullptr;
       }
     }
@@ -23366,6 +23522,7 @@ const api::Object * generated_object_field(const api::Object *object, std::int32
       switch (index) {
         case 1: return value->language_detection_model_.get();
         case 2: return value->voice_activity_detection_model_.get();
+        case 3: return value->paragraph_splitting_model_.get();
         default: return nullptr;
       }
     }
@@ -24266,6 +24423,14 @@ const api::Object * generated_object_field(const api::Object *object, std::int32
         default: return nullptr;
       }
     }
+    case api::simBindingDiagnosticEvent::ID: {
+      const auto *value = checked<api::simBindingDiagnosticEvent>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 19: return value->sim_info_.get();
+        default: return nullptr;
+      }
+    }
     case api::unconfirmedSession::ID: {
       const auto *value = checked<api::unconfirmedSession>(object);
       if (value == nullptr) return nullptr;
@@ -24889,7 +25054,15 @@ const api::Object * generated_object_field(const api::Object *object, std::int32
       const auto *value = checked<api::updateNewsfeedReadPosition>(object);
       if (value == nullptr) return nullptr;
       switch (index) {
-        case 1: return value->read_position_.get();
+        case 0: return value->read_position_.get();
+        default: return nullptr;
+      }
+    }
+    case api::updateNewsfeedSettings::ID: {
+      const auto *value = checked<api::updateNewsfeedSettings>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 0: return value->settings_.get();
         default: return nullptr;
       }
     }
@@ -25342,6 +25515,14 @@ const api::Object * generated_object_field(const api::Object *object, std::int32
         default: return nullptr;
       }
     }
+    case api::updateSimBindingState::ID: {
+      const auto *value = checked<api::updateSimBindingState>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 0: return value->state_.get();
+        default: return nullptr;
+      }
+    }
     case api::updateDefaultReactionType::ID: {
       const auto *value = checked<api::updateDefaultReactionType>(object);
       if (value == nullptr) return nullptr;
@@ -25661,6 +25842,14 @@ std::size_t generated_vector_count(const api::Object *object, std::int32_t index
       if (value == nullptr) return 0;
       switch (index) {
         case 1: return value->entities_.size();
+        default: return 0;
+      }
+    }
+    case api::formattedTexts::ID: {
+      const auto *value = checked<api::formattedTexts>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 0: return value->texts_.size();
         default: return 0;
       }
     }
@@ -26593,6 +26782,23 @@ std::size_t generated_vector_count(const api::Object *object, std::int32_t index
       switch (index) {
         case 0: return value->categories_.size();
         case 1: return value->selected_category_ids_.size();
+        default: return 0;
+      }
+    }
+    case api::newsfeedSettings::ID: {
+      const auto *value = checked<api::newsfeedSettings>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 1: return value->chat_folder_ids_.size();
+        case 5: return value->recommended_newsfeed_do_not_translate_language_codes_.size();
+        default: return 0;
+      }
+    }
+    case api::newsfeedHiddenChats::ID: {
+      const auto *value = checked<api::newsfeedHiddenChats>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 1: return value->chats_.size();
         default: return 0;
       }
     }
@@ -27912,6 +28118,14 @@ std::size_t generated_vector_count(const api::Object *object, std::int32_t index
         default: return 0;
       }
     }
+    case api::simBindingDiagnosticEvent::ID: {
+      const auto *value = checked<api::simBindingDiagnosticEvent>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 5: return value->subscriptions_.size();
+        default: return 0;
+      }
+    }
     case api::connectedWebsites::ID: {
       const auto *value = checked<api::connectedWebsites>(object);
       if (value == nullptr) return 0;
@@ -28554,6 +28768,16 @@ std::int32_t generated_vector_int32_at(const api::Object *object, std::int32_t i
         case 1:
           if (element >= value->selected_category_ids_.size()) return 0;
           return value->selected_category_ids_[element];
+        default: return 0;
+      }
+    }
+    case api::newsfeedSettings::ID: {
+      const auto *value = checked<api::newsfeedSettings>(object);
+      if (value == nullptr) return 0;
+      switch (index) {
+        case 1:
+          if (element >= value->chat_folder_ids_.size()) return 0;
+          return value->chat_folder_ids_[element];
         default: return 0;
       }
     }
@@ -29298,6 +29522,16 @@ const std::string * generated_vector_buffer_at(const api::Object *object, std::i
         default: return nullptr;
       }
     }
+    case api::newsfeedSettings::ID: {
+      const auto *value = checked<api::newsfeedSettings>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 5:
+          if (element >= value->recommended_newsfeed_do_not_translate_language_codes_.size()) return nullptr;
+          return &value->recommended_newsfeed_do_not_translate_language_codes_[element];
+        default: return nullptr;
+      }
+    }
     case api::oauthLinkInfo::ID: {
       const auto *value = checked<api::oauthLinkInfo>(object);
       if (value == nullptr) return nullptr;
@@ -29585,6 +29819,16 @@ const api::Object * generated_vector_object_at(const api::Object *object, std::i
         case 1:
           if (element >= value->entities_.size()) return nullptr;
           return value->entities_[element].get();
+        default: return nullptr;
+      }
+    }
+    case api::formattedTexts::ID: {
+      const auto *value = checked<api::formattedTexts>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 0:
+          if (element >= value->texts_.size()) return nullptr;
+          return value->texts_[element].get();
         default: return nullptr;
       }
     }
@@ -30530,6 +30774,16 @@ const api::Object * generated_vector_object_at(const api::Object *object, std::i
         case 0:
           if (element >= value->categories_.size()) return nullptr;
           return value->categories_[element].get();
+        default: return nullptr;
+      }
+    }
+    case api::newsfeedHiddenChats::ID: {
+      const auto *value = checked<api::newsfeedHiddenChats>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 1:
+          if (element >= value->chats_.size()) return nullptr;
+          return value->chats_[element].get();
         default: return nullptr;
       }
     }
@@ -31722,6 +31976,16 @@ const api::Object * generated_vector_object_at(const api::Object *object, std::i
         case 0:
           if (element >= value->sessions_.size()) return nullptr;
           return value->sessions_[element].get();
+        default: return nullptr;
+      }
+    }
+    case api::simBindingDiagnosticEvent::ID: {
+      const auto *value = checked<api::simBindingDiagnosticEvent>(object);
+      if (value == nullptr) return nullptr;
+      switch (index) {
+        case 5:
+          if (element >= value->subscriptions_.size()) return nullptr;
+          return value->subscriptions_[element].get();
         default: return nullptr;
       }
     }

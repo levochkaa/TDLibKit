@@ -1,15 +1,15 @@
 {
   "format_version": 2,
-  "tdlib_commit": "efc8bd090f5e26358dab9019714202c79ce5723e",
-  "td_api_tl_sha256": "c162f299bafd9e1ef43e33894b7be641e00d4a5c850aa839d4f9feb7c4d00a6d",
+  "tdlib_commit": "61f2c63ee8aa0020f00d1d937b3eefb47a466767",
+  "td_api_tl_sha256": "e5ed1166212d392919ea4832de240484dd80b3c36324044abfd27b9863e716b9",
   "counts": {
-    "declarations": 3522,
-    "objects": 2383,
-    "functions": 1139,
+    "declarations": 3540,
+    "objects": 2393,
+    "functions": 1147,
     "unions": 231,
-    "result_types": 835,
-    "fields": 7743,
-    "optional_object_fields": 656,
+    "result_types": 844,
+    "fields": 7808,
+    "optional_object_fields": 658,
     "max_vector_depth": 2
   },
   "unions": [
@@ -1942,6 +1942,12 @@
       ]
     },
     {
+      "name": "FormattedTexts",
+      "members": [
+        "formattedTexts"
+      ]
+    },
+    {
       "name": "ForumTopic",
       "members": [
         "forumTopic"
@@ -3342,6 +3348,12 @@
       ]
     },
     {
+      "name": "MessageFullId",
+      "members": [
+        "messageFullId"
+      ]
+    },
+    {
       "name": "MessageImportInfo",
       "members": [
         "messageImportInfo"
@@ -3573,10 +3585,21 @@
         "newsfeedActionCopyMessageLink",
         "newsfeedActionOpenLink",
         "newsfeedActionOpenMedia",
-        "newsfeedActionHideChat",
         "newsfeedActionOpenChat",
         "newsfeedActionOpenMessage",
         "newsfeedActionOpenInstantView"
+      ]
+    },
+    {
+      "name": "NewsfeedHiddenChat",
+      "members": [
+        "newsfeedHiddenChat"
+      ]
+    },
+    {
+      "name": "NewsfeedHiddenChats",
+      "members": [
+        "newsfeedHiddenChats"
       ]
     },
     {
@@ -3615,6 +3638,12 @@
       "name": "NewsfeedRecommendations",
       "members": [
         "newsfeedRecommendations"
+      ]
+    },
+    {
+      "name": "NewsfeedSettings",
+      "members": [
+        "newsfeedSettings"
       ]
     },
     {
@@ -4874,6 +4903,30 @@
       ]
     },
     {
+      "name": "SimBindingDiagnosticEvent",
+      "members": [
+        "simBindingDiagnosticEvent"
+      ]
+    },
+    {
+      "name": "SimBindingDiagnosticSubscription",
+      "members": [
+        "simBindingDiagnosticSubscription"
+      ]
+    },
+    {
+      "name": "SimBindingState",
+      "members": [
+        "simBindingState"
+      ]
+    },
+    {
+      "name": "SimInfo",
+      "members": [
+        "simInfo"
+      ]
+    },
+    {
       "name": "SpeechRecognitionLanguages",
       "members": [
         "speechRecognitionLanguages"
@@ -5993,6 +6046,7 @@
         "updateChatHasWelcomeMessages",
         "updateChatFolders",
         "updateNewsfeedReadPosition",
+        "updateNewsfeedSettings",
         "updateChatOnlineMemberCount",
         "updateSavedMessagesTopic",
         "updateSavedMessagesTopicCount",
@@ -6084,6 +6138,7 @@
         "updateAgeVerificationParameters",
         "updateTermsOfService",
         "updateUnconfirmedSession",
+        "updateSimBindingState",
         "updateAttachmentMenuBots",
         "updateWebAppMessageSent",
         "updateActiveEmojiReactions",
@@ -7068,6 +7123,25 @@
       ],
       "is_function": false,
       "type_id": -252624564
+    },
+    {
+      "name": "formattedTexts",
+      "result": "FormattedTexts",
+      "fields": [
+        {
+          "name": "texts",
+          "type": {
+            "kind": "vector",
+            "element": {
+              "kind": "object",
+              "name": "formattedText"
+            }
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": -82765030
     },
     {
       "name": "richMessage",
@@ -17168,7 +17242,7 @@
           "name": "payload",
           "type": {
             "kind": "primitive",
-            "name": "string"
+            "name": "bytes"
           },
           "is_optional": false
         },
@@ -17182,7 +17256,7 @@
         }
       ],
       "is_function": false,
-      "type_id": -1034408372
+      "type_id": -63493033
     },
     {
       "name": "starTransactionTypeChannelPaidMediaPurchase",
@@ -19373,10 +19447,34 @@
             "name": "int32"
           },
           "is_optional": false
+        },
+        {
+          "name": "expected_daily_profit_amount",
+          "type": {
+            "kind": "primitive",
+            "name": "int64"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "expected_monthly_profit_amount",
+          "type": {
+            "kind": "primitive",
+            "name": "int64"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "total_profit_amount",
+          "type": {
+            "kind": "primitive",
+            "name": "int64"
+          },
+          "is_optional": false
         }
       ],
       "is_function": false,
-      "type_id": 1634118606
+      "type_id": -202623559
     },
     {
       "name": "tonWalletStakingTransaction",
@@ -26557,6 +26655,30 @@
       "type_id": 1223018351
     },
     {
+      "name": "messageFullId",
+      "result": "MessageFullId",
+      "fields": [
+        {
+          "name": "chat_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "message_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": -856915422
+    },
+    {
       "name": "messages",
       "result": "Messages",
       "fields": [
@@ -27037,6 +27159,127 @@
       "type_id": -693437440
     },
     {
+      "name": "newsfeedSettings",
+      "result": "NewsfeedSettings",
+      "fields": [
+        {
+          "name": "exclude_archived_chats",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "chat_folder_ids",
+          "type": {
+            "kind": "vector",
+            "element": {
+              "kind": "primitive",
+              "name": "int32"
+            }
+          },
+          "is_optional": false
+        },
+        {
+          "name": "is_recommended_newsfeed_selected",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "use_expanded_view",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "recommended_newsfeed_translation_language_code",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "recommended_newsfeed_do_not_translate_language_codes",
+          "type": {
+            "kind": "vector",
+            "element": {
+              "kind": "primitive",
+              "name": "string"
+            }
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": -1590083762
+    },
+    {
+      "name": "newsfeedHiddenChat",
+      "result": "NewsfeedHiddenChat",
+      "fields": [
+        {
+          "name": "chat_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "hide_date",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": -832705393
+    },
+    {
+      "name": "newsfeedHiddenChats",
+      "result": "NewsfeedHiddenChats",
+      "fields": [
+        {
+          "name": "total_count",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "chats",
+          "type": {
+            "kind": "vector",
+            "element": {
+              "kind": "object",
+              "name": "newsfeedHiddenChat"
+            }
+          },
+          "is_optional": false
+        },
+        {
+          "name": "next_offset",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": -721382932
+    },
+    {
       "name": "newsfeedActionShareMessage",
       "result": "NewsfeedAction",
       "fields": [],
@@ -27081,13 +27324,6 @@
       ],
       "is_function": false,
       "type_id": -1138960608
-    },
-    {
-      "name": "newsfeedActionHideChat",
-      "result": "NewsfeedAction",
-      "fields": [],
-      "is_function": false,
-      "type_id": -2121453993
     },
     {
       "name": "newsfeedActionOpenChat",
@@ -36872,13 +37108,13 @@
           "name": "hash",
           "type": {
             "kind": "primitive",
-            "name": "string"
+            "name": "bytes"
           },
           "is_optional": false
         }
       ],
       "is_function": false,
-      "type_id": 2002386193
+      "type_id": -878317300
     },
     {
       "name": "inputPassportElementErrorSourceUnspecified",
@@ -49579,10 +49815,18 @@
             "name": "document"
           },
           "is_optional": true
+        },
+        {
+          "name": "paragraph_splitting_model",
+          "type": {
+            "kind": "object",
+            "name": "document"
+          },
+          "is_optional": true
         }
       ],
       "is_function": false,
-      "type_id": 800651235
+      "type_id": 1586021750
     },
     {
       "name": "businessConnection",
@@ -57987,6 +58231,313 @@
       "type_id": 842912274
     },
     {
+      "name": "simBindingState",
+      "result": "SimBindingState",
+      "fields": [
+        {
+          "name": "is_required",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "is_bound",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "is_current_session_primary",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "is_weak",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "expiration_date",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "is_restricted",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": 402748303
+    },
+    {
+      "name": "simInfo",
+      "result": "SimInfo",
+      "fields": [
+        {
+          "name": "subscription_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "is_ambiguous",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "carrier",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "ios_token",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": 1818963294
+    },
+    {
+      "name": "simBindingDiagnosticSubscription",
+      "result": "SimBindingDiagnosticSubscription",
+      "fields": [
+        {
+          "name": "subscription_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "slot_index",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "sim_state",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "home_mobile_network_code",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": 842931744
+    },
+    {
+      "name": "simBindingDiagnosticEvent",
+      "result": "SimBindingDiagnosticEvent",
+      "fields": [
+        {
+          "name": "id",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "correlation_id",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "trigger",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "network_type",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "date",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "subscriptions",
+          "type": {
+            "kind": "vector",
+            "element": {
+              "kind": "object",
+              "name": "simBindingDiagnosticSubscription"
+            }
+          },
+          "is_optional": false
+        },
+        {
+          "name": "active_subscription_count",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "background_duration",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "check_duration",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "reason",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "interface_event",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "local_bound_subscription_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "code_entry_type",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "sms_retriever_result",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "sms_retriever_error",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "cached_state_age",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "last_server_outcome",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "is_sim_present",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "is_sim_changed",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "sim_info",
+          "type": {
+            "kind": "object",
+            "name": "simInfo"
+          },
+          "is_optional": true
+        }
+      ],
+      "is_function": false,
+      "type_id": 806013270
+    },
+    {
       "name": "unconfirmedSession",
       "result": "UnconfirmedSession",
       "fields": [
@@ -64599,14 +65150,6 @@
       "result": "Update",
       "fields": [
         {
-          "name": "chat_folder_id",
-          "type": {
-            "kind": "primitive",
-            "name": "int32"
-          },
-          "is_optional": false
-        },
-        {
           "name": "read_position",
           "type": {
             "kind": "object",
@@ -64616,7 +65159,23 @@
         }
       ],
       "is_function": false,
-      "type_id": 977951948
+      "type_id": 298312771
+    },
+    {
+      "name": "updateNewsfeedSettings",
+      "result": "Update",
+      "fields": [
+        {
+          "name": "settings",
+          "type": {
+            "kind": "object",
+            "name": "newsfeedSettings"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": -1401466686
     },
     {
       "name": "updateChatOnlineMemberCount",
@@ -66963,6 +67522,22 @@
       "type_id": -109640921
     },
     {
+      "name": "updateSimBindingState",
+      "result": "Update",
+      "fields": [
+        {
+          "name": "state",
+          "type": {
+            "kind": "object",
+            "name": "simBindingState"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": false,
+      "type_id": 725431117
+    },
+    {
       "name": "updateAttachmentMenuBots",
       "result": "Update",
       "fields": [
@@ -68263,7 +68838,7 @@
           "name": "invoice_payload",
           "type": {
             "kind": "primitive",
-            "name": "string"
+            "name": "bytes"
           },
           "is_optional": false
         },
@@ -68277,7 +68852,7 @@
         }
       ],
       "is_function": false,
-      "type_id": 693651058
+      "type_id": -382335431
     },
     {
       "name": "updateNewPreCheckoutQuery",
@@ -72011,14 +72586,6 @@
       "result": "Messages",
       "fields": [
         {
-          "name": "chat_folder_id",
-          "type": {
-            "kind": "primitive",
-            "name": "int32"
-          },
-          "is_optional": false
-        },
-        {
           "name": "from_position",
           "type": {
             "kind": "object",
@@ -72052,20 +72619,12 @@
         }
       ],
       "is_function": true,
-      "type_id": -998050436
+      "type_id": -187892406
     },
     {
       "name": "readNewsfeed",
       "result": "Ok",
       "fields": [
-        {
-          "name": "chat_folder_id",
-          "type": {
-            "kind": "primitive",
-            "name": "int32"
-          },
-          "is_optional": false
-        },
         {
           "name": "position",
           "type": {
@@ -72076,7 +72635,7 @@
         }
       ],
       "is_function": true,
-      "type_id": -1499504799
+      "type_id": 1745429793
     },
     {
       "name": "getRecommendedNewsfeed",
@@ -72151,6 +72710,175 @@
       ],
       "is_function": true,
       "type_id": 173379882
+    },
+    {
+      "name": "setNewsfeedSources",
+      "result": "Ok",
+      "fields": [
+        {
+          "name": "exclude_archived_chats",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "chat_folder_ids",
+          "type": {
+            "kind": "vector",
+            "element": {
+              "kind": "primitive",
+              "name": "int32"
+            }
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": 1206967945
+    },
+    {
+      "name": "setNewsfeedRecommendedTabSelected",
+      "result": "Ok",
+      "fields": [
+        {
+          "name": "is_selected",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": -2079937387
+    },
+    {
+      "name": "setNewsfeedExpandedView",
+      "result": "Ok",
+      "fields": [
+        {
+          "name": "use_expanded_view",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": 24633084
+    },
+    {
+      "name": "setRecommendedNewsfeedTranslationSettings",
+      "result": "Ok",
+      "fields": [
+        {
+          "name": "language_code",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "do_not_translate_language_codes",
+          "type": {
+            "kind": "vector",
+            "element": {
+              "kind": "primitive",
+              "name": "string"
+            }
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": -872283510
+    },
+    {
+      "name": "getNewsfeedHiddenChats",
+      "result": "NewsfeedHiddenChats",
+      "fields": [
+        {
+          "name": "query",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "offset",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "limit",
+          "type": {
+            "kind": "primitive",
+            "name": "int32"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": -1558009511
+    },
+    {
+      "name": "setNewsfeedChatIsHidden",
+      "result": "Ok",
+      "fields": [
+        {
+          "name": "chat_id",
+          "type": {
+            "kind": "primitive",
+            "name": "int53"
+          },
+          "is_optional": false
+        },
+        {
+          "name": "is_hidden",
+          "type": {
+            "kind": "primitive",
+            "name": "Bool"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": -1421459388
+    },
+    {
+      "name": "translateNewsfeedMessages",
+      "result": "FormattedTexts",
+      "fields": [
+        {
+          "name": "message_full_ids",
+          "type": {
+            "kind": "vector",
+            "element": {
+              "kind": "object",
+              "name": "messageFullId"
+            }
+          },
+          "is_optional": false
+        },
+        {
+          "name": "to_language_code",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": -659366377
     },
     {
       "name": "setNewsfeedMessageInterest",
@@ -88948,6 +89676,25 @@
       ],
       "is_function": true,
       "type_id": -603626079
+    },
+    {
+      "name": "reportSimBindingDiagnostics",
+      "result": "Ok",
+      "fields": [
+        {
+          "name": "events",
+          "type": {
+            "kind": "vector",
+            "element": {
+              "kind": "object",
+              "name": "simBindingDiagnosticEvent"
+            }
+          },
+          "is_optional": false
+        }
+      ],
+      "is_function": true,
+      "type_id": -620658438
     },
     {
       "name": "getBusinessConnectedBot",
