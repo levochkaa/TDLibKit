@@ -1,5 +1,5 @@
 // Generated from Vendor/td/td/generate/scheme/td_api.tl. Do not edit.
-// TDLib commit: 61f2c63ee8aa0020f00d1d937b3eefb47a466767
+// TDLib commit: 9a39f2e94e80979bd874e115c1052b59135afceb
 
 bool generated_bool_field(const api::Object *object, std::int32_t index) noexcept {
   if (object == nullptr) return false;
