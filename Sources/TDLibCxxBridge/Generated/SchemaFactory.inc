@@ -1,5 +1,5 @@
 // Generated from Vendor/td/td/generate/scheme/td_api.tl. Do not edit.
-// TDLib commit: ee3379b451a1abcbaec374481991b5edcb3e412f
+// TDLib commit: 6552583d19aa88d4d623e964d942b0a6e60ba02b
 
 api::object_ptr<api::Object> generated_clone_schema_object(
     const api::Object *object, bool &valid) noexcept {

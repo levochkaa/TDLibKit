@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "tdlib_commit": "ee3379b451a1abcbaec374481991b5edcb3e412f",
+  "tdlib_commit": "6552583d19aa88d4d623e964d942b0a6e60ba02b",
   "td_api_tl_sha256": "f858a9cb9aa01240c7a317f93ce948c6c4bdfb6555c93ffb7c6fe75e708dc34b",
   "counts": {
     "declarations": 3540,
