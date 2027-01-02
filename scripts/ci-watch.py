@@ -35,6 +35,8 @@ LOOKBACK = dt.timedelta(days=2)
 NOT_ACQUIRED = "The job was not acquired by Runner"
 # The thread reruns attempts 1 and 2, so attempt 3 is the last one on GitHub.
 LAST_ATTEMPT = 3
+# Puts a message into the running turn of a busy thread; `t3 thread send` waits for the turn to end.
+STEER = Path.home() / ".local/bin/t3-steer"
 # The Xcode of the hosted macos-26 runner, so both ways publish the same kind of binary.
 XCODE = Path("/Applications/Xcode-26.6.0.app")
 JOBS = 6
@@ -119,7 +121,8 @@ def deliver(state, failure, message=None):
         repo=REPO, workflow=WORKFLOW, run_id=failure["databaseId"], attempt=failure["attempt"],
         sha=failure["headSha"], created=failure["createdAt"], url=failure["url"])
     if live_thread(state["thread_id"]):
-        run("t3", "thread", "send", state["thread_id"], "-", stdin=message)
+        send = [str(STEER), state["thread_id"]] if STEER.exists() else ["t3", "thread", "send", state["thread_id"], "-"]
+        run(*send, stdin=message)
         log(f"sent run {failure['databaseId']} to thread {state['thread_id']}")
         return
     output = run("t3", "thread", "start", "--title", f"TDLib update failed: run {failure['databaseId']}",
